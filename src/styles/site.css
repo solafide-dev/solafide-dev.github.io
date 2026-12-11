@@ -1,0 +1,28 @@
+:root {
+  --black: #070707;
+  --bone: #e8e4da;
+  --muted: #99958c;
+  --dim: #4a4844;
+  --gold: #c9a24a;
+  --serif: "Cormorant Garamond", Garamond, Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--black); color: var(--bone); font-family: var(--serif); }
+
+.page { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 3rem 1.25rem; }
+
+.mark { width: clamp(7rem, 22vw, 10rem); height: auto; }
+.mark .edge { stroke: var(--bone); }
+.mark .dim { stroke: var(--dim); }
+.mark .lit { stroke: var(--gold); }
+
+/* The left margin balances the letter-spacing after the last letter. */
+.name { font-weight: 300; font-size: clamp(1.7rem, 6vw, 3rem); line-height: 1; letter-spacing: 0.42em; text-transform: uppercase; margin: 2.4rem 0 0 0.42em; }
+.rule { width: 2.5rem; border: 0; border-top: 1px solid var(--gold); margin: 1.8rem 0; }
+.soon { font-style: italic; font-size: 1.25rem; color: var(--muted); margin: 0 0 2rem; }
+.link { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); text-decoration: none; padding: 0.5rem 0; }
+.link:hover, .link:focus-visible { color: var(--gold); }
+.link:focus-visible { outline: 1px solid var(--gold); outline-offset: 0.4rem; }
