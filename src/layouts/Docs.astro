@@ -1,0 +1,31 @@
+---
+import Base from './Base.astro';
+import Mark from '../components/Mark.astro';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/400-italic.css';
+import '@fontsource/inter/600.css';
+import '../styles/docs.css';
+
+const { project, guides, current, title } = Astro.props;
+const home = `/${project.slug}/`;
+---
+<Base title={`${title} · Sola Fide`} description={project.summary}>
+  <header class="top">
+    <a class="brand" href="/"><Mark /><span>Sola Fide</span></a>
+    <a class="repo" href={`https://github.com/${project.repo}`}>GitHub</a>
+  </header>
+  <div class="shell">
+    <nav class="side" aria-label={`${project.name} guides`}>
+      <a class="project" href={home} aria-current={current ? undefined : 'page'}>{project.name}</a>
+      <ol>
+        {guides.map((g) => (
+          <li><a href={`${home}${g.name}/`} aria-current={g.name === current ? 'page' : undefined}>{g.title}</a></li>
+        ))}
+      </ol>
+    </nav>
+    <main class="doc">
+      <slot />
+    </main>
+  </div>
+</Base>

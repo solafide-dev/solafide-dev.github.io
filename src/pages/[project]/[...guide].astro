@@ -1,0 +1,54 @@
+---
+import { render } from 'astro:content';
+import Docs from '../../layouts/Docs.astro';
+import { projects } from '../../data/projects.js';
+import { guidesFor } from '../../lib/guides.js';
+
+// One overview page per project (/sermon-index/) and one page per guide.
+export async function getStaticPaths() {
+  const paths = [];
+  for (const project of projects) {
+    const guides = await guidesFor(project);
+    paths.push({ params: { project: project.slug, guide: undefined }, props: { project, guides } });
+    guides.forEach((guide, i) => {
+      paths.push({
+        params: { project: project.slug, guide: guide.name },
+        props: { project, guides, guide, prev: guides[i - 1], next: guides[i + 1] },
+      });
+    });
+  }
+  return paths;
+}
+
+const { project, guides, guide, prev, next } = Astro.props;
+const home = `/${project.slug}/`;
+const { Content } = guide ? await render(guide.entry) : {};
+---
+<Docs project={project} guides={guides} current={guide?.name} title={guide ? `${guide.title} · ${project.name}` : project.name}>
+  {guide ? (
+    <>
+      <article class="prose"><Content /></article>
+      <nav class="pager" aria-label="More guides">
+        {prev ? <a href={`${home}${prev.name}/`}><small>Previous</small>{prev.title}</a> : <span></span>}
+        {next ? <a class="next" href={`${home}${next.name}/`}><small>Next</small>{next.title}</a> : <span></span>}
+      </nav>
+      <p class="source">This page is <a href={`https://github.com/${project.repo}/blob/main/docs/${guide.name}.md`}>docs/{guide.name}.md</a> in the project's repository.</p>
+    </>
+  ) : (
+    <>
+      <p class="eyebrow">Project</p>
+      <h1 class="title">{project.name}</h1>
+      <p class="lede">{project.summary}</p>
+      <ol class="guides">
+        {guides.map((g, i) => (
+          <li>
+            <a href={`${home}${g.name}/`}>
+              <span class="num">{String(i + 1).padStart(2, '0')}</span>
+              <span><b>{g.title}</b>{g.about && <em>{g.about}</em>}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </>
+  )}
+</Docs>
