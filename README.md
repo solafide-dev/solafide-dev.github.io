@@ -1,7 +1,7 @@
 # solafide.dev
 
 The Sola Fide website, built with [Astro](https://astro.build) and hosted on GitHub Pages.
-It has a placeholder front page and the documentation for our projects.
+Its front page lists our projects, and each project has its documentation.
 
 ## Working on it
 
@@ -32,7 +32,7 @@ To add a project, add it to `src/data/projects.js` and run `npm run docs`.
 
 | What | Where |
 |---|---|
-| Front page | `src/pages/index.astro` |
+| Front page (lists every project in `src/data/projects.js`) | `src/pages/index.astro` |
 | Project and guide pages | `src/pages/[project]/[...guide].astro`, `src/layouts/Docs.astro` |
 | The list of projects | `src/data/projects.js` |
 | Copies of each project's docs | `projects/` |

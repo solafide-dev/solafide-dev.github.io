@@ -1,13 +1,50 @@
 ---
 import Base from '../layouts/Base.astro';
 import Mark from '../components/Mark.astro';
+import { projects } from '../data/projects.js';
+import { guidesFor } from '../lib/guides.js';
+
+// Each project with its guides, so the front page can link to the first one.
+const listed = await Promise.all(
+  projects.map(async (project) => {
+    const guides = await guidesFor(project);
+    const start = guides.find((g) => g.name === 'getting-started') ?? guides[0];
+    return { project, guides, start };
+  }),
+);
 ---
 <Base>
-  <main class="page">
-    <Mark />
-    <h1 class="name">Sola Fide</h1>
-    <hr class="rule">
-    <p class="soon">In preparation.</p>
-    <a class="link" href="https://github.com/solafide-dev">github.com/solafide-dev</a>
+  <main class="front">
+    <header class="hero">
+      <Mark />
+      <h1 class="name">Sola Fide</h1>
+      <hr class="rule">
+      <p class="soon">Free software for churches.</p>
+      <p class="about">
+        Open source tools a church can own and run at no cost, each with plain guides
+        written for people and for the AI agents that help them.
+      </p>
+    </header>
+
+    <section class="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title" class="label">Projects</h2>
+      <ul>
+        {listed.map(({ project, guides, start }) => (
+          <li class="project-card">
+            <h3><a href={`/${project.slug}/`}>{project.name}</a></h3>
+            <p>{project.summary}</p>
+            <p class="actions">
+              {start && <a class="link" href={`/${project.slug}/${start.name}/`}>{start.title}</a>}
+              <a class="link" href={`/${project.slug}/`}>All {guides.length} guides</a>
+              <a class="link" href={`https://github.com/${project.repo}`}>GitHub</a>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <footer class="foot">
+      <a class="link" href="https://github.com/solafide-dev">github.com/solafide-dev</a>
+    </footer>
   </main>
 </Base>

@@ -26,3 +26,23 @@ body { margin: 0; background: var(--black); color: var(--bone); font-family: var
 .link { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); text-decoration: none; padding: 0.5rem 0; }
 .link:hover, .link:focus-visible { color: var(--gold); }
 .link:focus-visible { outline: 1px solid var(--gold); outline-offset: 0.4rem; }
+
+/* The front page: the mark and name, then the projects. */
+.front { min-height: 100svh; display: flex; flex-direction: column; align-items: center; padding: clamp(3rem, 10vh, 6rem) 1.25rem 3rem; }
+.hero { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.hero .soon { margin-bottom: 1.2rem; }
+.about { max-width: 30rem; margin: 0; font-size: 1.2rem; line-height: 1.5; color: var(--muted); }
+
+.projects { width: 100%; max-width: 40rem; margin-top: clamp(3rem, 8vh, 5rem); }
+.label { font-family: var(--mono); font-weight: 400; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin: 0 0 1rem; }
+.projects ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid #24231f; }
+.project-card { padding: 1.6rem 0 1.4rem; border-bottom: 1px solid #24231f; }
+.project-card h3 { font-weight: 300; font-size: clamp(2rem, 6vw, 2.6rem); line-height: 1.1; margin: 0 0 0.6rem; }
+.project-card h3 a { color: var(--bone); text-decoration: none; }
+.project-card h3 a:hover, .project-card h3 a:focus-visible { color: var(--gold); }
+.project-card p { margin: 0; font-size: 1.25rem; line-height: 1.5; color: var(--muted); }
+.project-card .actions { display: flex; flex-wrap: wrap; gap: 0.2rem 1.8rem; margin-top: 1rem; }
+.project-card .actions .link:first-child { color: var(--gold); }
+.project-card .actions .link:first-child:hover { color: var(--bone); }
+
+.foot { margin-top: auto; padding-top: 3rem; }
