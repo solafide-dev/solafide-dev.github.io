@@ -12,10 +12,12 @@ You do this once.
 
    ```sh
    git clone https://github.com/<your-account>/<repository>.git
-   cd <repository>
+   cd <repository>/tools/sermon-index
    uv sync                # any computer
    uv sync --extra gpu    # instead, on a computer with an NVIDIA graphics card
    ```
+
+   Every command in these guides is run from that `tools/sermon-index` folder.
 
    If you installed with `--extra gpu`, add `--extra gpu` after `uv run` in the commands
    below (`uv run --extra gpu python -m ...`), or uv removes the graphics libraries again.
@@ -48,7 +50,7 @@ overnight. The first run also downloads the Whisper model (about 1.6 GB).
 Two ways. Both write a summary, topics and a title tidy-up for each sermon, using only
 what is in the transcript.
 
-**With a Gemini key (the default).** Copy `.env.example` to `.env` and put your key in it.
+**With a Gemini key (the default).** At the top of your repository, copy `.env.example` to `.env` and put your key in it.
 `.env` is never committed.
 
 ```sh
@@ -77,7 +79,7 @@ again and the answers are read in. Delete `.agent/` when done. Set the provider 
 
 ```sh
 uv run python -m sermons.build
-uv run python -m http.server -d dist 8000
+uv run python -m http.server -d ../../dist 8000
 ```
 
 Open <http://localhost:8000>. See [Fixing things](fixing-things.md) for corrections and
@@ -86,7 +88,7 @@ Open <http://localhost:8000>. See [Fixing things](fixing-things.md) for correcti
 ## 5. Publish
 
 ```sh
-git add data site.toml
+git add data church.toml
 git commit -m "Add sermons, transcripts and summaries"
 git push
 ```

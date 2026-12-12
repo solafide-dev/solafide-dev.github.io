@@ -1,10 +1,10 @@
 # Look and branding
 
-All of this is in `[branding]` in `site.toml`. Build and view locally to try things:
+All of this is in `[branding]` in `church.toml`. Build and view locally to try things:
 
 ```sh
 uv run python -m sermons.build --no-pagefind
-uv run python -m http.server -d dist 8000
+uv run python -m http.server -d ../../dist 8000
 ```
 
 ## Start with a theme
@@ -26,8 +26,8 @@ Anything you set below is laid over the theme.
 ## Name, logo and icons
 
 - `wordmark_bold` and `wordmark_plain` are the name in the header.
-- `assets` names a folder in your repository (say `assets`) for your own files. Anything in
-  it replaces the built-in file of the same name:
+- `assets` names the folder for your own files. It is `branding` in a new repository.
+  Anything in it replaces the built-in file of the same name:
   `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` (180×180), and `share.png`
   (1200×630, the picture shown when a link is shared).
 - `logo` is the file name of the header logo, in that folder. SVG or PNG. Leave it empty
@@ -59,12 +59,12 @@ Cards suit a YouTube source, where every sermon has a picture.
 
 - `stylesheet = "custom.css"` loads a stylesheet of your own from the assets folder, after
   the built-in one. Use it for anything the settings do not reach.
-- `templates = "templates"` names a folder of replacement page templates. A file there
-  with the same name as one in `sermons/templates/` is used instead. A page you replace
+- `templates = "branding/templates"` names a folder of replacement page templates. A file
+  there with the same name as one in `tools/sermon-index/sermons/templates/` is used instead. A page you replace
   stops receiving improvements when you [update](updating.md), so prefer settings and CSS.
 
-Avoid editing `sermons/static/style.css` or the built-in templates directly, for the same
-reason.
+Avoid editing anything inside `tools/`, such as the built-in `style.css` or templates, for
+the same reason.
 
 ## Other things you can turn off
 

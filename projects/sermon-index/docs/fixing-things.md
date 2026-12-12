@@ -38,7 +38,7 @@ uv run python -m sermons.transcribe --only <sermon-id>
 ```
 
 Whisper mishears names it has not seen. List your preachers and any unusual words in
-`[transcription] hint` in `site.toml` before a big run.
+`[transcription] hint` in `church.toml` before a big run.
 
 ## Topics
 
@@ -53,7 +53,7 @@ first summaries if you can. To rename or merge topics later, edit the file and t
 References are found afresh at every build, in the sermon's details and its transcript,
 so nothing about them is stored. The passage text shown is the translation named in
 `[bible] display`: `bsb` (Berean Standard Bible) or `kjv`, both public domain. Another
-Bible can be added as `data/bible/<name>.json` in the same format, if you have the right
+Bible can be added as `tools/sermon-index/bible/<name>.json` in the same format, if you have the right
 to publish it. Do not add a copyrighted translation without its publisher's permission.
 
 `[bible.link]` adds a link to read each passage on another site.
