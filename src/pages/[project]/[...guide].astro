@@ -4,7 +4,7 @@ import Docs from '../../layouts/Docs.astro';
 import { projects } from '../../data/projects.js';
 import { guidesFor } from '../../lib/guides.js';
 
-// One overview page per project (/sermon-index/) and one page per guide.
+// One overview page per project (/sermon-kit/) and one page per guide.
 export async function getStaticPaths() {
   const paths = [];
   for (const project of projects) {

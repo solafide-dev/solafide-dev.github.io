@@ -4,10 +4,10 @@
 // table of guides in the project's README.
 export const projects = [
   {
-    slug: 'sermon-index',
-    name: 'Sermon Indexer',
-    repo: 'solafide-dev/sermon-index',
+    slug: 'sermon-kit',
+    name: 'Sermon Kit',
+    repo: 'solafide-dev/sermon-kit',
     summary:
-      "Turn a church's podcast or YouTube sermons into a free, searchable archive with transcripts, summaries and a Scripture index.",
+      "Free tools for a church's sermons. Turn a podcast or YouTube playlist into a searchable website with transcripts, summaries and a Scripture index, run by GitHub or by an AI agent.",
   },
 ];

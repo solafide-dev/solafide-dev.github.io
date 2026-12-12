@@ -17,6 +17,15 @@ function guideLinks() {
 export default defineConfig({
   site: 'https://solafide.dev',
   trailingSlash: 'always',
+  // The project was called Sermon Indexer, at /sermon-index/, before it became Sermon Kit.
+  redirects: {
+    '/sermon-index': '/sermon-kit/',
+    ...Object.fromEntries(
+      ['getting-started', 'sources', 'backfill', 'weekly', 'fixing-things', 'updating', 'data-format']
+        .map((g) => [`/sermon-index/${g}`, `/sermon-kit/${g}/`]),
+    ),
+    '/sermon-index/look': '/sermon-kit/website/',
+  },
   markdown: {
     syntaxHighlight: false,
     rehypePlugins: [guideLinks],
