@@ -25,6 +25,8 @@ export default defineConfig({
         .map((g) => [`/sermon-index/${g}`, `/sermon-kit/${g}/`]),
     ),
     '/sermon-index/look': '/sermon-kit/website/',
+    // The agent guide was briefly docs/agents.md.
+    '/sermon-kit/agents': '/sermon-kit/ai-agents/',
   },
   markdown: {
     syntaxHighlight: false,
