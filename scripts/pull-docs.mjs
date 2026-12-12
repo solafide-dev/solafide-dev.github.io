@@ -1,6 +1,6 @@
 // Copies each project's README and docs/ folder from its GitHub repository into
 // projects/<slug>/. The copy is committed, so the site builds without the network.
-// Run with `npm run docs`; the nightly workflow runs it and commits what changed.
+// Run with `npm run docs` after a project's guides change, then commit and push.
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';

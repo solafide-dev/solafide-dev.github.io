@@ -22,8 +22,9 @@ The order of the guides, their titles and the line under each come from the tabl
 guides in the project's README (rows like `| [Title](docs/name.md) | What it covers |`).
 A guide missing from the table is added at the end.
 
-Do not edit `projects/` by hand; change the guide in its own repository. The copy is
-refreshed and committed every night.
+Do not edit `projects/` by hand; change the guide in its own repository, then run
+`npm run docs` here, commit and push. The site does not fetch the guides by itself: it
+shows whatever copy is committed.
 
 To add a project, add it to `src/data/projects.js` and run `npm run docs`.
 
@@ -43,5 +44,4 @@ To add a project, add it to `src/data/projects.js` and run `npm run docs`.
 ## Hosting
 
 `.github/workflows/deploy.yml` builds the site and publishes it to GitHub Pages on a push
-to `main`, every night, and from the "Run workflow" button. The nightly and manual runs
-refresh `projects/` first. The custom domain is set in the repository's Pages settings.
+to `main` and from the "Run workflow" button. The custom domain is set in the repository's Pages settings.
