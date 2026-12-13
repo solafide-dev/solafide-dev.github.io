@@ -8,7 +8,7 @@ import { guidesFor } from '../lib/guides.js';
 const listed = await Promise.all(
   projects.map(async (project) => {
     const guides = await guidesFor(project);
-    const start = guides.find((g) => g.name === 'getting-started') ?? guides[0];
+    const start = guides.find((g) => g.name === 'start') ?? guides.find((g) => g.name === 'getting-started') ?? guides[0];
     return { project, guides, start };
   }),
 );
