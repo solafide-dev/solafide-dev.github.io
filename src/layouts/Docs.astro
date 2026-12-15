@@ -1,36 +1,60 @@
 ---
 import Base from './Base.astro';
 import Mark from '../components/Mark.astro';
-import { grouped } from '../lib/guides.js';
+import { projects } from '../data/projects.js';
+import { guidesFor, grouped } from '../lib/guides.js';
 import '@fontsource/cormorant-garamond/500.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/400-italic.css';
 import '@fontsource/inter/600.css';
 import '../styles/docs.css';
 
-const { project, guides, current, title } = Astro.props;
-const home = `/${project.slug}/`;
+// Every page of the site has this frame: the brand across the top, and beside the page
+// a list of everything on the site, with a search box. `project` and `current` say
+// where the reader is; the welcome page gives neither.
+const { project, current, title, description } = Astro.props;
+const all = await Promise.all(
+  projects.map(async (p) => ({ project: p, groups: grouped(await guidesFor(p)) })),
+);
+const source = project
+  ? `https://github.com/${project.repo}${project.path ? `/tree/main/${project.path}` : ''}`
+  : 'https://github.com/solafide-dev';
 ---
-<Base title={`${title} · Sola Fide`} description={project.summary}>
+<Base title={title} description={description ?? project?.summary}>
   <header class="top">
     <a class="brand" href="/"><Mark /><span>Sola Fide</span></a>
-    <a class="repo" href={`https://github.com/${project.repo}`}>GitHub</a>
+    <a class="repo" href={source}>GitHub</a>
   </header>
   <div class="shell">
-    <nav class="side" aria-label={`${project.name} guides`}>
-      <a class="project" href={home} aria-current={current ? undefined : 'page'}>{project.name}</a>
+    <nav class="side" aria-label="Everything on this site">
       <details class="menu" open>
-        <summary>{guides.length} guides</summary>
-        {grouped(guides).map((group) => (
-          <>
-            {group.name && <p class="group">{group.name}</p>}
-            <ol>
-              {group.guides.map((g) => (
-                <li><a href={`${home}${g.name}/`} aria-current={g.name === current ? 'page' : undefined}>{g.title}</a></li>
+        <summary>Menu</summary>
+        <form class="search" role="search" data-search>
+          <input type="search" name="q" placeholder="Search the guides" aria-label="Search the guides" autocomplete="off" spellcheck="false">
+        </form>
+        <a class="home" href="/" aria-current={project ? undefined : 'page'}>Welcome</a>
+        {all.map(({ project: p, groups }) => {
+          const here = p.slug === project?.slug;
+          return (
+            // A project is open on its own pages and on the welcome page. Inside the
+            // project the reader is in, the group that holds the page is open; on the
+            // project's front page all of its groups are.
+            <details class="proj" open={here || !project}>
+              <summary>{p.name}</summary>
+              <a class="over" href={`/${p.slug}/`} aria-current={here && !current ? 'page' : undefined}>Overview</a>
+              {groups.map((group) => (
+                <details class="grp" open={here && (!current || group.guides.some((g) => g.name === current))}>
+                  <summary>{group.name || 'Guides'}</summary>
+                  <ol>
+                    {group.guides.map((g) => (
+                      <li><a href={`/${p.slug}/${g.name}/`} aria-current={here && g.name === current ? 'page' : undefined}>{g.title}</a></li>
+                    ))}
+                  </ol>
+                </details>
               ))}
-            </ol>
-          </>
-        ))}
+            </details>
+          );
+        })}
       </details>
       {/* On a narrow screen the list sits above the page, so it starts closed there. */}
       <script is:inline>
@@ -38,7 +62,85 @@ const home = `/${project.slug}/`;
       </script>
     </nav>
     <main class="doc">
-      <slot />
+      <section class="results" data-results hidden aria-live="polite"></section>
+      <div data-page>
+        <slot />
+      </div>
     </main>
   </div>
+  {/* Search. The index is written by Pagefind after the site is built (see package.json),
+      so it is loaded from the built site only when someone types. */}
+  <script is:inline type="module">
+    const form = document.querySelector('[data-search]');
+    const input = form.querySelector('input');
+    const out = document.querySelector('[data-results]');
+    const page = document.querySelector('[data-page]');
+    let pagefind;
+    let latest = 0;
+
+    const show = (nodes) => {
+      out.replaceChildren(...nodes);
+      out.hidden = false;
+      page.hidden = true;
+    };
+    const el = (tag, cls, text) => {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text) node.textContent = text;
+      return node;
+    };
+    const close = () => {
+      out.hidden = true;
+      page.hidden = false;
+    };
+
+    async function search() {
+      const words = input.value.trim();
+      const mine = ++latest;
+      if (!words) return close();
+      try {
+        pagefind ??= await import('/pagefind/pagefind.js');
+      } catch {
+        return show([el('p', 'none', 'Search works on the published site. It is not built in this preview.')]);
+      }
+      const found = await pagefind.search(words);
+      const top = await Promise.all(found.results.slice(0, 12).map((r) => r.data()));
+      if (mine !== latest) return; // a later search has started
+      const heading = el('h1', 'title', 'Search');
+      const count = el('p', 'count', top.length
+        ? `${found.results.length} ${found.results.length === 1 ? 'page mentions' : 'pages mention'} "${words}".${found.results.length > top.length ? ` The first ${top.length} are shown.` : ''}`
+        : `Nothing on this site mentions "${words}".`);
+      const list = el('ol', 'hits');
+      for (const hit of top) {
+        const item = el('li');
+        const link = el('a');
+        link.href = hit.url;
+        link.append(el('small', '', hit.meta.project ?? ''), el('b', '', hit.meta.title ?? hit.url));
+        const excerpt = el('p');
+        excerpt.innerHTML = hit.excerpt; // Pagefind escapes the page's text and adds only <mark>
+        link.append(excerpt);
+        item.append(link);
+        list.append(item);
+      }
+      const back = el('button', 'back', 'Back to the page');
+      back.type = 'button';
+      back.addEventListener('click', () => { input.value = ''; close(); });
+      show([heading, count, list, back]);
+    }
+
+    let timer;
+    input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(search, 180); });
+    form.addEventListener('submit', (event) => { event.preventDefault(); clearTimeout(timer); search(); });
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') { input.value = ''; close(); }
+    });
+    // "/" puts the cursor in the search box, as on most documentation sites.
+    document.addEventListener('keydown', (event) => {
+      if (event.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) {
+        event.preventDefault();
+        document.querySelector('.side .menu').open = true;
+        input.focus();
+      }
+    });
+  </script>
 </Base>

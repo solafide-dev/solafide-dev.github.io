@@ -4,6 +4,9 @@ import Docs from '../../layouts/Docs.astro';
 import { projects } from '../../data/projects.js';
 import { guidesFor, grouped, readmeFor } from '../../lib/guides.js';
 
+// Where a project's files are in its repository: at the top, or in a folder of it.
+const inRepo = (project, file) => `https://github.com/${project.repo}/blob/main/${project.path ? project.path + '/' : ''}${file}`;
+
 // A project's front page (/sermon-kit/), which is its README, and one page per guide.
 export async function getStaticPaths() {
   const paths = [];
@@ -26,20 +29,20 @@ const home = `/${project.slug}/`;
 const page = guide?.entry ?? readme;
 const { Content } = page ? await render(page) : {};
 ---
-<Docs project={project} guides={guides} current={guide?.name} title={guide ? `${guide.title} · ${project.name}` : project.name}>
+<Docs project={project} current={guide?.name} title={`${guide ? `${guide.title} · ${project.name}` : project.name} · Sola Fide`}>
   {guide ? (
     <>
-      <article class="prose"><Content /></article>
+      <article class="prose" data-pagefind-body data-pagefind-meta={`project:${project.name}`}><Content /></article>
       <nav class="pager" aria-label="More guides">
         {prev ? <a href={`${home}${prev.name}/`}><small>Previous</small>{prev.title}</a> : <span></span>}
         {next ? <a class="next" href={`${home}${next.name}/`}><small>Next</small>{next.title}</a> : <span></span>}
       </nav>
-      <p class="source">This page is <a href={`https://github.com/${project.repo}/blob/main/docs/${guide.name}.md`}>docs/{guide.name}.md</a> in the project's repository.</p>
+      <p class="source">This page is <a href={inRepo(project, `docs/${guide.name}.md`)}>{project.path ? `${project.path}/` : ''}docs/{guide.name}.md</a> in the project's repository.</p>
     </>
   ) : readme ? (
     <>
-      <article class="prose landing"><Content /></article>
-      <p class="source">This page is <a href={`https://github.com/${project.repo}#readme`}>README.md</a> in the project's repository.</p>
+      <article class="prose landing" data-pagefind-body data-pagefind-meta={`project:${project.name}`}><Content /></article>
+      <p class="source">This page is <a href={inRepo(project, 'README.md')}>{project.path ? `${project.path}/` : ''}README.md</a> in the project's repository.</p>
     </>
   ) : (
     <>
