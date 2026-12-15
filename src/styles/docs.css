@@ -15,8 +15,10 @@
 
 .shell { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 3.5rem; max-width: 68rem; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
 
-.side { align-self: start; position: sticky; top: 2rem; font-family: var(--body); }
+.side { align-self: start; position: sticky; top: 2rem; max-height: calc(100vh - 4rem); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; font-family: var(--body); }
+.side summary { display: none; }
 .side .project { display: block; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); text-decoration: none; margin-bottom: 1rem; }
+.side .group { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin: 1.4rem 0 0.5rem; }
 .side ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
 .side li a { display: block; padding: 0.35rem 0 0.35rem 1rem; margin-left: -1px; border-left: 1px solid transparent; color: var(--muted); text-decoration: none; font-size: 0.92rem; }
 .side li a:hover { color: var(--bone); }
@@ -51,7 +53,13 @@
 .pager small { display: block; font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.2rem; }
 .source { font-size: 0.85rem; color: var(--muted); margin-top: 2rem; }
 
-/* A project's overview page */
+/* A project's front page: its README. Each "Who is this for?" entry is a quotation
+   in the reader's own words, so those headings are set as one. */
+.landing h3 { font-family: var(--serif); font-weight: 500; font-size: 1.45rem; line-height: 1.25; margin: 2.4rem 0 0.6rem; }
+.landing table td:first-child { white-space: normal; min-width: 11rem; }
+.doc h2.group { font-family: var(--mono); font-weight: 400; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 0.8rem; }
+
+/* A project's overview page, when it has no README */
 .eyebrow { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin: 0 0 1rem; }
 .lede { font-size: 1.15rem; line-height: 1.6; color: var(--text); margin: 0 0 2.5rem; }
 .guides { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
@@ -63,7 +71,13 @@
 
 @media (max-width: 52rem) {
   .shell { grid-template-columns: 1fr; gap: 2rem; padding-top: 2rem; }
-  .side { position: static; }
+  .side { position: static; max-height: none; overflow: visible; }
+  .side .project { display: inline-block; margin: 0 1.2rem 0 0; }
+  .side .menu { display: inline-block; vertical-align: top; }
+  .side .menu[open] { display: block; margin-top: 0.6rem; }
+  .side summary { display: inline-block; cursor: pointer; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .side summary:hover { color: var(--bone); }
+  .side .group { margin: 0.9rem 0 0.2rem; }
   .side ol { display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; border-left: 0; }
   .side li a { padding: 0.2rem 0; border-left: 0; }
   .side li a[aria-current] { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 0.3em; }

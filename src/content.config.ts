@@ -1,10 +1,14 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-// Every project's guides, read from the copies in projects/ (see scripts/pull-docs.mjs).
-// An entry's id is "<project>/docs/<guide>".
+// Every project's guides and its README, read from the copies in projects/ (see
+// scripts/pull-docs.mjs). A guide's id is "<project>/docs/<guide>"; a README's is
+// "<project>/readme".
 const docs = defineCollection({
   loader: glob({ pattern: '*/docs/*.md', base: './projects' }),
 });
+const readmes = defineCollection({
+  loader: glob({ pattern: '*/README.md', base: './projects' }),
+});
 
-export const collections = { docs };
+export const collections = { docs, readmes };

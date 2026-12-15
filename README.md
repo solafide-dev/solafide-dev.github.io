@@ -15,12 +15,19 @@ Needs Node 22.
 ## Project documentation
 
 Each project keeps its guides in its own repository, as Markdown files in `docs/`.
-`npm run docs` copies that folder and the project's README into `projects/<slug>/`, and
-the site builds a page for each guide at `/<slug>/<guide>/`.
+`npm run docs` copies that folder and the project's README into `projects/<slug>/`.
 
-The order of the guides, their titles and the line under each come from the table of
-guides in the project's README (rows like `| [Title](docs/name.md) | What it covers |`).
-A guide missing from the table is added at the end.
+- **The project's README is its front page** on the site, at `/<slug>/`.
+- **Each guide is a page** at `/<slug>/<guide>/`.
+- **The order of the guides, their titles, the line under each and the group each is
+  in** come from the tables of guides in the README: rows like
+  `| [Title](docs/name.md) | What it covers |`, under a heading that names the group
+  (`### Setting up`). A guide missing from the tables is added at the end.
+- **Links are rewritten** (`repoLinks` in `astro.config.mjs`). A link to a guide goes to
+  that guide's page. A link to anything else in the project's repository goes to that
+  file on GitHub.
+- **When a guide is removed or renamed,** add its old address to `moved` in
+  `astro.config.mjs`, so links to it keep working.
 
 Do not edit `projects/` by hand; change the guide in its own repository, then run
 `npm run docs` here, commit and push. The site does not fetch the guides by itself: it
@@ -34,6 +41,8 @@ To add a project, add it to `src/data/projects.js` and run `npm run docs`.
 |---|---|
 | Front page (lists every project in `src/data/projects.js`) | `src/pages/index.astro` |
 | Project and guide pages | `src/pages/[project]/[...guide].astro`, `src/layouts/Docs.astro` |
+| The list of a project's guides and their groups | `src/lib/guides.js` |
+| Link rewriting, and addresses that have moved | `astro.config.mjs` |
 | The list of projects | `src/data/projects.js` |
 | Copies of each project's docs | `projects/` |
 | Head tags shared by every page | `src/layouts/Base.astro` |

@@ -1,6 +1,7 @@
 ---
 import Base from './Base.astro';
 import Mark from '../components/Mark.astro';
+import { grouped } from '../lib/guides.js';
 import '@fontsource/cormorant-garamond/500.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/400-italic.css';
@@ -18,11 +19,23 @@ const home = `/${project.slug}/`;
   <div class="shell">
     <nav class="side" aria-label={`${project.name} guides`}>
       <a class="project" href={home} aria-current={current ? undefined : 'page'}>{project.name}</a>
-      <ol>
-        {guides.map((g) => (
-          <li><a href={`${home}${g.name}/`} aria-current={g.name === current ? 'page' : undefined}>{g.title}</a></li>
+      <details class="menu" open>
+        <summary>{guides.length} guides</summary>
+        {grouped(guides).map((group) => (
+          <>
+            {group.name && <p class="group">{group.name}</p>}
+            <ol>
+              {group.guides.map((g) => (
+                <li><a href={`${home}${g.name}/`} aria-current={g.name === current ? 'page' : undefined}>{g.title}</a></li>
+              ))}
+            </ol>
+          </>
         ))}
-      </ol>
+      </details>
+      {/* On a narrow screen the list sits above the page, so it starts closed there. */}
+      <script is:inline>
+        if (matchMedia('(max-width: 52rem)').matches) document.currentScript.previousElementSibling.open = false;
+      </script>
     </nav>
     <main class="doc">
       <slot />

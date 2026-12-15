@@ -1,10 +1,11 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { getCollection } from 'astro:content';
 
-// A project's guides in reading order, each with its title, a one-line description
-// and its content entry. Order and descriptions come from the README's table of
-// guides (rows like "| [Title](docs/name.md) | What it covers |"). A guide the README
-// does not list is added at the end, titled by its first heading.
+// A project's guides in reading order, each with its title, a one-line description,
+// the group it belongs to and its content entry. All of that comes from the tables of
+// guides in the project's README: rows like "| [Title](docs/name.md) | What it covers |",
+// under a heading that names the group ("### Setting up"). A guide the README does not
+// list is added at the end, titled by its first heading.
 export async function guidesFor(project) {
   const entries = (await getCollection('docs')).filter((e) => e.id.startsWith(`${project.slug}/docs/`));
   const byName = new Map(entries.map((e) => [e.id.split('/').pop(), e]));
@@ -12,15 +13,37 @@ export async function guidesFor(project) {
   const readme = `projects/${project.slug}/README.md`;
   const text = existsSync(readme) ? readFileSync(readme, 'utf8') : '';
   const guides = [];
-  for (const m of text.matchAll(/^\|\s*\[([^\]]+)\]\(docs\/([\w-]+)\.md\)\s*\|\s*([^|]*?)\s*\|/gm)) {
-    const entry = byName.get(m[2]);
+  let group = '';
+  for (const line of text.split(/\r?\n/)) {
+    const heading = line.match(/^#{2,4}\s+(.+?)\s*$/);
+    if (heading) group = heading[1];
+    const row = line.match(/^\|\s*\[([^\]]+)\]\(docs\/([\w-]+)\.md\)\s*\|\s*([^|]*?)\s*\|/);
+    const entry = row && byName.get(row[2]);
     if (!entry) continue;
-    guides.push({ name: m[2], title: m[1], about: m[3], entry });
-    byName.delete(m[2]);
+    guides.push({ name: row[2], title: row[1], about: row[3], group, entry });
+    byName.delete(row[2]);
   }
   for (const [name, entry] of [...byName].sort()) {
     const heading = entry.body?.match(/^#\s+(.+)$/m);
-    guides.push({ name, title: heading ? heading[1] : name, about: '', entry });
+    guides.push({ name, title: heading ? heading[1] : name, about: '', group: 'More', entry });
   }
   return guides;
+}
+
+// The same guides, gathered under their groups in the order the README has them:
+// [{ name: 'Setting up', guides: [...] }, ...]
+export function grouped(guides) {
+  const groups = [];
+  for (const guide of guides) {
+    let group = groups.find((g) => g.name === guide.group);
+    if (!group) groups.push((group = { name: guide.group, guides: [] }));
+    group.guides.push(guide);
+  }
+  return groups;
+}
+
+// The project's README, which is its front page on the site. Undefined when the
+// project has none.
+export async function readmeFor(project) {
+  return (await getCollection('readmes')).find((e) => e.id.split('/')[0] === project.slug);
 }

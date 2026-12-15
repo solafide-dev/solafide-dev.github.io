@@ -4,7 +4,7 @@ import Mark from '../components/Mark.astro';
 import { projects } from '../data/projects.js';
 import { guidesFor } from '../lib/guides.js';
 
-// Each project with its guides, so the front page can link to the first one.
+// Each project with its guides, so the front page can link to the one to begin with.
 const listed = await Promise.all(
   projects.map(async (project) => {
     const guides = await guidesFor(project);
@@ -35,7 +35,8 @@ const listed = await Promise.all(
             <p>{project.summary}</p>
             <p class="actions">
               {start && <a class="link" href={`/${project.slug}/${start.name}/`}>{start.title}</a>}
-              <a class="link" href={`/${project.slug}/`}>All {guides.length} guides</a>
+              <a class="link" href={`/${project.slug}/`}>Who it is for</a>
+              <a class="link" href={`/${project.slug}/#the-documentation`}>All {guides.length} guides</a>
               <a class="link" href={`https://github.com/${project.repo}`}>GitHub</a>
             </p>
           </li>
