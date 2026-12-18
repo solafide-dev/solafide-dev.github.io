@@ -91,16 +91,8 @@ export function refsFromParsed(parsed) {
 }
 
 // Roman numeral helper
-export function roman(s) {
-  const v = { i: 1, v: 5, x: 10, l: 50, c: 100, d: 500, m: 1000 };
-  s = s.toLowerCase(); let t = 0;
-  for (let i = 0; i < s.length; i++) { const a = v[s[i]], b = v[s[i + 1]] || 0; t += a < b ? -a : a; }
-  return t;
-}
 
-import { correct } from './corrections.mjs';
 export function writeJson(file, obj) {
-  if (obj && obj.slug) correct(obj);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, JSON.stringify(obj, null, 2) + '\n');
 }
@@ -111,35 +103,8 @@ export function srcDir() {
   return d;
 }
 
-// The references of one ThML scripRef, corrected from what is printed.
-//
-// CCEL's own `parsed` attribute cannot be trusted for Schaff's Roman numerals: it drops the
-// hundred from a Psalm ("Psa. cii. 19" is tagged Ps 2:19, "Psa. cxxxix. 7" Ps 39:7), and it
-// reads the misprint "Gal. v. l" (a letter l for the figure 1) as Galatians 5 and Galatians
-// 50. So where the printed reference is "Book. roman. verse", the chapter is taken from the
-// Roman numeral as printed. Found 2026-12-18: fifteen Psalm references in the Belgic
-// Confession were wrong, some of them pointing at verses that exist.
-//
-// Two of Schaff's Belgic footnotes follow the French Bible's verse numbers, which count a
-// Psalm's title as verse 1: "Psa. xlix. 21" and "Psa. lxii. 13" are 49:20 and 62:12 in an
-// English Bible, and are given so here. One footnote is a misprint in Schaff himself,
-// "Gal. xxx. 15" (Galatians has six chapters); it is kept as printed.
-const FRENCH_NUMBERING = { 'Ps.49.21': 'Ps.49.20', 'Ps.62.13': 'Ps.62.12' };
+// The references of one ThML scripRef, from CCEL's `parsed` attribute. The four creeds
+// have none in their English text; this is kept because schaff.mjs reads every cell alike.
 export function refsFromNode(n) {
-  const passage = (n.attrs.passage || '').trim();
-  if (/^Gal\. v\. l$/.test(passage)) return ['Gal.5.1'];
-  let refs = refsFromParsed(n.attrs.parsed);
-  const m = /^(?:[1-3] )?[A-Za-zéè]+\.? ([clxvi]+)\. (\d+)/.exec(passage);
-  if (m && refs.length) {
-    const chapter = roman(m[1]);
-    const first = /^([1-3]?[A-Za-z]+)\.(\d+)(?:\.(\d+))?/.exec(refs[0]);
-    if (first && Number(first[2]) !== chapter) {
-      // every part of this reference is in the same chapter as printed
-      const wrong = first[2];
-      refs = refs.map((r) => r.replace(new RegExp(`(^|-)(${first[1]})\\.${wrong}(?=\\.|-|$)`, 'g'), `$1$2.${chapter}`));
-      // "Psa. c. 3" is tagged as chapter 3 with no verse
-      if (!first[3]) refs = [`${first[1]}.${chapter}.${m[2]}`];
-    }
-  }
-  return refs.map((r) => FRENCH_NUMBERING[r] ?? r);
+  return refsFromParsed(n.attrs.parsed);
 }

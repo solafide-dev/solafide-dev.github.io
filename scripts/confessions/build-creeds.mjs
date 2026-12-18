@@ -36,7 +36,7 @@ function paras(divId, col) {
   const div = byId(doc, 'iv.i.i.i');
   const ps = findAll(div, (n) => n.tag === 'p' && n.attrs.class === 'Continue').map((p) => norm(textOf(p)));
   const texts = ps.map((t, i) => item(String(i + 1), null, stripGlosses('apostles-creed', t)));
-  writeJson(path.join(OUT, 'apostles-creed.json'), creed('apostles-creed', "The Apostles' Creed", 'c. 700', 'Latin',
+  writeJson(path.join(OUT, 'apostles-creed.json'), creed('apostles-creed', "The Apostles' Creed", '2nd century; final wording about 700', 'Latin',
     'https://ccel.org/ccel/schaff/creeds2.iv.i.i.i.html',
     "The traditional English of the Book of Common Prayer, as printed by Schaff ('Received Form')", texts));
 }
@@ -45,7 +45,7 @@ function paras(divId, col) {
 {
   const ps = paras('iv.i.ii.ii', 1).filter((t) => !/^The Received Text/.test(t));
   const texts = ps.map((t, i) => item(String(i + 1), null, stripGlosses('nicene-creed', t)));
-  writeJson(path.join(OUT, 'nicene-creed.json'), creed('nicene-creed', 'The Nicene Creed', '381', 'Greek',
+  writeJson(path.join(OUT, 'nicene-creed.json'), creed('nicene-creed', 'The Nicene Creed', '325; enlarged 381', 'Greek',
     'https://ccel.org/ccel/schaff/creeds2.iv.i.ii.ii.html',
     "The received English text of the Protestant churches (Book of Common Prayer), as printed by Schaff", texts));
 }
@@ -66,7 +66,7 @@ function paras(divId, col) {
     const m = t.match(/^(\d+)\.\s*([\s\S]*)$/);
     return item(m[1], m[1], stripGlosses('athanasian-creed', m[2]));
   });
-  writeJson(path.join(OUT, 'athanasian-creed.json'), creed('athanasian-creed', 'The Athanasian Creed', 'c. 500', 'Latin',
+  writeJson(path.join(OUT, 'athanasian-creed.json'), creed('athanasian-creed', 'The Athanasian Creed', 'about 500', 'Latin',
     'https://ccel.org/ccel/schaff/creeds2.iv.i.iv.html',
     "The old English translation of the Book of Common Prayer, as revised and printed by Schaff ('Old Translation Revised', 1877)", texts));
 }

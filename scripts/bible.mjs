@@ -9,7 +9,7 @@
 //
 //   node scripts/bible.mjs ../church-kit/products/sermon-index/bible/bsb.json
 //
-// A few verses the confessions cite are not in the Berean Standard Bible's text, because
+// A few verses are not in the Berean Standard Bible's text, because
 // the earliest manuscripts do not have them (Acts 8:37, Matthew 23:14, Mark 9:44 and 46 and
 // others). Give the King James Version's file as a second path (products/sermon-index/
 // bible/kjv.json, public domain) and each such verse is written as { "kjv": "..." } in

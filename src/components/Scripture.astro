@@ -1,10 +1,8 @@
 ---
-// The Scripture popup, on the pages of What We Confess and the creeds and confessions.
-// Anything with data-r="<code> <code> ..." opens it, and a proof mark (a.pm), which
-// takes the references of the proof line it links to. So: a reference in the statement's
-// prose (a span the build wrapped round it, made a button here), a proof mark in a
-// confession (a link to the proofs under the paragraph, which works without scripting),
-// or a line of proofs. Codes are as in src/lib/scripture.js. The verses come from
+// The Scripture popup, on the statement page, What We Confess. Anything with
+// data-r="<code> <code> ..." opens it: each reference in the statement's prose is a span
+// the build wrapped round it (scriptureRefs in astro.config.mjs), made a button here.
+// Codes are as in src/lib/scripture.js. The verses come from
 // /bible/bsb/<book>.json (scripts/bible.mjs), fetched the first time a reader opens a
 // reference in that book. Without scripting, every reference is still there as text.
 import { BOOKS } from '../lib/scripture.js';
@@ -144,19 +142,16 @@ const names = Object.fromEntries(BOOKS.map((b) => [b.code, b.name]));
     pop.style.top = `${top + scrollY}px`;
   }
 
-  // The references a reference, or a proof mark, opens.
-  const refsOf = (anchor) => anchor.dataset.r
-    ?? document.getElementById(decodeURIComponent(anchor.hash.slice(1)))?.dataset.r ?? '';
 
   async function open(anchor) {
     const mine = ++latest;
     opener = anchor;
-    const codes = refsOf(anchor).trim().split(/\s+/).filter(Boolean);
+    const codes = (anchor.dataset.r ?? '').trim().split(/\s+/).filter(Boolean);
     if (!codes.length) return;
     const parsed = codes.map(parse);
     title.textContent = codes.length === 1
       ? (parsed[0] ? label(parsed[0]) : codes[0])
-      : anchor.classList.contains('pm') ? `Proof ${anchor.textContent}` : 'Proof texts';
+      : 'Scripture';
     body.replaceChildren(el('p', 'vp-none', 'Loading…'));
     pop.hidden = false;
     place(anchor);
@@ -179,7 +174,7 @@ const names = Object.fromEntries(BOOKS.map((b) => [b.code, b.name]));
   }
 
   document.addEventListener('click', (event) => {
-    const anchor = event.target.closest('[data-r], a.pm');
+    const anchor = event.target.closest('[data-r]');
     if (anchor && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
       event.preventDefault();
       if (anchor === opener && !pop.hidden) return close();

@@ -1,68 +1,51 @@
 ---
 import Docs from '../../layouts/Docs.astro';
-import Scripture from '../../components/Scripture.astro';
-import { documents, listed, href, itemId, sectionId, proofId, textHtml, plainHtml, wantsContents } from '../../lib/confessions.js';
-import { formatRefs } from '../../lib/scripture.js';
+import { all, href, creedText } from '../../lib/confessions.js';
 import { modern } from '../../data/confessions/modern.js';
 
-// One page for each creed and confession: its title, our short introduction, where its
-// wording is from, a table of contents when it is long, and then the whole text. Every
-// section and item has an id to link to (#section-1, #1.1, #q80). The markup is kept
-// lean, since the Larger Catechism is long; Bible text is fetched only when a reader
-// opens a reference (src/components/Scripture.astro).
+// One page for each creed and confession, at the same address for both.
+//
+// A creed is read here: its title and date, our short introduction, and the creed itself
+// in two tabs, Modern English (our rendering, src/data/confessions/modern.js) first and
+// Original English (the historic text, src/data/confessions/<slug>.json) beside it.
+//
+// A confession is not hosted: its page is a short history and a clear link to read it in
+// a church's own edition (src/data/confessions/intros.js).
 export function getStaticPaths() {
-  const order = listed().flatMap((g) => g.docs.map((d) => d.slug));
-  return order.map((slug, i) => ({
-    params: { slug },
-    props: { slug, prev: order[i - 1], next: order[i + 1] },
+  const docs = all();
+  return docs.map((doc, i) => ({
+    params: { slug: doc.slug },
+    props: { doc, prev: docs[i - 1], next: docs[i + 1] },
   }));
 }
 
-const { slug, prev, next } = Astro.props;
-const all = documents();
-const doc = all[slug];
-const intro = listed().flatMap((g) => g.docs).find((d) => d.slug === slug)?.intro;
-const catechism = doc.kind === 'catechism';
-// Our own rendering in today's English, where there is one (the four creeds). It is shown
-// above the historic text, which stays whole and unaltered below it.
-const today = modern[slug];
-const kinds = { creed: 'Creed', confession: 'Confession', catechism: 'Catechism', canons: 'Canons' };
-
-// Every id on the page is checked to be unique, so a link to one always lands.
-const seen = new Set();
-const unique = (id) => {
-  if (seen.has(id)) throw new Error(`${slug}: the id "${id}" is used twice`);
-  seen.add(id);
-  return id;
-};
-const titled = doc.sections.length > 1 || doc.sections.some((s) => s.title);
-const contents = wantsContents(doc);
+const { doc, prev, next } = Astro.props;
+const { slug, intro, hosted } = doc;
+const text = hosted ? creedText(slug) : null;
+const today = hosted ? modern[slug] : null;
 // "Original English" is not a translation, and needs no line of its own.
-const translated = doc.source?.translation && doc.source.translation !== 'Original English' ? doc.source.translation.replace(/\.$/, '') : '';
-const foreign = doc.original_language && doc.original_language !== 'English';
-const cites = doc.sections.some((s) => s.items.some((i) => i.proofs?.length));
-// A section's number is shown before its title, unless it is not a number ("conclusion")
-// or the title already says it ("Lord's Day 1").
-const num = (s) => /^\d+(-\d+)?$/.test(s.id) && !(s.title && new RegExp(`\\b${s.id}\\b`).test(s.title)) ? s.id : '';
+const translated = text?.source?.translation && text.source.translation !== 'Original English' ? text.source.translation.replace(/\.$/, '') : '';
+const foreign = text?.original_language && text.original_language !== 'English';
+// A creed's paragraphs, split where the text has a blank line.
+const paras = (t) => String(t ?? '').split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
+const host = (url) => new URL(url).hostname.replace(/^www\./, '');
 ---
-<Docs section="confess" current={slug} title={`${doc.title} · Sola Fide`} description={intro?.line ?? doc.title} source={`src/data/confessions/${slug}.json`}>
+<Docs section="confess" current={slug} title={`${doc.title} · Sola Fide`} description={intro.line} source={hosted ? `src/data/confessions/${slug}.json` : 'src/data/confessions/intros.js'}>
   <article class="confession" data-pagefind-body data-pagefind-meta="project:Creeds and confessions">
-    <p class="eyebrow">{kinds[doc.kind] ?? 'Confession'} · {doc.year}</p>
+    <p class="eyebrow">{hosted ? 'Creed' : intro.kind} · {doc.date}</p>
     <h1 class="title">{doc.title}</h1>
-    {intro && <p class="lede">{intro.intro}</p>}
-    {intro?.note && <p class="note">{intro.note}</p>}
-    <div class="provenance" data-pagefind-ignore>
-      <p><b>Source.</b> {doc.source?.url ? <a href={doc.source.url}>{doc.source.name}</a> : doc.source?.name}.</p>
-      {(foreign || translated) && <p>{foreign && <>First written in {doc.original_language}. </>}{translated && <><b>Translation.</b> {translated}.</>}</p>}
-      <p>
-        It is the historic text, unaltered, and in the public domain. Its English is old: it is
-        kept as it stands, not put into today's words, so that what is read here is what the
-        churches confessed.{cites && ' Choose a number or a reference to read the Scripture it cites.'}
-      </p>
-    </div>
-
-    {today && (
+    {hosted ? (
       <>
+        <p class="lede">{intro.intro}</p>
+        <div class="provenance" data-pagefind-ignore>
+          <p><b>Source.</b> {text.source?.url ? <a href={text.source.url}>{text.source.name}</a> : text.source?.name}.</p>
+          {(foreign || translated) && <p>{foreign && <>First written in {text.original_language}. </>}{translated && <><b>Translation.</b> {translated}.</>}</p>}
+          <p>
+            It is the historic text, unaltered, and in the public domain. Its English is old: it is
+            kept as it stands, not put into today's words, so that what is read here is what the
+            churches confessed.
+          </p>
+        </div>
         <div class="versions" data-pagefind-ignore>
           <div class="tabs" role="tablist" aria-label="Which English to read">
             <button type="button" role="tab" id="tab-modern" aria-controls="modern-english" aria-selected="true">Modern English</button>
@@ -70,112 +53,83 @@ const num = (s) => /^\d+(-\d+)?$/.test(s.id) && !(s.title && new RegExp(`\\b${s.
           </div>
           <p class="choose">Choose which to read. Modern English is our own rendering in today's words; Original English is the historic text, unaltered.</p>
         </div>
-        <section class="part modern" id={unique('modern-english')} role="tabpanel" aria-labelledby="tab-modern">
+        <section class="part modern" id="modern-english" role="tabpanel" aria-labelledby="tab-modern">
           <h2>Modern English</h2>
           {today.paragraphs.map((p) => <p>{p}</p>)}
           {today.notes?.map((n) => <p class="note">{n}</p>)}
           <p class="note">This rendering is Sola Fide's own, made from the historic text so that it can be read easily today. The historic text, under Original English, is the creed.</p>
         </section>
+        <div class="historic" id="historic-text" role="tabpanel" aria-labelledby="tab-historic">
+          <h2>Original English</h2>
+          {text.sections.flatMap((section) => section.items).map((item) => (
+            <div class="item" id={String(item.id)}>
+              <div class="text">
+                {item.label != null && <a class="n" href={`#${item.id}`}>{item.label}.</a>}
+                {paras(item.text).map((p) => <p>{p}</p>)}
+              </div>
+            </div>
+          ))}
+        </div>
+      </>
+    ) : (
+      <>
+        <div class="history">
+          {intro.history.map((p) => <p>{p}</p>)}
+        </div>
+        <aside class="read-it" aria-labelledby="read-it" data-pagefind-ignore>
+          <h2 id="read-it">Read it</h2>
+          {intro.read.before && <p>{intro.read.before}</p>}
+          <p class="go"><a href={intro.read.href}>Read {doc.title} <span>at {host(intro.read.href)}</span></a></p>
+          <p class="edition">{intro.read.note}</p>
+        </aside>
       </>
     )}
-    <div class={today ? 'historic' : undefined} id={today ? unique('historic-text') : undefined} role={today ? 'tabpanel' : undefined} aria-labelledby={today ? 'tab-historic' : undefined}>
-    {today && <h2>Original English</h2>}
-
-    {contents && (
-      <nav class="contents" aria-label="Contents" data-pagefind-ignore>
-        <h2>Contents</h2>
-        <ol>
-          {doc.sections.map((s) => <li><a href={`#${sectionId(s)}`}>{s.title ? <>{num(s) && <span>{num(s)}</span>} {s.title}</> : s.id}</a></li>)}
-        </ol>
-      </nav>
-    )}
-
-    {doc.sections.map((section) => (
-      <section class="part" id={titled ? unique(sectionId(section)) : undefined}>
-        {titled && <h2>{num(section) && <span class="num">{num(section)}</span>}{section.title ?? section.id}</h2>}
-        {section.items.map((item) => {
-          const id = unique(itemId(doc, item));
-          const proofs = item.proofs ?? [];
-          return (
-            <div class={catechism ? 'item qa' : 'item'} id={id}>
-              {catechism && item.question != null ? (
-                <>
-                  <p class="q"><a class="n" href={`#${id}`}>Q. {item.label ?? item.id}.</a> <Fragment set:html={textHtml(item.question, proofs, id).replace(/^<p>|<\/p>$/g, '')} /></p>
-                  <div class="a"><Fragment set:html={textHtml(item.text, proofs, id).replace(/^<p>/, '<p><b class="n">A.</b> ')} /></div>
-                </>
-              ) : (
-                <div class="text">
-                  {item.label != null && <a class="n" href={`#${id}`}>{item.label}.</a>}
-                  <Fragment set:html={textHtml(item.text, proofs, id)} />
-                </div>
-              )}
-              {proofs.length > 0 && (
-                <p class="proofs" data-pagefind-ignore>
-                  {proofs.map((p) => (
-                    <span class="r" id={p.mark != null ? unique(proofId(id, p.mark)) : undefined} data-r={p.refs.join(' ')}>{p.mark != null && <><b>{p.mark}</b>{' '}</>}{formatRefs(p.refs)}</span>
-                  ))}
-                </p>
-              )}
-              {item.revision && (
-                <aside class="revision" aria-label={item.revision.label}>
-                  <p class="rev-label">{item.revision.label}</p>
-                  <Fragment set:html={plainHtml(item.revision.text)} />
-                  {item.revision.source && <p class="rev-source">{item.revision.source}</p>}
-                </aside>
-              )}
-            </div>
-          );
-        })}
-      </section>
-    ))}
-    </div>
   </article>
-  {today && (
+  {hosted && (
     <script is:inline>
-      // Modern English or Original English: one is shown at a time, Modern first. The
-      // reader's choice is kept for the other creeds. With scripting off both are shown.
-      // An address that points into the historic text (#historic-text, #12) opens it.
-      (() => {
-        const panels = { modern: document.getElementById('modern-english'), historic: document.getElementById('historic-text') };
-        const tabs = { modern: document.getElementById('tab-modern'), historic: document.getElementById('tab-historic') };
-        // With the tabs working, each panel's own heading is not needed, and the lines
-        // about where the historic wording is from belong with the historic text.
-        panels.modern.closest('article').classList.add('tabbed');
-        const provenance = document.querySelector('.confession .provenance');
-        if (provenance) panels.historic.prepend(provenance);
-        const show = (which, keep) => {
-          for (const k of Object.keys(panels)) {
-            panels[k].hidden = k !== which;
-            tabs[k].setAttribute('aria-selected', String(k === which));
-            tabs[k].tabIndex = k === which ? 0 : -1;
-          }
-          if (keep) try { localStorage.setItem('creed-english', which); } catch {}
-        };
-        const fromHash = () => {
-          const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-          if (!target) return null;
-          return panels.historic.contains(target) ? 'historic' : panels.modern.contains(target) ? 'modern' : null;
-        };
-        let kept = null;
-        try { kept = localStorage.getItem('creed-english'); } catch {}
-        show(fromHash() ?? (kept === 'historic' ? 'historic' : 'modern'));
-        if (fromHash()) document.getElementById(decodeURIComponent(location.hash.slice(1))).scrollIntoView();
-        for (const k of Object.keys(tabs)) {
-          tabs[k].addEventListener('click', () => show(k, true));
-          tabs[k].addEventListener('keydown', (event) => {
-            if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
-            const other = k === 'modern' ? 'historic' : 'modern';
-            show(other, true);
-            tabs[other].focus();
-          });
-        }
-        addEventListener('hashchange', () => { const w = fromHash(); if (w) show(w); });
-      })();
-    </script>
+          // Modern English or Original English: one is shown at a time, Modern first. The
+          // reader's choice is kept for the other creeds. With scripting off both are shown.
+          // An address that points into the historic text (#historic-text, #12) opens it.
+          (() => {
+            const panels = { modern: document.getElementById('modern-english'), historic: document.getElementById('historic-text') };
+            const tabs = { modern: document.getElementById('tab-modern'), historic: document.getElementById('tab-historic') };
+            // With the tabs working, each panel's own heading is not needed, and the lines
+            // about where the historic wording is from belong with the historic text.
+            panels.modern.closest('article').classList.add('tabbed');
+            const provenance = document.querySelector('.confession .provenance');
+            if (provenance) panels.historic.prepend(provenance);
+            const show = (which, keep) => {
+              for (const k of Object.keys(panels)) {
+                panels[k].hidden = k !== which;
+                tabs[k].setAttribute('aria-selected', String(k === which));
+                tabs[k].tabIndex = k === which ? 0 : -1;
+              }
+              if (keep) try { localStorage.setItem('creed-english', which); } catch {}
+            };
+            const fromHash = () => {
+              const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+              if (!target) return null;
+              return panels.historic.contains(target) ? 'historic' : panels.modern.contains(target) ? 'modern' : null;
+            };
+            let kept = null;
+            try { kept = localStorage.getItem('creed-english'); } catch {}
+            show(fromHash() ?? (kept === 'historic' ? 'historic' : 'modern'));
+            if (fromHash()) document.getElementById(decodeURIComponent(location.hash.slice(1))).scrollIntoView();
+            for (const k of Object.keys(tabs)) {
+              tabs[k].addEventListener('click', () => show(k, true));
+              tabs[k].addEventListener('keydown', (event) => {
+                if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+                const other = k === 'modern' ? 'historic' : 'modern';
+                show(other, true);
+                tabs[other].focus();
+              });
+            }
+            addEventListener('hashchange', () => { const w = fromHash(); if (w) show(w); });
+          })();
+        </script>
   )}
   <nav class="pager" aria-label="More creeds and confessions">
-    {prev ? <a href={href(prev)}><small>Previous</small>{all[prev].title}</a> : <a href="/creeds-and-confessions/"><small>All of them</small>Creeds and confessions</a>}
-    {next ? <a class="next" href={href(next)}><small>Next</small>{all[next].title}</a> : <span></span>}
+    {prev ? <a href={href(prev.slug)}><small>Previous</small>{prev.title}</a> : <a href="/creeds-and-confessions/"><small>All of them</small>Creeds and confessions</a>}
+    {next ? <a class="next" href={href(next.slug)}><small>Next</small>{next.title}</a> : <span></span>}
   </nav>
-  <Scripture />
 </Docs>
