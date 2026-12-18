@@ -11,11 +11,31 @@ import { schaffDoc } from './schaff.mjs';
 import { schaffWCF, schaffWSC, schaffWCFAmerican, schaffWCFAmNotes } from './schaff-westminster.mjs';
 import { parseEnglishRefs } from './refs.mjs';
 import { key } from './collate.mjs';
+import { parseYaml } from './yaml-lite.mjs';
+import { bookCode } from './lib.mjs';
 
 const SRC = srcDir();
 const J = (f) => JSON.parse(fs.readFileSync(path.join(SRC, f), 'utf8'));
 const CJ = 'https://github.com/NonlinearFruit/Creeds.json';
 const problems = [];
+// reformed-standards/compendium (Apache-2.0): Scripture reference lists only, never wording.
+const RS = 'https://github.com/reformed-standards/compendium';
+const Y = (f) => parseYaml(fs.readFileSync(path.join(SRC, f), 'utf8'));
+
+// Put a source's marks into our text, renumbered 1..n in order; marks that cannot be placed lose their place (mark null).
+// reader: the source's answer with each mark as a separate token \u27e8k\u27e9; lists: [{ mark: k, refs }]
+function markText(text, reader, lists) {
+  const placed = lists.length ? placeMarks(text, reader) : null;
+  if (!placed) return { text, proofs: lists.map((x) => ({ mark: null, refs: x.refs })), placed: false };
+  const keys = new Set(lists.map((x) => x.mark));
+  const clean = placed.replace(/\[(\d+)\]/g, (m, k) => (keys.has(k) ? m : ''));
+  const order = [...new Set([...clean.matchAll(/\[(\d+)\]/g)].map((x) => x[1]))];
+  const renum = new Map(order.map((k, i) => [k, String(i + 1)]));
+  const proofs = lists.filter((x) => renum.has(x.mark)).map((x) => ({ mark: renum.get(x.mark), refs: x.refs }))
+    .sort((x, y) => Number(x.mark) - Number(y.mark));
+  for (const x of lists) if (!renum.has(x.mark)) proofs.push({ mark: null, refs: x.refs });
+  return { text: clean.replace(/\[(\d+)\]/g, (_, k) => `[${renum.get(k)}]`), proofs, placed: true };
+}
 
 // Creeds.json sometimes joins two references with a comma ("Heb.9.12,Heb.9.25-Heb.9.26"): split them.
 function cleanRefs(list, where) {
@@ -116,13 +136,31 @@ const REVISIONS = {
 // ---------------- Shorter Catechism ----------------
 {
   const w = J('westminster_shorter_catechism.json');
+  const rsw = Y('rs-wsc.yaml').questions;
   const items = w.Data.map((q) => {
     const sq = sWSC.find((x) => x.n === q.Number) || { q: '', a: '' };
+    let text = adopt('wsc', String(q.Number), q.Answer.trim(), sq.a), proofs = [];
+    const rq = rsw.find((x) => x.number === q.Number);
+    if (!rq) throw new Error('reformed-standards WSC lacks Q.' + q.Number);
+    const verses = rq.verses || {};
+    const letters = Object.keys(verses);
+    if (letters.length) {
+      // a letter the source puts in two places cannot become one mark: its list is given unplaced
+      const uses = {};
+      for (const m of rq.answer.matchAll(/\[([a-z]+)\]/g)) uses[m[1]] = (uses[m[1]] || 0) + 1;
+      const dup = letters.filter((k) => uses[k] > 1);
+      if (dup.length) problems.push(`wsc ${q.Number}: the source repeats [${dup.join('], [')}]; that list is given unplaced`);
+      const lists = letters.filter((k) => !dup.includes(k)).map((k) => ({ mark: String(letters.indexOf(k) + 1), refs: verses[k] }));
+      for (const k of letters) for (const r of verses[k]) if (!REF_RE.test(r)) problems.push(`wsc ${q.Number}: bad ref ${r}`);
+      const reader = rq.answer.replace(/\s*\[([a-z]+)\]/g, (_, k) => (dup.includes(k) ? ' ' : ` \u27e8${letters.indexOf(k) + 1}\u27e9 `));
+      const r = markText(text, reader, lists);
+      if (!r.placed) problems.push(`wsc ${q.Number}: marks could not be placed; proofs listed unplaced`);
+      text = r.text; proofs = [...r.proofs, ...dup.map((k) => ({ mark: null, refs: verses[k] }))];
+    } else problems.push(`wsc ${q.Number}: no proofs in the reformed-standards file`);
     return {
       id: String(q.Number), label: String(q.Number),
       question: adopt('wsc', `${q.Number}q`, q.Question, sq.q),
-      text: adopt('wsc', String(q.Number), q.Answer.trim(), sq.a),
-      proofs: [], revision: null,
+      text, proofs, revision: null,
     };
   });
   writeJson(path.join(OUT, 'westminster-shorter-catechism.json'), {
@@ -215,6 +253,20 @@ function placeMarks(orig, reader) {
 }
 {
   const w = J('london_baptist_1689.json');
+  const rs89 = Y('rs-1689.yaml').chapters;
+  const rsVerses = (c, a) => ((rs89.find((x) => x.number === Number(c)) || { articles: [] }).articles.find((x) => x.number === Number(a)) || {}).verses || [];
+  const dropped = {};
+  const LONG = { Chronicles: 'Chr', Samuel: 'Sam', Kings: 'Kgs', Corinthians: 'Cor', Thessalonians: 'Thess', Timothy: 'Tim', Peter: 'Pet', Canticles: 'Song', Romans: 'Rom', Galatians: 'Gal', Exodus: 'Exod' };
+  // "Rom 8:30 Romans 9:11" -> ['Rom.8.30', 'Rom.9.11']; "Psalms 107" -> ['Ps.107']; "3John 8-10" -> ['3John.1.8'] (one-chapter book).
+  // A book named without a number ("Rom etc") gives nothing, since it cannot say which references were meant.
+  const ONE = ['Obad', 'Phlm', '2John', '3John', 'Jude'];
+  const startsIn = (str) => [...str.matchAll(/([123])?\s?([A-Z][a-z]+)\.?\s+(\d+)(?::(\d+))?(?=[-:,;)]|\s*$)/g)].map((m) => {
+    const name = LONG[m[2]] || m[2];
+    const b = bookCode((m[1] || '') + name) || bookCode(name);
+    if (!b) return null;
+    if (ONE.includes(b) && !m[4]) return `${b}.1.${m[3]}`;
+    return m[4] ? `${b}.${m[3]}.${m[4]}` : `${b}.${m[3]}`;
+  }).filter(Boolean);
   const sections = [];
   for (const c of w.Data) {
     const rr = readerChapter(Number(c.Chapter));
@@ -225,10 +277,10 @@ function placeMarks(orig, reader) {
       if (p) {
         const parsed = Object.entries(p.refs).map(([k, v]) => {
           const r = parseEnglishRefs(v);
-          for (const b of r.bad) problems.push(`1689 ${id} proof ${k}: could not read "${b}"`);
+          for (const b of r.bad) { problems.push(`1689 ${id} proof ${k}: could not read "${b}"`); (dropped[id] ||= []).push(b); }
           return { mark: k, refs: r.refs };
         });
-        const plain = p.plain.map((v) => { const r = parseEnglishRefs(v); for (const b of r.bad) problems.push(`1689 ${id} proofs: could not read "${b}"`); return { mark: null, refs: r.refs }; });
+        const plain = p.plain.map((v) => { const r = parseEnglishRefs(v); for (const b of r.bad) { problems.push(`1689 ${id} proofs: could not read "${b}"`); (dropped[id] ||= []).push(b); } return { mark: null, refs: r.refs }; });
         let placed = parsed.length ? placeMarks(text, p.text) : null;
         if (placed) {
           // a mark the page shows with no matching reference list is not carried over
@@ -249,6 +301,18 @@ function placeMarks(orig, reader) {
         proofs = proofs.filter((x) => x.refs.length);
         for (const x of proofs) for (const r of x.refs) if (!REF_RE.test(r)) problems.push(`1689 ${id}: bad ref ${r}`);
       } else problems.push(`1689 ${id}: no paragraph in the Reformed Reader edition; no proofs`);
+      const rsv = rsVerses(c.Chapter, s.Section);
+      for (const r of rsv) if (!REF_RE.test(r)) throw new Error(`reformed-standards 1689 ${id}: bad ref ${r}`);
+      if (!proofs.length) {
+        if (rsv.length) { proofs = [{ mark: null, refs: rsv }]; problems.push(`1689 ${id}: proofs taken from reformed-standards: ${rsv.join(' ')}`); }
+        else problems.push(`1689 ${id}: no proofs in reformed-standards either`);
+      } else if (dropped[id]) {
+        const starts = dropped[id].flatMap(startsIn);
+        const have = new Set(proofs.flatMap((x) => x.refs));
+        const add = rsv.filter((r) => { const st = r.split('-')[0]; return starts.some((x) => st === x || (x.split('.').length === 2 && st.startsWith(x + '.'))) && !have.has(r); });
+        if (add.length) proofs.push({ mark: null, refs: add });
+        problems.push(`1689 ${id}: for unreadable ${JSON.stringify(dropped[id])} added from reformed-standards: ${add.join(' ') || '(nothing)'}`);
+      }
       return { id, label: String(s.Section), question: null, text, proofs, revision: null };
     });
     sections.push({ id: String(c.Chapter), title: rr.title, items });

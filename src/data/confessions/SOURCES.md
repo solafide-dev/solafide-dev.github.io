@@ -17,6 +17,7 @@ No modern or copyrighted Bible text is used anywhere. Scripture references are b
   - Its Nicene and Athanasian wording was not used either; Schaff's is used.
   - Its Heidelberg Scripture reference lists *were* used, since references are facts.
 - **The Reformed Reader** (reformedreader.org, © 1999). This was used for the 1689 Scripture reference lists, the positions of their marks, and the chapter titles only. None of its wording was used.
+- **reformed-standards/compendium** (https://github.com/reformed-standards/compendium, Apache-2.0; the data behind reformedstandards.com). This was used for Scripture reference lists and mark positions only: the Shorter Catechism proofs (`data/westminster/wsc.yaml`) and the 1689 gaps (`data/second-london/1689-confession.yaml`). None of its wording was used. The files are read by `scripts/confessions/yaml-lite.mjs`.
 
 ## Editorial treatment common to Schaff texts
 
@@ -76,7 +77,10 @@ No modern or copyrighted Bible text is used anywhere. Scripture references are b
 ### canons-of-dort.json
 - **Source:** Schaff vol. 3, English of the Constitution of the Reformed (Dutch) Church in America. CCEL `creeds3.iv.xvi`.
 - **Content:** 5 sections: the four heads (III and IV together) and the Conclusion. The heads have 18, 9, 17 and 15 articles, and the Conclusion has 5 paragraphs.
-- **MISSING: the Rejections of Errors.** Schaff's English does not contain them. The only old English translation found (Thomas Scott, 1818) was available only as OCR, so they are left out.
+- **MISSING: the Rejections of Errors.** Schaff's English does not contain them, and no public-domain English text of them was found that a program could copy. What was tried (December 2026):
+  - **EEBO-TCP** (public domain, CC0). The full catalogue (`textcreationpartnership/Texts`, `TCP.csv`, about 61,000 EEBO, ECCO and Evans titles) was searched for Dort, Dordrecht, synod(e), "five articles", "iudgement of the synode", Nederlandse Hervormde Kerk, Reformed Dutch Church and Brandt, and the STC numbers near 7066 were looked up. GitHub code search over the organisation was run for phrases of the 1619 translation. The 1619 London "Judgement of the Synode holden at Dort" has not been transcribed. The nearest titles are other works: A20668, the British divines' *Collegiat suffrage* (1629); A14096, Twisse; and A02253, *A ioynt attestation*. Brandt's *History* (English, 1720-23), which prints the judgement, is not in ECCO-TCP. The Oxford Text Archive holds the same TCP texts. The EEBO search pages at quod.lib.umich.edu sit behind a bot challenge and could not be searched directly.
+  - **Thomas Scott, *The Articles of the Synod of Dort* (1818; Philadelphia 1841 and later).** Project Gutenberg (its search returned nothing), CCEL and Wikisource have no transcription. Wikisource has only a scan-index page for the Reformed Dutch Church's Constitution, which in any case gives no rejections. archive.org has six scans with OCR text: articlesofsynodo1841syno, articlesofsynodo00syno_2, articlesofsynodo00syno, thearticlesofthe00scotuoft, india.history.resource.18439 and articlesofsynodo00dort. The 1841 text was read at the Second Head's rejections. It has OCR faults in nearly every paragraph ("hitpself", "liath", "verv", "cross^^", "Rev. xiii, S."). Running heads and Scott's footnotes are mixed into the text, along with his Latin glosses ("{nominatim}", "{sarta tecta}"). It cannot be copied without retyping, so it was not used.
+  - The modern translations (CRC 1986 and 2011, Protestant Reformed, Canadian Reformed, URCNA) are under copyright and were not used.
 - **Typo:** CCEL prints some labels "Aet." for "Art."; the labels were normalised by the parser.
 
 ### westminster-confession.json
@@ -105,7 +109,9 @@ No modern or copyrighted Bible text is used anywhere. Scripture references are b
     - Q.47 "the giving that worship";
     - Q.54 "reverent use";
     - Q.97 "required to the worthy".
-- **MISSING: proofs.** No public-domain source was found from which a program could take the proofs reliably. The 1655 printing has them only in its margins, in OCR. So `proofs` is empty throughout.
+- **Proofs:** the reference lists and mark positions come from reformed-standards/compendium `data/westminster/wsc.yaml`. That repository keeps the PCA's proof texts in a separate file, `wsc-pca.yaml`, so `wsc.yaml` is its edition of the Assembly's proofs. The lists were not checked against a 17th-century printing. The marks were carried into our text by word alignment. All of them placed, and no word of the text changed.
+  - Q.8 has no proofs in that file, so it has none here.
+  - Q.97 repeats [e] ("new obedience[e] … judgment to themselves[e]"), and Q.100 repeats [a] ("in heaven[a] … holy reverence[a]"). A mark cannot stand twice, so in each case that letter's list (1Cor.5.7-1Cor.5.8; Matt.6.9) is given with `mark: null` and its marks are not in the text.
 
 ### westminster-larger-catechism.json
 - **Source:** Creeds.json `AnswerWithProofs` and `Proofs`.
@@ -123,23 +129,24 @@ No modern or copyrighted Bible text is used anywhere. Scripture references are b
 - **Proofs:** reference lists from The Reformed Reader (`reformedreader.org/rbs/1689/chNN.htm`).
   - Where its marks could be placed in the old text, they are inserted as [n].
   - Otherwise the lists are given with `mark: null`. Most of that site gives a plain "( … )" list per paragraph.
-- **MISSING proofs:**
-  - 3.6 and 3.7: the page has no such paragraphs.
-  - 29.4: no list on the page.
-- **References that could not be read and were dropped** (other refs in the same paragraph kept):
-  - 5.4 "2Sam 1 Chronicles 21:1"
-  - 6.2 "Rom etc"
-  - 6.3 "Rom 6:20 Romans 5:12"
-  - 7.3 "Rom &c"
-  - 8.4 "Gal 4:4"
-  - 10.1 "Canticles 1:4"
-  - 15.5 "Isa 1:16-18 Isaiah 55:7"
-  - 17.2 "Rom 8:30 Romans 9:11"
-  - 19.6 "Rom etc"
-  - 22.5 "Exod Psalms 107"
-  - 23.4 "Ps 24:4 ) (Ps. 24:4"
-  - 26.14 "3John 8-10"
-  - 30.3 "1Cor etc"
+- **Gaps filled from reformed-standards/compendium** (`data/second-london/1689-confession.yaml`), each given as one `mark: null` list:
+  - 3.6 and 3.7 (The Reformed Reader has no such paragraphs). 3.6's list names 2Thess.2.13 twice, as that file does.
+  - 23.4 and 29.4, whose lists on The Reformed Reader were unreadable or absent.
+- **References The Reformed Reader gives in a form that could not be read.** Where the unreadable string names a chapter and verse, that reference was taken from reformed-standards and added as an extra `mark: null` list. Where it names only a book ("Rom etc"), nothing was added, since it does not say which references were meant:
+  - 5.4 "2Sam 1 Chronicles 21:1": added 1Chr.21.1 (2Sam.24.1 was already read).
+  - 6.2 "Rom etc": nothing added.
+  - 6.3 "Rom 6:20 Romans 5:12": added Rom.6.20, Rom.5.12.
+  - 7.3 "Rom &c": nothing added.
+  - 8.4 "Gal 4:4": added Gal.4.4.
+  - 10.1 "Canticles 1:4": added Song.1.4.
+  - 15.5 "Isa 1:16-18 Isaiah 55:7": added Isa.1.16-Isa.1.18, Isa.55.7.
+  - 17.2 "Rom 8:30 Romans 9:11": added Rom.8.30, Rom.9.11.
+  - 19.6 "Rom etc": nothing added.
+  - 22.5 "Exod Psalms 107": added Ps.107 (the Exodus reference has no number and is lost).
+  - 23.4 "Ps 24:4 ) (Ps. 24:4": the whole list (Ps.24.4) is from reformed-standards, as above.
+  - 26.14 "3John 8-10": added 3John.1.8-3John.1.10.
+  - 30.3 "1Cor etc": nothing added.
+- **Doubtful references, left as read:** The Reformed Reader's 5.4 list prints "Psalms 76;10", which was read as Ps.76 and Ps.10 (reformed-standards has Ps.76.10). It also prints "Psalms 1:21" (given as Ps.1.21, a verse that does not exist) and "Genesis 1:20" (reformed-standards has the same).
 - **Note:** the proof positions and reference lists were not checked against the 1677/1689 printing.
 
 ## Spot checks by eye
@@ -159,11 +166,11 @@ On the coordinator's instruction, no further collation was done. The fuller thre
 ## Unverified or missing, in one list
 
 - **Canons of Dort:** the Rejections of Errors are missing.
-- **WSC:** proofs are missing.
+- **WSC proofs:** they come from a modern compilation (reformed-standards), not checked against a 17th-century printing. Q.8 has no proofs. The lists for Q.97 [e] and Q.100 [a] are unplaced, because that file repeats those marks.
 - **1689:**
-  - no proofs for 3.6, 3.7 and 29.4;
-  - 13 unreadable references dropped;
-  - mark positions and chapter titles come from a modern site and were not checked against an old printing.
+  - four unreadable references ("Rom etc" ×2, "Rom &c", "1Cor etc") and the number-less "Exod" in 22.5 could not be recovered;
+  - 5.4's "Psalms 76;10" was read as Ps.76 and Ps.10, and "Psalms 1:21" as Ps.1.21;
+  - reference lists, mark positions and chapter titles come from modern sites and were not checked against an old printing.
 - **WLC:** Q.32 has a repeated mark [5], which fails the check script.
 - **Heidelberg:**
   - Q.80 has a trailing ")";

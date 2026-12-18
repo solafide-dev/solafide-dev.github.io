@@ -487,7 +487,22 @@
           "label": "6",
           "question": null,
           "text": "As God hath appointed the Elect unto glory, so he hath by the eternal and most free purpose of his will, fore-ordained all the means thereunto, wherefore they who are elected, being faln in Adam, are redeemed by Christ, are effectually called unto faith in Christ, by his spirit working in due season, are justifyed, adopted, sanctified, and kept by his power through faith unto salvation; neither are any other redeemed by Christ, or effectually called, justified, adopted, sanctified, and saved, but the Elect only.",
-          "proofs": [],
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "1Pet.1.2",
+                "2Thess.2.13",
+                "1Thess.5.9-1Thess.5.10",
+                "Rom.8.30",
+                "2Thess.2.13",
+                "1Pet.1.5",
+                "John.10.26",
+                "John.17.9",
+                "John.6.64"
+              ]
+            }
+          ],
           "revision": null
         },
         {
@@ -495,7 +510,20 @@
           "label": "7",
           "question": null,
           "text": "The Doctrine of this high mystery of predestination, is to be handled with special prudence, and care; that men attending the will of God revealed in his word, and yeilding obedience thereunto, may from the certainty of their effectual vocation, be assured of their eternal election; so shall this doctrine afford matter of praise, reverence, and admiration of God, and of humility, diligence, and abundant consolation, to all that sincerely obey the Gospel.",
-          "proofs": [],
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "1Thess.1.4-1Thess.1.5",
+                "2Pet.1.10",
+                "Eph.1.6",
+                "Rom.11.33",
+                "Rom.11.5-Rom.11.6",
+                "Rom.11.20",
+                "Luke.10.20"
+              ]
+            }
+          ],
           "revision": null
         }
       ]
@@ -649,6 +677,12 @@
                 "Ps.1.21",
                 "1John.2.16"
               ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "1Chr.21.1"
+              ]
             }
           ],
           "revision": null
@@ -787,6 +821,13 @@
                 "Heb.2.14",
                 "Heb.2.15",
                 "1Thess.1.10"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.6.20",
+                "Rom.5.12"
               ]
             }
           ],
@@ -1033,6 +1074,12 @@
                 "Rom.14.10",
                 "Acts.1.11",
                 "2Pet.2.4"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Gal.4.4"
               ]
             }
           ],
@@ -1285,6 +1332,12 @@
                 "Ezek.36.27",
                 "Eph.1.19",
                 "Ps.110.3"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Song.1.4"
               ]
             }
           ],
@@ -1766,6 +1819,13 @@
               "refs": [
                 "Rom.6.23"
               ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Isa.1.16-Isa.1.18",
+                "Isa.55.7"
+              ]
             }
           ],
           "revision": null
@@ -1978,6 +2038,13 @@
                 "Heb.6.18",
                 "1John.3.9",
                 "Jer.32.40"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.8.30",
+                "Rom.9.11"
               ]
             }
           ],
@@ -2537,6 +2604,12 @@
                 "Joel.2.12",
                 "Exod.15.1-Exod.15.19"
               ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Ps.107"
+              ]
             }
           ],
           "revision": null
@@ -2666,7 +2739,14 @@
           "label": "4",
           "question": null,
           "text": "An Oath is to be taken in the plain, and common sense of the words; without equivocation, or mental reservation.",
-          "proofs": [],
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Ps.24.4"
+              ]
+            }
+          ],
           "revision": null
         },
         {
@@ -3096,6 +3176,12 @@
                 "Rom.16.1",
                 "Rom.16.2"
               ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "3John.1.8-3John.1.10"
+              ]
             }
           ],
           "revision": null
@@ -3289,7 +3375,15 @@
           "label": "4",
           "question": null,
           "text": "Immersion, or dipping of the person in water, is necessary to the due administration of this ordinance.",
-          "proofs": [],
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Matt.3.16",
+                "John.3.23"
+              ]
+            }
+          ],
           "revision": null
         }
       ]
