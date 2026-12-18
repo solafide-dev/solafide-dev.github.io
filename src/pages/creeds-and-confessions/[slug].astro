@@ -3,6 +3,7 @@ import Docs from '../../layouts/Docs.astro';
 import Scripture from '../../components/Scripture.astro';
 import { documents, listed, href, itemId, sectionId, proofId, textHtml, plainHtml, wantsContents } from '../../lib/confessions.js';
 import { formatRefs } from '../../lib/scripture.js';
+import { modern } from '../../data/confessions/modern.js';
 
 // One page for each creed and confession: its title, our short introduction, where its
 // wording is from, a table of contents when it is long, and then the whole text. Every
@@ -22,6 +23,9 @@ const all = documents();
 const doc = all[slug];
 const intro = listed().flatMap((g) => g.docs).find((d) => d.slug === slug)?.intro;
 const catechism = doc.kind === 'catechism';
+// Our own rendering in today's English, where there is one (the four creeds). It is shown
+// above the historic text, which stays whole and unaltered below it.
+const today = modern[slug];
 const kinds = { creed: 'Creed', confession: 'Confession', catechism: 'Catechism', canons: 'Canons' };
 
 // Every id on the page is checked to be unique, so a link to one always lands.
@@ -56,6 +60,26 @@ const num = (s) => /^\d+(-\d+)?$/.test(s.id) && !(s.title && new RegExp(`\\b${s.
         churches confessed.{cites && ' Choose a number or a reference to read the Scripture it cites.'}
       </p>
     </div>
+
+    {today && (
+      <>
+        <div class="versions" data-pagefind-ignore>
+          <div class="tabs" role="tablist" aria-label="Which English to read">
+            <button type="button" role="tab" id="tab-modern" aria-controls="modern-english" aria-selected="true">Modern English</button>
+            <button type="button" role="tab" id="tab-historic" aria-controls="historic-text" aria-selected="false">Original English</button>
+          </div>
+          <p class="choose">Choose which to read. Modern English is our own rendering in today's words; Original English is the historic text, unaltered.</p>
+        </div>
+        <section class="part modern" id={unique('modern-english')} role="tabpanel" aria-labelledby="tab-modern">
+          <h2>Modern English</h2>
+          {today.paragraphs.map((p) => <p>{p}</p>)}
+          {today.notes?.map((n) => <p class="note">{n}</p>)}
+          <p class="note">This rendering is Sola Fide's own, made from the historic text so that it can be read easily today. The historic text, under Original English, is the creed.</p>
+        </section>
+      </>
+    )}
+    <div class={today ? 'historic' : undefined} id={today ? unique('historic-text') : undefined} role={today ? 'tabpanel' : undefined} aria-labelledby={today ? 'tab-historic' : undefined}>
+    {today && <h2>Original English</h2>}
 
     {contents && (
       <nav class="contents" aria-label="Contents" data-pagefind-ignore>
@@ -104,7 +128,51 @@ const num = (s) => /^\d+(-\d+)?$/.test(s.id) && !(s.title && new RegExp(`\\b${s.
         })}
       </section>
     ))}
+    </div>
   </article>
+  {today && (
+    <script is:inline>
+      // Modern English or Original English: one is shown at a time, Modern first. The
+      // reader's choice is kept for the other creeds. With scripting off both are shown.
+      // An address that points into the historic text (#historic-text, #12) opens it.
+      (() => {
+        const panels = { modern: document.getElementById('modern-english'), historic: document.getElementById('historic-text') };
+        const tabs = { modern: document.getElementById('tab-modern'), historic: document.getElementById('tab-historic') };
+        // With the tabs working, each panel's own heading is not needed, and the lines
+        // about where the historic wording is from belong with the historic text.
+        panels.modern.closest('article').classList.add('tabbed');
+        const provenance = document.querySelector('.confession .provenance');
+        if (provenance) panels.historic.prepend(provenance);
+        const show = (which, keep) => {
+          for (const k of Object.keys(panels)) {
+            panels[k].hidden = k !== which;
+            tabs[k].setAttribute('aria-selected', String(k === which));
+            tabs[k].tabIndex = k === which ? 0 : -1;
+          }
+          if (keep) try { localStorage.setItem('creed-english', which); } catch {}
+        };
+        const fromHash = () => {
+          const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+          if (!target) return null;
+          return panels.historic.contains(target) ? 'historic' : panels.modern.contains(target) ? 'modern' : null;
+        };
+        let kept = null;
+        try { kept = localStorage.getItem('creed-english'); } catch {}
+        show(fromHash() ?? (kept === 'historic' ? 'historic' : 'modern'));
+        if (fromHash()) document.getElementById(decodeURIComponent(location.hash.slice(1))).scrollIntoView();
+        for (const k of Object.keys(tabs)) {
+          tabs[k].addEventListener('click', () => show(k, true));
+          tabs[k].addEventListener('keydown', (event) => {
+            if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+            const other = k === 'modern' ? 'historic' : 'modern';
+            show(other, true);
+            tabs[other].focus();
+          });
+        }
+        addEventListener('hashchange', () => { const w = fromHash(); if (w) show(w); });
+      })();
+    </script>
+  )}
   <nav class="pager" aria-label="More creeds and confessions">
     {prev ? <a href={href(prev)}><small>Previous</small>{all[prev].title}</a> : <a href="/creeds-and-confessions/"><small>All of them</small>Creeds and confessions</a>}
     {next ? <a class="next" href={href(next)}><small>Next</small>{all[next].title}</a> : <span></span>}
