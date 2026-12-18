@@ -102,7 +102,7 @@ export const intros = {
     history: [
       "The Second London Baptist Confession was written by English Baptists who held the Reformed teaching on salvation, known as Particular Baptists. It was first published in London in 1677, without its authors' names, under the title A Confession of Faith put forth by the Elders and Brethren of many Congregations of Christians, Baptized upon Profession of their Faith, in London and the Country. It is a revision of the Savoy Declaration of 1658, which English Congregationalists had made from the Westminster Confession, changed to set out Baptist convictions.",
       'In 1689 Parliament passed the Act of Toleration, and that September representatives of more than a hundred Baptist churches met in London and endorsed the confession, which is why it is known by that year. Its thirty-two chapters follow the Westminster Confession closely, often word for word. It differs chiefly on baptism, which it gives to those who profess faith, and on the church and its officers.',
-      'In America the Philadelphia Baptist Association adopted it in 1742, with two added articles, as the Philadelphia Confession. Baptist churches around the world still hold the 1689 confession as the fullest statement of what they believe.',
+      'In America the Philadelphia Baptist Association adopted it in 1742, with two added articles, as the Philadelphia Confession. Reformed Baptist churches around the world still hold the 1689 confession as their statement of faith.',
     ],
     read: {
       href: 'https://www.the1689confession.com/',
