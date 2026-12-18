@@ -1,7 +1,7 @@
 // Reading Schaff's Creeds of Christendom (CCEL ThML) two-column tables.
 import fs from 'node:fs';
 import path from 'node:path';
-import { parseXml, byId, findAll, textOf, norm, refsFromParsed } from './lib.mjs';
+import { parseXml, byId, findAll, textOf, norm, refsFromNode } from './lib.mjs';
 
 const cache = {};
 export function schaffDoc(src, vol) {
@@ -17,11 +17,11 @@ export function cellText(node) {
   for (const n of findAll(node, (n) => n.tag === 'scripRef')) {
     let p = n.parent, inNote = false;
     while (p && p !== node) { if (p.tag === 'note') inNote = true; p = p.parent; }
-    if (!inNote && n.attrs.parsed) refs.push(...refsFromParsed(n.attrs.parsed));
+    if (!inNote && n.attrs.parsed) refs.push(...refsFromNode(n));
   }
   const noteRefs = [];
   for (const n of findAll(node, (n) => n.tag === 'note')) {
-    for (const s of findAll(n, (x) => x.tag === 'scripRef')) if (s.attrs.parsed) noteRefs.push(...refsFromParsed(s.attrs.parsed));
+    for (const s of findAll(n, (x) => x.tag === 'scripRef')) if (s.attrs.parsed) noteRefs.push(...refsFromNode(s));
   }
   return { text: textOf(node), refs, noteRefs };
 }

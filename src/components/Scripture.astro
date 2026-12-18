@@ -103,12 +103,17 @@ const names = Object.fromEntries(BOOKS.map((b) => [b.code, b.name]));
       const verses = chapters[c - 1] || [];
       verses.forEach((text, i) => {
         const n = i + 1;
-        if (!text) return; // a verse the translation leaves out
+        if (!text) return; // a verse the translation leaves out, and no other has
         if (c === from.c && from.v && n < from.v) return;
         if (c === to.c && to.v && n > to.v) return;
         if (many && count >= MOST) { cut = true; return; }
         count++;
-        p.append(el('sup', '', many ? `${c}:${n}` : `${n}`), `${text} `);
+        p.append(el('sup', '', many ? `${c}:${n}` : `${n}`));
+        // A verse the Berean Standard Bible leaves out of its text is shown from the King
+        // James Version (scripts/bible.mjs), and says so.
+        if (typeof text === 'object') {
+          p.append(`${text.kjv} `, el('span', 'vp-kjv', '(King James Version. The Berean Standard Bible leaves this verse out of its text, because the earliest manuscripts do not have it.) '));
+        } else p.append(`${text} `);
       });
     }
     // No verses: either the reference names a verse the Bible does not have (a misprint

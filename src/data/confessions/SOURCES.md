@@ -180,3 +180,11 @@ On the coordinator's instruction, no further collation was done. The fuller thre
   - Heidelberg: Q.4 "commandmen", Q.92 "thon";
   - Belgic titles: "OP", "PROM", "CHRIST'".
 - **Spelling:** the Westminster texts are in the modernised spelling of Creeds.json, not the 1647 spelling. Only their wording was checked against the old printings, and the OCR alignment covered 81–84% of the words.
+
+## Reference corrections made by reading the sources (2026-12-18)
+
+No word of any text was changed; these are reference lists only.
+
+- **Belgic Confession.** The references are Schaff's footnotes to the French column, read from CCEL's ThML. CCEL's machine-readable tag for each reference (`parsed`) drops the hundred from a Psalm written in Roman numerals: "Psa. cii. 19" is tagged Psalm 2:19. Fifteen Psalm references were wrong for that reason, some pointing at verses that exist. They are now read from the Roman numeral as printed (`refsFromNode` in `scripts/confessions/lib.mjs`). "Gal. v. l" (a letter l printed or transcribed for the figure 1) is Galatians 5:1. Two footnotes follow the French Bible's verse numbers, which count a Psalm's title as a verse: "Psa. xlix. 21" and "Psa. lxii. 13" are given as Psalm 49:20 and 62:12, as an English Bible numbers them. One footnote is a misprint in Schaff himself, "Gal. xxx. 15" (article 7); it is kept as printed and opens no passage.
+- **1689.** Eight slips in The Reformed Reader's lists were corrected, each named with its evidence in `scripts/confessions/corrections.mjs`: 5.4 (Psalm 76:10, Genesis 50:20, Psalm 50:21), 7.3 (Hebrews 11:6, 13), 8.2 (Galatians 4:4), 17.2 (Romans 9:16), 29.1 (Colossians 2:12), 30.6 (Luke 24:6, 39). They were found by comparing every section's list with reformed-standards/compendium and reading the differences against the 1719 London printing. The two modern lists share some slips, so the 1689's other references are not proven against an old printing.
+- **Verses the Berean Standard Bible leaves out** (Acts 8:37, Matthew 23:14, Mark 9:44 and 9:46, cited by the Westminster documents, the 1689 and the Belgic) are shown in the popup from the King James Version, with a note saying so (`scripts/bible.mjs`).

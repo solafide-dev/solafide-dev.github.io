@@ -3,7 +3,7 @@
 // usage: node build-reformed.mjs <source folder: creeds3.xml, the two Lord's Day OCR texts, heidelberg_catechism.json>
 import fs from 'node:fs';
 import path from 'node:path';
-import { byId, findAll, textOf, norm, writeJson, OUT, srcDir, roman, refsFromParsed, REF_RE } from './lib.mjs';
+import { byId, findAll, textOf, norm, writeJson, OUT, srcDir, roman, refsFromParsed, refsFromNode, REF_RE } from './lib.mjs';
 import { schaffDoc, rows, join, cellText } from './schaff.mjs';
 import { stripGlosses, logRemoved } from './glosses.mjs';
 import { lordsDays } from './lords-days.mjs';
@@ -129,7 +129,7 @@ const nullProof = (refs) => (refs.length ? [{ mark: null, refs: uniq(refs) }] : 
     }
     lastWasHead = false;
     if (!cur) continue;
-    const refs = findAll(p, (n) => n.tag === 'scripRef' && n.attrs.parsed).flatMap((n) => refsFromParsed(n.attrs.parsed));
+    const refs = findAll(p, (n) => n.tag === 'scripRef' && n.attrs.parsed).flatMap((n) => refsFromNode(n));
     const m = t.match(/^A[a-z]t\.\s*([IVXL]+)\.\s*([\s\S]*)$/);
     if (m && !cur.conclusion) { art = { n: roman(m[1]), paras: [m[2]], refs: [...refs] }; cur.items.push(art); continue; }
     if (cur.conclusion) { cur.items.push({ n: cur.items.length + 1, paras: [t], refs }); continue; }

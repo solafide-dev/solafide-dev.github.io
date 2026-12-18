@@ -182,6 +182,7 @@ sup { line-height: 0; }
 .vp-body h3 { font-family: var(--mono); font-weight: 400; font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin: 0.9rem 0 0.2rem; }
 .vp-body p { margin: 0 0 0.6rem; }
 .vp-body sup { font-family: var(--mono); font-size: 0.62rem; color: var(--gold); margin-right: 0.2rem; }
+.vp-kjv { font-size: 0.85em; opacity: 0.75; font-style: italic; }
 .vp-none { color: var(--muted); font-style: italic; }
 .vp-more a, .vp footer a { color: var(--gold); }
 .vp footer { padding: 0.6rem 1rem 0.75rem; border-top: 1px solid var(--line); font-size: 0.8rem; color: var(--muted); }
