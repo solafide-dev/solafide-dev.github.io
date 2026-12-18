@@ -7,7 +7,7 @@ import { guidesFor, grouped, readmeFor } from '../../lib/guides.js';
 // Where a project's files are in its repository: at the top, or in a folder of it.
 const inRepo = (project, file) => `https://github.com/${project.repo}/blob/main/${project.path ? project.path + '/' : ''}${file}`;
 
-// A project's front page (/sermon-kit/), which is its README, and one page per guide.
+// A project's front page (/church-kit/), which is its README, and one page per guide.
 export async function getStaticPaths() {
   const paths = [];
   for (const project of projects) {

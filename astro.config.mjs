@@ -9,7 +9,7 @@ import { projects } from './src/data/projects.js';
 //   a link to a project's README                  ->  that project's front page
 //   a link to anything else in the repository     ->  that file on GitHub
 //
-// Two projects can share a repository (the Sermon Indexer ships inside Sermon Kit), so a
+// Two projects can share a repository (the Sermon Indexer ships inside ChurchKit), so a
 // link is first worked out as a path from the top of the repository, and then matched
 // against every project that lives there.
 function repoLinks() {
@@ -58,29 +58,55 @@ function repoLinks() {
 
 // Addresses that have moved. Each old one sends its reader to where that subject is now.
 const moved = {
-  // The project was called Sermon Indexer, at /sermon-index/, before it became Sermon Kit.
+  // The project was called Sermon Indexer, at /sermon-index/, before it became Sermon Kit, which became ChurchKit.
   // The website has its own guides again, as the Sermon Indexer, at /sermon-indexer/.
   '/sermon-index': '/sermon-indexer/',
-  '/sermon-index/getting-started': '/sermon-kit/start/',
-  '/sermon-index/sources': '/sermon-kit/website-from-posts/',
-  '/sermon-index/backfill': '/sermon-kit/old-recordings/',
-  '/sermon-index/weekly': '/sermon-kit/automate-the-week/',
-  '/sermon-index/fixing-things': '/sermon-kit/fixing-things/',
-  '/sermon-index/updating': '/sermon-kit/updating/',
-  '/sermon-index/data-format': '/sermon-kit/data-format/',
+  '/sermon-index/getting-started': '/church-kit/start/',
+  '/sermon-index/sources': '/church-kit/website-from-posts/',
+  '/sermon-index/backfill': '/church-kit/old-recordings/',
+  '/sermon-index/weekly': '/church-kit/automate-the-week/',
+  '/sermon-index/fixing-things': '/church-kit/fixing-things/',
+  '/sermon-index/updating': '/church-kit/updating/',
+  '/sermon-index/data-format': '/church-kit/data-format/',
   '/sermon-index/look': '/sermon-indexer/look/',
   // The agent guide was briefly docs/agents.md.
-  '/sermon-kit/agents': '/sermon-kit/ai-agents/',
+  '/sermon-kit/agents': '/church-kit/ai-agents/',
   // Guides replaced when the kit was rebuilt around tasks, tools and flows (version 0.2).
-  '/sermon-kit/getting-started': '/sermon-kit/start/',
-  '/sermon-kit/setups': '/sermon-kit/',
-  '/sermon-kit/sources': '/sermon-kit/website-from-posts/',
-  '/sermon-kit/weekly': '/sermon-kit/automate-the-week/',
-  '/sermon-kit/backfill': '/sermon-kit/old-recordings/',
+  '/sermon-kit/getting-started': '/church-kit/start/',
+  '/sermon-kit/setups': '/church-kit/',
+  '/sermon-kit/sources': '/church-kit/website-from-posts/',
+  '/sermon-kit/weekly': '/church-kit/automate-the-week/',
+  '/sermon-kit/backfill': '/church-kit/old-recordings/',
   // Version 0.3: the website's guide became the Sermon Indexer's own guides, and the
   // guide to writing a tool became the guide to everything a church makes for itself.
   '/sermon-kit/website': '/sermon-indexer/',
-  '/sermon-kit/contributing': '/sermon-kit/custom/',
+  '/sermon-kit/contributing': '/church-kit/custom/',
+  // Version 0.5: Sermon Kit became ChurchKit, at /church-kit/. Every guide kept its name.
+  '/sermon-kit': '/church-kit/',
+  '/sermon-kit/ai-agents': '/church-kit/ai-agents/',
+  '/sermon-kit/automate-the-week': '/church-kit/automate-the-week/',
+  '/sermon-kit/by-yourself': '/church-kit/by-yourself/',
+  '/sermon-kit/checks': '/church-kit/checks/',
+  '/sermon-kit/custom': '/church-kit/custom/',
+  '/sermon-kit/data-format': '/church-kit/data-format/',
+  '/sermon-kit/fill-the-gaps': '/church-kit/fill-the-gaps/',
+  '/sermon-kit/fixing-things': '/church-kit/fixing-things/',
+  '/sermon-kit/flows': '/church-kit/flows/',
+  '/sermon-kit/from-a-live-stream': '/church-kit/from-a-live-stream/',
+  '/sermon-kit/how-it-works': '/church-kit/how-it-works/',
+  '/sermon-kit/old-recordings': '/church-kit/old-recordings/',
+  '/sermon-kit/on-a-schedule': '/church-kit/on-a-schedule/',
+  '/sermon-kit/podcast-to-video': '/church-kit/podcast-to-video/',
+  '/sermon-kit/publishing': '/church-kit/publishing/',
+  '/sermon-kit/settings': '/church-kit/settings/',
+  '/sermon-kit/start': '/church-kit/start/',
+  '/sermon-kit/tasks': '/church-kit/tasks/',
+  '/sermon-kit/tools': '/church-kit/tools/',
+  '/sermon-kit/updating': '/church-kit/updating/',
+  '/sermon-kit/website-from-posts': '/church-kit/website-from-posts/',
+  '/sermon-kit/with-grokbot': '/church-kit/with-grokbot/',
+  '/sermon-kit/with-muse': '/church-kit/with-muse/',
+  '/sermon-kit/your-own-flow': '/church-kit/your-own-flow/',
 };
 
 export default defineConfig({

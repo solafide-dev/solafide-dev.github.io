@@ -18,7 +18,7 @@ Needs Node 22.
 
 Each project keeps its guides in its own repository, as Markdown files in `docs/`
 beside its README. A project is the top of a repository, or a folder of one: the Sermon
-Indexer is `products/sermon-index/` in Sermon Kit's repository, and is a project of its
+Indexer is `products/sermon-index/` in ChurchKit's repository, and is a project of its
 own here (`path` in `src/data/projects.js`). `npm run docs` copies each project's `docs/`
 and README into `projects/<slug>/`.
 
