@@ -1,4 +1,5 @@
-// Copies each project's README and docs/ folder from its GitHub repository into
+// Copies each project's README and docs/ folder (with its folders, such as
+// docs/providers/) from its GitHub repository into
 // projects/<slug>/. The copy is committed, so the site builds without the network.
 // Run with `npm run docs` after a project's guides change, then commit and push.
 //

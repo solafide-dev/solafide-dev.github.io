@@ -277,8 +277,9 @@ uv run kit flows write
 | `best` | Where it works best. |
 | `cost` | What it costs to run, in money and time. |
 | `answer` | For an agent's tool: `"json"` (the default) or `"text"`, when the agent writes prose that the tool's code then reads. |
-| `service` | For an agent's tool: `true` lets the church choose a language-model service to answer in the agent's place. The tool then also has the settings `answered_by` and `model`. |
+| `service` | For an agent's tool: `true` lets the church have a provider that offers `answering` (such as `gemini`) answer in the agent's place. The tool then also has the settings `answered_by` and `model`. |
 | `place` | For a tool that posts: the name the place has in a sermon's record. |
+| `at_approval` | What to do with what the church says at the next pause after this tool's step, in a sentence. It is shown with the pause in `uv run kit next` and after `uv run kit pass`, so a tool can learn from approval: `slide-designed` has what the person said about the slide written down for next time. `$resources` is the tool's folder in `resources/`. |
 
 `title`, `about`, `task` and `kind` are required. `best` and `cost` are what a church
 reads when it chooses, so fill them in.
@@ -389,6 +390,15 @@ already known is refreshed, and only in the pieces this same tool gave it; a per
 word and other tools' work are left alone. `tools/import-podcast/` and `tools/take-in/`
 are the ones to read.
 
+A tool that begins sermons through a provider (`kind = "provider"`) calls
+`job.through(...)`. When the way in fails, the kit writes the agent a job to repair it
+or fall back, in `work/_kit/<step>/job.md`, and nothing is begun. Its way in has to be a
+program, unless the tool lets the agent do the provider's part: then it has a
+`hand_back(job)` that returns, in words, what the agent hands back and where, and its
+`start(job)` raises `runner.AgentsJob(hand_back(job))` when it has nothing handed back
+yet. The kit writes that job in the same place, and `start(job)` reads what was handed
+back on the next run. `tools/take-from-storage/` is the one to read.
+
 ### A job for the agent
 
 An agent's tool is a `tool.toml` and a `prompt.md`. The prompt is the description any
@@ -462,6 +472,7 @@ title = "ChurchTrac"
 about = "The church's management system: who is serving when, and the plan for each service."
 
 [services.rota]
+title = "Rota"
 about = "Who is down to do what, on which day."
 
 [services.rota.actions.read]
@@ -507,11 +518,11 @@ What goes where:
 | In `provider.toml` | What it is |
 | --- | --- |
 | `title`, `about` | What the system is, in a sentence. |
-| `[services.<name>]` | Something it offers, with an `about`. Use a name the kit already has where one fits (`repository`, `posting`, `feed`, `notify`), so the kit's tools can use your provider. |
+| `[services.<name>]` | Something it offers, with a short `title` and an `about`. Use a name the kit already has where one fits (`repository`, `posting`, `importing`, `notify`, `storage`, `answering`), with the same title as the kit's providers give it (`uv run kit check` says when two differ), so the kit's tools can use your provider. |
 | `[services.<name>.actions.<action>]` | One thing that can be asked of it: `about`, and `hands_back` in words. |
-| `[[ways]]` | A way in: `name`, `kind` (`"agent"` for instructions, `"program"` for code), `about`, and `needs`, which says what a church must have for it. List them in the order you would prefer them. |
+| `[[ways]]` | A way in: `name`, `kind` (`"agent"` for instructions, `"program"` for code), `about`, and `needs`, which says what a church must have for it. List them in the order you would prefer them. A way for only some of the services lists them: `services = ["importing"]`. |
 | `[[ways.setup]]` | What must be true before that way is used: `what`, `check` and `how`, as for a tool. |
-| `[settings.<key>]` | A setting of the provider: `about` and `default`. `way`, `fallback` and `setup` are the kit's own words. |
+| `[settings.<key>]` | A setting of the provider: `about` and `default`, and `needed_for = ["service.action"]` for one that only those actions cannot do without. `way`, `fallback` and `setup` are the kit's own words. |
 
 A way whose kind is `agent` needs a file named for it beside `provider.toml`:
 `website.md`, `built-in.md`. What stands before its first heading applies to every
@@ -525,6 +536,20 @@ The provider is then `custom-churchtrac`: its settings are
 shows all of it. With no tool that uses it, the agent still reads it there before it
 goes in. A tool that does use it is a job for the agent that says, in its `prompt.md`,
 to read the rota through the provider.
+
+### Its page
+
+Give the provider a page, as each of the kit's has ([The providers](providers.md)): a
+`guide.md` beside `provider.toml`, written for the church and its agent, with no
+heading of its own at the top. The kit's providers use the same six parts, and a
+church's should too: what it is for; which way in to choose and why; what to have ready;
+what to ask the agent to do, written so the church can hand it over as it stands; what
+only a person can do, and where the agent stops and hands back; and traps.
+
+`uv run kit reference` then writes `custom/providers/<name>/README.md`: the provider's
+title, the guide, and its ways in and settings read from `provider.toml`. GitHub shows it
+when anyone opens the folder. Write links in `guide.md` as they will work from that
+folder. `uv run kit check` warns when the page is missing or no longer matches.
 
 ### One with a program
 
@@ -555,7 +580,11 @@ A program is given the provider's settings, and whatever the tool that works thr
 passes. `post` passes `place`, the `title` and `words` written for that place, `file`
 (the video, or the recording when there is no video), `picture`, `subtitles` and `date`,
 each a full path or empty; it files what comes back under the place's name. `send`
-passes `message`. Take what you use by name and let `**what` hold the rest.
+passes `message`. `import-podcast` passes nothing and reads the feed that comes back.
+`import-youtube` passes `skip` (the ids it already has) and `limit`, and reads back
+`listed`, `videos`, `skipped`, `left` and `held`, as [YouTube's page](providers/youtube.md#reference)
+describes. `fetch-recording` passes `url`, `want` (`"audio"` or `"video"`), `height`
+and `folder`, and takes back the downloaded file's path. Take what you use by name and let `**what` hold the rest.
 `providers/facebook/provider.py` in the kit is a whole one to read.
 
 `<way>_check` is what `uv run kit provider NAME --check` runs for that way. A program
@@ -575,6 +604,14 @@ A place to post is a provider that offers `posting.post`. The kit's one posting 
    `[services.posting.actions.post]`, with at least one way in. Its instructions say
    what posting there involves, and what comes back: an `id`, a `url` that begins
    `https://`, and `at`, the time it went up.
+
+   Offer `[services.posting.actions.find]` as well: how to look in the place for a
+   sermon's post, made by hand or by an earlier try, and bring back the same three. A
+   way that is instructions puts it under `## posting.find`, and the kit gives it to the
+   agent ahead of every post, so nothing is posted twice; it also lets the tool
+   `find-post` pick up a post the church made by hand. A program has
+   `<way>_posting_find(settings, title="", words="", date="", **what)`, which hands back
+   the post or `{}`; `post` asks it before it posts.
 2. Choose the way in `config/custom-vimeo.toml`.
 3. Have the words written for the place: in the flow's `write-posts` step,
    `with = { places = ["youtube", "vimeo"] }`. `post` is given the wording for its own

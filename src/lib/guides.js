@@ -5,10 +5,12 @@ import { getCollection } from 'astro:content';
 // the group it belongs to and its content entry. All of that comes from the tables of
 // guides in the project's README: rows like "| [Title](docs/name.md) | What it covers |",
 // under a heading that names the group ("### Setting up"). A guide the README does not
-// list is added at the end, titled by its first heading.
+// list is added at the end, titled by its first heading. A guide's name is its path
+// inside docs/ without ".md": "start", or "providers/facebook" for one in a folder, which
+// is also its address under the project.
 export async function guidesFor(project) {
   const entries = (await getCollection('docs')).filter((e) => e.id.startsWith(`${project.slug}/docs/`));
-  const byName = new Map(entries.map((e) => [e.id.split('/').pop(), e]));
+  const byName = new Map(entries.map((e) => [e.id.slice(`${project.slug}/docs/`.length), e]));
 
   const readme = `projects/${project.slug}/README.md`;
   const text = existsSync(readme) ? readFileSync(readme, 'utf8') : '';
@@ -17,7 +19,7 @@ export async function guidesFor(project) {
   for (const line of text.split(/\r?\n/)) {
     const heading = line.match(/^#{2,4}\s+(.+?)\s*$/);
     if (heading) group = heading[1];
-    const row = line.match(/^\|\s*\[([^\]]+)\]\(docs\/([\w-]+)\.md\)\s*\|\s*([^|]*?)\s*\|/);
+    const row = line.match(/^\|\s*\[([^\]]+)\]\(docs\/([\w/-]+)\.md\)\s*\|\s*([^|]*?)\s*\|/);
     const entry = row && byName.get(row[2]);
     if (!entry) continue;
     guides.push({ name: row[2], title: row[1], about: row[3], group, entry });

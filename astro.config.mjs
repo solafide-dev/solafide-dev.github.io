@@ -32,16 +32,17 @@ function repoLinks() {
       if (!path.startsWith(inside(project))) continue;
       const rest = path.slice(inside(project).length);
       if (rest === 'README.md') return `/${project.slug}/`;
-      const guide = rest.match(/^docs\/([\w-]+)\.md$/);
+      const guide = rest.match(/^docs\/([\w/-]+)\.md$/);
       if (guide) return `/${project.slug}/${guide[1]}/`;
     }
   };
   return (tree, file) => {
     const where = String(file.path ?? file.history?.[0] ?? '').replace(/\\/g, '/');
-    const m = where.match(/projects\/([\w-]+)\/(README\.md|docs\/[\w-]+\.md)$/);
+    const m = where.match(/projects\/([\w-]+)\/(README\.md|docs\/[\w/-]+\.md)$/);
     if (!m || !bySlug[m[1]]) return;
     const project = bySlug[m[1]];
-    const folder = inside(project) + (m[2] === 'README.md' ? '' : 'docs/');
+    // The folder the page is in: links are written from there (docs/, or docs/providers/).
+    const folder = inside(project) + m[2].replace(/[^/]*$/, '');
     const walk = (node) => {
       const href = node.properties?.href;
       if (node.tagName === 'a' && typeof href === 'string' && !/^([a-z][a-z0-9+.-]*:|#|\/)/i.test(href)) {
