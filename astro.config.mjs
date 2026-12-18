@@ -142,9 +142,13 @@ const moved = {
   '/sermon-kit/tools': '/church-kit/tools/',
   '/sermon-kit/updating': '/church-kit/updating/',
   '/sermon-kit/website-from-posts': '/church-kit/website-from-posts/',
-  '/sermon-kit/with-grokbot': '/church-kit/with-grokbot/',
-  '/sermon-kit/with-muse': '/church-kit/with-muse/',
+  '/sermon-kit/with-grokbot': '/church-kit/ai-agents/',
+  '/sermon-kit/with-muse': '/church-kit/ai-agents/',
   '/sermon-kit/your-own-flow': '/church-kit/your-own-flow/',
+  // Version 0.6.2: the notes for one agent each were removed. What an agent needs is where
+  // the kit shows it, and what is true of a kind of agent is in Working with an AI agent.
+  '/church-kit/with-grokbot': '/church-kit/ai-agents/',
+  '/church-kit/with-muse': '/church-kit/ai-agents/',
 };
 
 export default defineConfig({
