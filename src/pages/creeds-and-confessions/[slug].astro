@@ -33,32 +33,42 @@ const unique = (id) => {
 };
 const titled = doc.sections.length > 1 || doc.sections.some((s) => s.title);
 const contents = wantsContents(doc);
-const translated = doc.source?.translation;
+// "Original English" is not a translation, and needs no line of its own.
+const translated = doc.source?.translation && doc.source.translation !== 'Original English' ? doc.source.translation.replace(/\.$/, '') : '';
+const foreign = doc.original_language && doc.original_language !== 'English';
+const cites = doc.sections.some((s) => s.items.some((i) => i.proofs?.length));
+// A section's number is shown before its title, unless it is not a number ("conclusion")
+// or the title already says it ("Lord's Day 1").
+const num = (s) => /^\d+(-\d+)?$/.test(s.id) && !(s.title && new RegExp(`\\b${s.id}\\b`).test(s.title)) ? s.id : '';
 ---
 <Docs section="confess" current={slug} title={`${doc.title} · Sola Fide`} description={intro?.line ?? doc.title} source={`src/data/confessions/${slug}.json`}>
   <article class="confession" data-pagefind-body data-pagefind-meta="project:Creeds and confessions">
     <p class="eyebrow">{kinds[doc.kind] ?? 'Confession'} · {doc.year}</p>
     <h1 class="title">{doc.title}</h1>
     {intro && <p class="lede">{intro.intro}</p>}
-    <p class="provenance" data-pagefind-ignore>
-      The text is from {doc.source?.url ? <a href={doc.source.url}>{doc.source.name}</a> : doc.source?.name}{translated ? <>, in the translation {translated}</> : ''}.
-      It is the historic text, unaltered, and in the public domain. Its English is old: it is
-      given as it was {translated || (doc.original_language && doc.original_language !== 'English') ? 'translated' : 'written'}, not modernised, so that what is read here is what the churches confessed.
-      {doc.sections.some((s) => s.items.some((i) => i.proofs?.length)) && ' Choose a number or a reference to read the Scripture it cites.'}
-    </p>
+    {intro?.note && <p class="note">{intro.note}</p>}
+    <div class="provenance" data-pagefind-ignore>
+      <p><b>Source.</b> {doc.source?.url ? <a href={doc.source.url}>{doc.source.name}</a> : doc.source?.name}.</p>
+      {(foreign || translated) && <p>{foreign && <>First written in {doc.original_language}. </>}{translated && <><b>Translation.</b> {translated}.</>}</p>}
+      <p>
+        It is the historic text, unaltered, and in the public domain. Its English is old: it is
+        kept as it stands, not put into today's words, so that what is read here is what the
+        churches confessed.{cites && ' Choose a number or a reference to read the Scripture it cites.'}
+      </p>
+    </div>
 
     {contents && (
       <nav class="contents" aria-label="Contents" data-pagefind-ignore>
         <h2>Contents</h2>
         <ol>
-          {doc.sections.map((s) => <li><a href={`#${sectionId(s)}`}>{s.title ? <><span>{s.id}</span> {s.title}</> : s.id}</a></li>)}
+          {doc.sections.map((s) => <li><a href={`#${sectionId(s)}`}>{s.title ? <>{num(s) && <span>{num(s)}</span>} {s.title}</> : s.id}</a></li>)}
         </ol>
       </nav>
     )}
 
     {doc.sections.map((section) => (
       <section class="part" id={titled ? unique(sectionId(section)) : undefined}>
-        {titled && <h2><span class="num">{section.id}</span>{section.title && ` ${section.title}`}</h2>}
+        {titled && <h2>{num(section) && <span class="num">{num(section)}</span>}{section.title ?? section.id}</h2>}
         {section.items.map((item) => {
           const id = unique(itemId(doc, item));
           const proofs = item.proofs ?? [];

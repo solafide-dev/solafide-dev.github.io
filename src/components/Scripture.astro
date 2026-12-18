@@ -43,9 +43,13 @@ const names = Object.fromEntries(BOOKS.map((b) => [b.code, b.name]));
   };
 
   // "Rom.1.19-Rom.1.20", "Ps.19", "Rom.1.19-20" -> { from: {b, c, v}, to: {b, c, v} }
+  // A book of one chapter may be written without it: "Jude.6" is Jude 1:6.
+  const ONE = ['Obad', 'Phlm', '2John', '3John', 'Jude'];
   const point = (s) => {
     const m = /^([1-3]?[A-Za-z]+)\.(\d+)(?:\.(\d+))?$/.exec(s);
-    return m && names[m[1]] ? { b: m[1], c: +m[2], v: +(m[3] || 0) } : null;
+    if (!m || !names[m[1]]) return null;
+    const c = +m[2], v = +(m[3] || 0);
+    return ONE.includes(m[1]) && !v && c > 1 ? { b: m[1], c: 1, v: c } : { b: m[1], c, v };
   };
   const parse = (code) => {
     const [a, z] = code.split('-');
@@ -107,7 +111,12 @@ const names = Object.fromEntries(BOOKS.map((b) => [b.code, b.name]));
         p.append(el('sup', '', many ? `${c}:${n}` : `${n}`), `${text} `);
       });
     }
-    block.append(count ? p : el('p', 'vp-none', 'This passage is not in the text of the Berean Standard Bible.'));
+    // No verses: either the reference names a verse the Bible does not have (a misprint
+    // in the source), or a verse the translation leaves out of its text.
+    const exists = (pt) => chapters[pt.c - 1] && (!pt.v || pt.v <= chapters[pt.c - 1].length);
+    block.append(count ? p : el('p', 'vp-none', exists(from) && exists(to)
+      ? 'This passage is not in the text of the Berean Standard Bible.'
+      : 'The Bible has no verse with this number. The reference may be misprinted in the source.'));
     if (cut) {
       const more = el('p', 'vp-more');
       const link = el('a', '', 'Read the rest at berean.bible');

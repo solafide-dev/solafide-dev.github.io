@@ -33,10 +33,15 @@ export const BOOKS = [
 
 const byCode = new Map(BOOKS.map((b) => [b.code, b]));
 
+// Books of one chapter, whose verses are sometimes written without it: "Jude.6" is Jude 1:6.
+export const ONE_CHAPTER = new Set(['Obad', 'Phlm', '2John', '3John', 'Jude']);
+
 // "Rom.1.19" -> { book: 'Rom', c: 1, v: 19 }; "Ps.19" -> { book: 'Ps', c: 19, v: 0 }
 function point(text) {
   const m = /^([1-3]?[A-Za-z]+)\.(\d+)(?:\.(\d+))?$/.exec(text);
-  return m && byCode.has(m[1]) ? { book: m[1], c: Number(m[2]), v: Number(m[3] ?? 0) } : null;
+  if (!m || !byCode.has(m[1])) return null;
+  const [c, v] = [Number(m[2]), Number(m[3] ?? 0)];
+  return ONE_CHAPTER.has(m[1]) && !v && c > 1 ? { book: m[1], c: 1, v: c } : { book: m[1], c, v };
 }
 
 // "Rom.1.19-Rom.1.20" -> { from, to }. The end may also be written short: "Rom.1.19-20",
@@ -73,8 +78,9 @@ export function formatRef(code) {
 }
 
 // Several codes, as one line: "Romans 2:14-15; Psalm 19:1-3"
-// The book's number is kept with its name ("1\u00a0Corinthians"), so a line never breaks between them.
-export const formatRefs = (codes) => codes.map((c) => formatRef(c).replace(/^([1-3]) /, '$1\u00a0')).join('; ');
+// The book's number is kept with its name ("1\u00a0Corinthians") and a range's hyphen does
+// not break ("10:10\u201118"), so a line never breaks inside a reference.
+export const formatRefs = (codes) => codes.map((c) => formatRef(c).replace(/^([1-3]) /, '$1\u00a0').replace(/-/g, '\u2011')).join('; ');
 
 // References written out in prose, as on the statement page: "(Genesis 1:26-27,
 // Ephesians 2:1-3)", "1 Corinthians 12:4-11", "Romans 8:26, 28", "Psalm 19". Returns

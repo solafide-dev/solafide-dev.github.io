@@ -133,6 +133,10 @@
 
 .confession .lede { margin-bottom: 1.2rem; }
 .provenance { font-size: 0.88rem; color: var(--muted); margin: 0 0 2rem; padding-left: 1rem; border-left: 1px solid var(--line); }
+.provenance p { margin: 0 0 0.45rem; }
+.provenance p:last-child { margin: 0; }
+.provenance b { color: var(--text); font-weight: 600; }
+.confession .note { font-size: 0.95rem; color: var(--bone); margin: 0 0 1.4rem; padding: 0.7rem 1rem; border: 1px solid var(--line); border-left: 2px solid var(--gold); border-radius: 3px; background: var(--panel); }
 .provenance a { color: var(--gold); }
 .contents { margin: 0 0 2.5rem; }
 .contents h2 { font-family: var(--mono); font-weight: 400; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.6rem; }
@@ -156,7 +160,8 @@
 .pm:hover { color: var(--bone); }
 sup { line-height: 0; }
 .proofs { font-size: 0.82rem; line-height: 1.6; color: var(--muted); margin: 0.3rem 0 0.8rem; }
-.proofs .r { color: var(--muted); text-decoration-color: var(--line); margin-right: 0.9rem; }
+.proofs .r { color: var(--muted); text-decoration-color: var(--line); }
+.proofs .r + .r::before { content: "\00b7"; display: inline-block; margin: 0 0.55rem; color: var(--gold); text-decoration: none; }
 .proofs .r:hover, .proofs .r:focus-visible { color: var(--bone); text-decoration-color: var(--gold); }
 .proofs .r b { font-family: var(--mono); font-weight: 400; font-size: 0.72rem; color: var(--gold); }
 .proofs .r:target { color: var(--bone); }
