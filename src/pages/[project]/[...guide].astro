@@ -9,8 +9,13 @@ const inRepo = (project, file) => `https://github.com/${project.repo}/blob/main/
 
 // A project's front page (/church-kit/), which is its README, and one page per guide.
 export async function getStaticPaths() {
+  // Addresses the site's own pages and files take, which no project may have as its slug.
+  const RESERVED = ['what-we-confess', 'creeds-and-confessions', 'bible', 'pagefind'];
   const paths = [];
   for (const project of projects) {
+    if (RESERVED.includes(project.slug)) {
+      throw new Error(`A project cannot be called "${project.slug}": /${project.slug}/ is one of the site's own pages.`);
+    }
     const guides = await guidesFor(project);
     const readme = await readmeFor(project);
     paths.push({ params: { project: project.slug, guide: undefined }, props: { project, guides, readme } });

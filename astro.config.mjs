@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import { projects } from './src/data/projects.js';
+import { findRefs } from './src/lib/scripture.js';
 
 // A project's README and guides are written to be read on GitHub, so their links are
 // paths inside the project's repository. On the site each guide is a page and each
@@ -54,6 +55,42 @@ function repoLinks() {
       node.children?.forEach(walk);
     };
     walk(tree);
+  };
+}
+
+// The statement of faith (src/content/confess/) writes its Scripture references in the
+// prose: "(Genesis 1:26-27, Ephesians 2:1-3)". Each one is wrapped in a span that names
+// the passage; the popup's script (src/components/Scripture.astro) makes it a button that
+// opens the verses. Without scripting it stays plain text. Only these pages: the
+// projects' guides keep their references as they are.
+function scriptureRefs() {
+  const skip = new Set(['a', 'code', 'pre', 'h1', 'h2', 'h3', 'h4']);
+  const walk = (node) => {
+    const next = [];
+    for (const child of node.children ?? []) {
+      if (child.type !== 'text') {
+        if (child.type === 'element' && !skip.has(child.tagName)) walk(child);
+        next.push(child);
+        continue;
+      }
+      let at = 0;
+      for (const ref of findRefs(child.value)) {
+        if (ref.index > at) next.push({ type: 'text', value: child.value.slice(at, ref.index) });
+        next.push({
+          type: 'element',
+          tagName: 'span',
+          properties: { className: ['r'], dataR: ref.code },
+          children: [{ type: 'text', value: ref.text }],
+        });
+        at = ref.index + ref.length;
+      }
+      if (at < child.value.length) next.push(at ? { type: 'text', value: child.value.slice(at) } : child);
+    }
+    node.children = next;
+  };
+  return (tree, file) => {
+    const where = String(file.path ?? file.history?.[0] ?? '').replace(/\\/g, '/');
+    if (where.includes('src/content/confess/')) walk(tree);
   };
 }
 
@@ -116,6 +153,6 @@ export default defineConfig({
   redirects: moved,
   markdown: {
     syntaxHighlight: false,
-    rehypePlugins: [repoLinks],
+    rehypePlugins: [repoLinks, scriptureRefs],
   },
 });

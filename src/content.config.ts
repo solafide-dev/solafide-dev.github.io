@@ -12,4 +12,11 @@ const readmes = defineCollection({
   loader: glob({ pattern: '*/README.md', base: './projects' }),
 });
 
-export const collections = { docs, readmes };
+// The statement of faith, What We Confess, at /what-we-confess/. Written in the site
+// repository, not copied from a project. Its Scripture references become buttons that
+// open the passage (scriptureRefs in astro.config.mjs).
+const confess = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/confess' }),
+});
+
+export const collections = { docs, readmes, confess };

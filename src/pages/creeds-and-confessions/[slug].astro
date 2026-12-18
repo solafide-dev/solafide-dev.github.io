@@ -1,0 +1,103 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import Scripture from '../../components/Scripture.astro';
+import { documents, listed, href, itemId, sectionId, proofId, textHtml, plainHtml, wantsContents } from '../../lib/confessions.js';
+import { formatRefs } from '../../lib/scripture.js';
+
+// One page for each creed and confession: its title, our short introduction, where its
+// wording is from, a table of contents when it is long, and then the whole text. Every
+// section and item has an id to link to (#section-1, #1.1, #q80). The markup is kept
+// lean, since the Larger Catechism is long; Bible text is fetched only when a reader
+// opens a reference (src/components/Scripture.astro).
+export function getStaticPaths() {
+  const order = listed().flatMap((g) => g.docs.map((d) => d.slug));
+  return order.map((slug, i) => ({
+    params: { slug },
+    props: { slug, prev: order[i - 1], next: order[i + 1] },
+  }));
+}
+
+const { slug, prev, next } = Astro.props;
+const all = documents();
+const doc = all[slug];
+const intro = listed().flatMap((g) => g.docs).find((d) => d.slug === slug)?.intro;
+const catechism = doc.kind === 'catechism';
+const kinds = { creed: 'Creed', confession: 'Confession', catechism: 'Catechism', canons: 'Canons' };
+
+// Every id on the page is checked to be unique, so a link to one always lands.
+const seen = new Set();
+const unique = (id) => {
+  if (seen.has(id)) throw new Error(`${slug}: the id "${id}" is used twice`);
+  seen.add(id);
+  return id;
+};
+const titled = doc.sections.length > 1 || doc.sections.some((s) => s.title);
+const contents = wantsContents(doc);
+const translated = doc.source?.translation;
+---
+<Docs section="confess" current={slug} title={`${doc.title} · Sola Fide`} description={intro?.line ?? doc.title} source={`src/data/confessions/${slug}.json`}>
+  <article class="confession" data-pagefind-body data-pagefind-meta="project:Creeds and confessions">
+    <p class="eyebrow">{kinds[doc.kind] ?? 'Confession'} · {doc.year}</p>
+    <h1 class="title">{doc.title}</h1>
+    {intro && <p class="lede">{intro.intro}</p>}
+    <p class="provenance" data-pagefind-ignore>
+      The text is from {doc.source?.url ? <a href={doc.source.url}>{doc.source.name}</a> : doc.source?.name}{translated ? <>, in the translation {translated}</> : ''}.
+      It is the historic text, unaltered, and in the public domain. Its English is old: it is
+      given as it was {translated || (doc.original_language && doc.original_language !== 'English') ? 'translated' : 'written'}, not modernised, so that what is read here is what the churches confessed.
+      {doc.sections.some((s) => s.items.some((i) => i.proofs?.length)) && ' Choose a number or a reference to read the Scripture it cites.'}
+    </p>
+
+    {contents && (
+      <nav class="contents" aria-label="Contents" data-pagefind-ignore>
+        <h2>Contents</h2>
+        <ol>
+          {doc.sections.map((s) => <li><a href={`#${sectionId(s)}`}>{s.title ? <><span>{s.id}</span> {s.title}</> : s.id}</a></li>)}
+        </ol>
+      </nav>
+    )}
+
+    {doc.sections.map((section) => (
+      <section class="part" id={titled ? unique(sectionId(section)) : undefined}>
+        {titled && <h2><span class="num">{section.id}</span>{section.title && ` ${section.title}`}</h2>}
+        {section.items.map((item) => {
+          const id = unique(itemId(doc, item));
+          const proofs = item.proofs ?? [];
+          return (
+            <div class={catechism ? 'item qa' : 'item'} id={id}>
+              {catechism && item.question != null ? (
+                <>
+                  <p class="q"><a class="n" href={`#${id}`}>Q. {item.label ?? item.id}.</a> <Fragment set:html={textHtml(item.question, proofs, id).replace(/^<p>|<\/p>$/g, '')} /></p>
+                  <div class="a"><Fragment set:html={textHtml(item.text, proofs, id).replace(/^<p>/, '<p><b class="n">A.</b> ')} /></div>
+                </>
+              ) : (
+                <div class="text">
+                  {item.label != null && <a class="n" href={`#${id}`}>{item.label}.</a>}
+                  <Fragment set:html={textHtml(item.text, proofs, id)} />
+                </div>
+              )}
+              {proofs.length > 0 && (
+                <p class="proofs" data-pagefind-ignore>
+                  {proofs.map((p) => (
+                    <span class="r" id={p.mark != null ? unique(proofId(id, p.mark)) : undefined} data-r={p.refs.join(' ')}>{p.mark != null && <><b>{p.mark}</b>{' '}</>}{formatRefs(p.refs)}</span>
+                  ))}
+                </p>
+              )}
+              {item.revision && (
+                <aside class="revision" aria-label={item.revision.label}>
+                  <p class="rev-label">{item.revision.label}</p>
+                  <Fragment set:html={plainHtml(item.revision.text)} />
+                  {item.revision.source && <p class="rev-source">{item.revision.source}</p>}
+                </aside>
+              )}
+            </div>
+          );
+        })}
+      </section>
+    ))}
+  </article>
+  <nav class="pager" aria-label="More creeds and confessions">
+    {prev ? <a href={href(prev)}><small>Previous</small>{all[prev].title}</a> : <a href="/creeds-and-confessions/"><small>All of them</small>Creeds and confessions</a>}
+    {next ? <a class="next" href={href(next)}><small>Next</small>{all[next].title}</a> : <span></span>}
+  </nav>
+  <Scripture />
+</Docs>

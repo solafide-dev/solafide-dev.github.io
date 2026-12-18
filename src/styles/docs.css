@@ -124,6 +124,67 @@
 .results .back { margin-top: 1.5rem; background: none; border: 1px solid var(--line); border-radius: 3px; padding: 0.5rem 0.9rem; color: var(--muted); font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; }
 .results .back:hover { color: var(--bone); border-color: var(--gold); }
 
+/* What We Confess and the creeds and confessions */
+.r[data-r] { color: var(--gold); text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.r[role="button"] { cursor: pointer; }
+.r[role="button"]:hover { color: var(--bone); }
+.r[role="button"]:focus-visible, .pm:focus-visible, .confession .n:focus-visible { outline: 1px solid var(--gold); outline-offset: 0.15rem; }
+.group-about { color: var(--muted); margin: -0.3rem 0 1rem; font-size: 0.95rem; }
+
+.confession .lede { margin-bottom: 1.2rem; }
+.provenance { font-size: 0.88rem; color: var(--muted); margin: 0 0 2rem; padding-left: 1rem; border-left: 1px solid var(--line); }
+.provenance a { color: var(--gold); }
+.contents { margin: 0 0 2.5rem; }
+.contents h2 { font-family: var(--mono); font-weight: 400; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.6rem; }
+.contents ol { list-style: none; margin: 0; padding: 0; columns: 2 16rem; column-gap: 2rem; font-size: 0.92rem; }
+.contents li { break-inside: avoid; }
+.contents a { display: block; padding: 0.2rem 0; color: var(--text); text-decoration: none; }
+.contents a span { font-family: var(--mono); font-size: 0.75rem; color: var(--gold); margin-right: 0.3rem; }
+.contents a:hover { color: var(--gold); }
+.confession .part { margin-top: 2.6rem; }
+.confession .part > h2 { font-family: var(--serif); font-weight: 500; font-size: 1.6rem; line-height: 1.25; color: var(--bone); margin: 0 0 1rem; }
+.confession .part > h2 .num { font-family: var(--mono); font-size: 0.8rem; color: var(--gold); margin-right: 0.5rem; vertical-align: 0.25em; }
+.confession .item { margin: 0 0 1.4rem; scroll-margin-top: 1rem; }
+.confession .item:target { background: linear-gradient(to right, rgb(201 162 74 / 0.08), transparent); }
+.confession .text p, .confession .qa p { margin: 0 0 0.7rem; }
+.confession .text > .n + p { display: inline; }
+.confession .text > .n + p + p { margin-top: 0.7rem; }
+.confession .n { font-family: var(--mono); font-size: 0.78rem; color: var(--gold); text-decoration: none; margin-right: 0.35rem; }
+.confession .q { color: var(--bone); font-weight: 600; }
+.confession .a .n { font-weight: 400; }
+.pm { font-family: var(--mono); font-size: 0.68rem; color: var(--gold); text-decoration: none; padding: 0 0.1rem; }
+.pm:hover { color: var(--bone); }
+sup { line-height: 0; }
+.proofs { font-size: 0.82rem; line-height: 1.6; color: var(--muted); margin: 0.3rem 0 0.8rem; }
+.proofs .r { color: var(--muted); text-decoration-color: var(--line); margin-right: 0.9rem; }
+.proofs .r:hover, .proofs .r:focus-visible { color: var(--bone); text-decoration-color: var(--gold); }
+.proofs .r b { font-family: var(--mono); font-weight: 400; font-size: 0.72rem; color: var(--gold); }
+.proofs .r:target { color: var(--bone); }
+.revision { margin: 0.6rem 0 1rem; padding: 0.8rem 1rem 0.2rem; border: 1px solid var(--line); border-left: 2px solid var(--gold); border-radius: 3px; background: var(--panel); font-size: 0.95rem; }
+.revision p { margin: 0 0 0.6rem; }
+.revision .rev-label { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
+.revision .rev-source { font-size: 0.8rem; color: var(--muted); }
+
+/* The Scripture popup */
+.vp { position: absolute; z-index: 20; width: min(30rem, calc(100vw - 24px)); background: var(--panel); border: 1px solid var(--line); border-top: 1px solid var(--gold); border-radius: 3px; box-shadow: 0 14px 44px rgb(0 0 0 / 0.55); font-family: var(--body); color: var(--text); }
+.vp[hidden] { display: none; }
+.vp header { display: flex; align-items: baseline; gap: 0.6rem; padding: 0.9rem 1rem 0.3rem; }
+.vp h2 { font-family: var(--serif); font-weight: 500; font-size: 1.45rem; line-height: 1.2; color: var(--bone); margin: 0; }
+.vp h2:focus { outline: 0; }
+.vp-x { margin-left: auto; background: none; border: 0; color: var(--muted); font-size: 1.5rem; line-height: 1; cursor: pointer; padding: 0 0.2rem; }
+.vp-x:hover, .vp-x:focus-visible { color: var(--bone); outline: 1px solid var(--gold); }
+.vp-body { padding: 0 1rem 0.4rem; max-height: 40vh; overflow-y: auto; font-size: 1rem; line-height: 1.65; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.vp-body h3 { font-family: var(--mono); font-weight: 400; font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin: 0.9rem 0 0.2rem; }
+.vp-body p { margin: 0 0 0.6rem; }
+.vp-body sup { font-family: var(--mono); font-size: 0.62rem; color: var(--gold); margin-right: 0.2rem; }
+.vp-none { color: var(--muted); font-style: italic; }
+.vp-more a, .vp footer a { color: var(--gold); }
+.vp footer { padding: 0.6rem 1rem 0.75rem; border-top: 1px solid var(--line); font-size: 0.8rem; color: var(--muted); }
+@media (max-width: 40rem) {
+  .vp { position: fixed; left: 0; right: 0; bottom: 0; width: 100%; border-radius: 0; }
+  .vp-body { max-height: 55vh; }
+}
+
 @media (max-width: 52rem) {
   .shell { grid-template-columns: 1fr; gap: 2rem; padding-top: 2rem; }
   .side { position: static; max-height: none; overflow: visible; }

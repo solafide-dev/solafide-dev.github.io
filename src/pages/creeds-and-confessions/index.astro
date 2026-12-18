@@ -1,0 +1,34 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import { listed, href } from '../../lib/confessions.js';
+
+// The creeds and confessions, in their four groups, each with a line about it.
+const groups = listed();
+---
+<Docs section="confess" current="index" title="Creeds and confessions · Sola Fide" description="The historic creeds and the Reformed confessions and catechisms, in full, with every Scripture reference ready to read." source="src/pages/creeds-and-confessions/index.astro">
+  <p class="eyebrow">What We Confess</p>
+  <h1 class="title">Creeds and confessions</h1>
+  <div class="prose">
+    <p class="lede">
+      For most of its history the church has written down what it believes, so that it can
+      be taught, confessed together and tested against Scripture. These are the creeds of
+      the early church and the confessions and catechisms of the Reformation that <a href="/what-we-confess/">What We Confess</a> names, given here in full and as they
+      were written.
+    </p>
+    <p>
+      Each is the historic text, unaltered and in the public domain, with every Scripture
+      reference ready to read in the Berean Standard Bible.
+    </p>
+  </div>
+  {groups.map((group) => (
+    <>
+      <h2 class="group" id={group.id}>{group.name}</h2>
+      <p class="group-about">{group.about}</p>
+      <ol class="guides">
+        {group.docs.map(({ slug, doc, intro }) => (
+          <li><a href={href(slug)}><span><b>{doc.title}</b><em>{doc.year}{intro?.line ? ` · ${intro.line}` : ''}</em></span></a></li>
+        ))}
+      </ol>
+    </>
+  ))}
+</Docs>

@@ -3,6 +3,7 @@ import Base from './Base.astro';
 import Mark from '../components/Mark.astro';
 import { projects } from '../data/projects.js';
 import { guidesFor, grouped } from '../lib/guides.js';
+import { listed as confessionGroups, href as confessionHref } from '../lib/confessions.js';
 import '@fontsource/cormorant-garamond/500.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/400-italic.css';
@@ -11,14 +12,21 @@ import '../styles/docs.css';
 
 // Every page of the site has this frame: the brand across the top, and beside the page
 // a list of everything on the site, with a search box. `project` and `current` say
-// where the reader is; the welcome page gives neither.
-const { project, current, title, description } = Astro.props;
+// where the reader is; the welcome page gives neither. The pages of What We Confess give
+// `section="confess"` instead of a project, with `current` "statement", "index" or a
+// document's slug, and `source`, the file of this repository the page is made from.
+const { project, section, current, title, description, source: file } = Astro.props;
+const confess = section === 'confess';
+const welcome = !project && !confess;
+const creeds = confessionGroups();
 const all = await Promise.all(
   projects.map(async (p) => ({ project: p, groups: grouped(await guidesFor(p)) })),
 );
 const source = project
   ? `https://github.com/${project.repo}${project.path ? `/tree/main/${project.path}` : ''}`
-  : 'https://github.com/solafide-dev';
+  : file
+    ? `https://github.com/solafide-dev/solafide-dev.github.io/blob/main/${file}`
+    : 'https://github.com/solafide-dev';
 ---
 <Base title={title} description={description ?? project?.summary}>
   <header class="top">
@@ -30,16 +38,35 @@ const source = project
       <details class="menu" open>
         <summary>Menu</summary>
         <form class="search" role="search" data-search>
-          <input type="search" name="q" placeholder="Search the guides" aria-label="Search the guides" autocomplete="off" spellcheck="false">
+          <input type="search" name="q" placeholder="Search this site" aria-label="Search this site" autocomplete="off" spellcheck="false">
         </form>
-        <a class="home" href="/" aria-current={project ? undefined : 'page'}>Welcome</a>
+        <a class="home" href="/" aria-current={welcome ? 'page' : undefined}>Welcome</a>
+        {/* What We Confess, above the projects. It opens and closes like a project: open on
+            its own pages and on the welcome page. "Creeds and confessions" is its
+            overview, and its groups open like a project's: all of them on that page, the
+            one holding the document on a document's page, none elsewhere. */}
+        <details class="proj" open={confess || welcome}>
+          <summary>What We Confess</summary>
+          <a class="over" href="/what-we-confess/" aria-current={confess && current === 'statement' ? 'page' : undefined}>What We Confess</a>
+          <a class="over" href="/creeds-and-confessions/" aria-current={confess && current === 'index' ? 'page' : undefined}>Creeds and confessions</a>
+          {creeds.map((group) => (
+            <details class="grp" open={confess && (current === 'index' || group.docs.some((d) => d.slug === current))}>
+              <summary>{group.name}</summary>
+              <ol>
+                {group.docs.map((d) => (
+                  <li><a href={confessionHref(d.slug)} aria-current={confess && d.slug === current ? 'page' : undefined}>{d.short}</a></li>
+                ))}
+              </ol>
+            </details>
+          ))}
+        </details>
         {all.map(({ project: p, groups }) => {
           const here = p.slug === project?.slug;
           return (
             // A project is open on its own pages and on the welcome page. Inside the
             // project the reader is in, the group that holds the page is open; on the
             // project's front page all of its groups are.
-            <details class="proj" open={here || !project}>
+            <details class="proj" open={here || welcome}>
               <summary>{p.name}</summary>
               <a class="over" href={`/${p.slug}/`} aria-current={here && !current ? 'page' : undefined}>Overview</a>
               {groups.map((group) => (

@@ -1,0 +1,15 @@
+---
+import { getEntry, render } from 'astro:content';
+import Docs from '../layouts/Docs.astro';
+import Scripture from '../components/Scripture.astro';
+
+// The statement of faith. Its text is src/content/confess/what-we-confess.md, word for
+// word as approved; only its links to the creeds and confessions are ours to change.
+const entry = await getEntry('confess', 'what-we-confess');
+const { Content } = await render(entry);
+---
+<Docs section="confess" current="statement" title={`${entry.data.title} · Sola Fide`} description={entry.data.description} source="src/content/confess/what-we-confess.md">
+  <article class="prose confess" data-pagefind-body data-pagefind-meta="project:What We Confess"><Content /></article>
+  <p class="source">The creeds and confessions named here can be read in full under <a href="/creeds-and-confessions/">Creeds and confessions</a>. Scripture is quoted from the <a href="https://berean.bible">Berean Standard Bible</a>, which is in the public domain.</p>
+  <Scripture />
+</Docs>

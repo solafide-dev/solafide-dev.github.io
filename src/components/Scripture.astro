@@ -1,0 +1,194 @@
+---
+// The Scripture popup, on the pages of What We Confess and the creeds and confessions.
+// Anything with data-r="<code> <code> ..." opens it, and a proof mark (a.pm), which
+// takes the references of the proof line it links to. So: a reference in the statement's
+// prose (a span the build wrapped round it, made a button here), a proof mark in a
+// confession (a link to the proofs under the paragraph, which works without scripting),
+// or a line of proofs. Codes are as in src/lib/scripture.js. The verses come from
+// /bible/bsb/<book>.json (scripts/bible.mjs), fetched the first time a reader opens a
+// reference in that book. Without scripting, every reference is still there as text.
+import { BOOKS } from '../lib/scripture.js';
+const names = Object.fromEntries(BOOKS.map((b) => [b.code, b.name]));
+---
+<div class="vp" id="vp" role="dialog" aria-labelledby="vp-title" hidden>
+  <header>
+    <h2 id="vp-title" tabindex="-1"></h2>
+    <button type="button" class="vp-x" aria-label="Close">×</button>
+  </header>
+  <div class="vp-body" aria-live="polite"></div>
+  <footer>
+    <a href="https://berean.bible">Berean Standard Bible</a>, public domain.
+  </footer>
+</div>
+
+<script is:inline type="module" define:vars={{ names }}>
+  const pop = document.getElementById('vp');
+  const title = document.getElementById('vp-title');
+  const body = pop.querySelector('.vp-body');
+  const books = new Map();
+  let opener = null;
+  let latest = 0;
+
+  // A span in the prose becomes a button, for the mouse and the keyboard alike.
+  for (const el of document.querySelectorAll('span.r[data-r]')) {
+    el.setAttribute('role', 'button');
+    el.tabIndex = 0;
+  }
+
+  const book = (code) => {
+    if (!books.has(code)) {
+      books.set(code, fetch(`/bible/bsb/${code}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+    }
+    return books.get(code);
+  };
+
+  // "Rom.1.19-Rom.1.20", "Ps.19", "Rom.1.19-20" -> { from: {b, c, v}, to: {b, c, v} }
+  const point = (s) => {
+    const m = /^([1-3]?[A-Za-z]+)\.(\d+)(?:\.(\d+))?$/.exec(s);
+    return m && names[m[1]] ? { b: m[1], c: +m[2], v: +(m[3] || 0) } : null;
+  };
+  const parse = (code) => {
+    const [a, z] = code.split('-');
+    const from = point(a);
+    if (!from) return null;
+    if (z === undefined) return { from, to: from };
+    let to = point(z);
+    if (!to && /^\d+$/.test(z)) to = from.v ? { ...from, v: +z } : { ...from, c: +z };
+    if (!to && /^\d+\.\d+$/.test(z)) { const [c, v] = z.split('.').map(Number); to = { b: from.b, c, v }; }
+    return to && to.b === from.b ? { from, to } : null;
+  };
+  const name = (b, one) => (b === 'Ps' && one ? 'Psalm' : names[b]);
+  const label = (r) => {
+    const { from, to } = r;
+    const at = (p) => (p.v ? `${p.c}:${p.v}` : `${p.c}`);
+    const one = from.c === to.c;
+    const start = `${name(from.b, one)} ${at(from)}`;
+    if (one && from.v === to.v) return start;
+    return one ? `${start}-${to.v}` : `${start}-${at(to)}`;
+  };
+
+  // A passage longer than this is cut, with a link to read the rest; one whole chapter
+  // is always shown whole.
+  const MOST = 60;
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+
+  async function passage(code) {
+    const r = parse(code);
+    const block = el('section', 'vp-passage');
+    if (!r) {
+      block.append(el('h3', '', code), el('p', 'vp-none', 'This reference could not be read.'));
+      return block;
+    }
+    block.append(el('h3', '', label(r)));
+    const chapters = await book(r.from.b);
+    const p = el('p');
+    if (!chapters) {
+      block.append(el('p', 'vp-none', 'The passage could not be loaded. Check the connection and try again.'));
+      return block;
+    }
+    const { from, to } = r;
+    const many = from.c !== to.c;
+    let count = 0;
+    let cut = false;
+    for (let c = from.c; c <= to.c; c++) {
+      const verses = chapters[c - 1] || [];
+      verses.forEach((text, i) => {
+        const n = i + 1;
+        if (!text) return; // a verse the translation leaves out
+        if (c === from.c && from.v && n < from.v) return;
+        if (c === to.c && to.v && n > to.v) return;
+        if (many && count >= MOST) { cut = true; return; }
+        count++;
+        p.append(el('sup', '', many ? `${c}:${n}` : `${n}`), `${text} `);
+      });
+    }
+    block.append(count ? p : el('p', 'vp-none', 'This passage is not in the text of the Berean Standard Bible.'));
+    if (cut) {
+      const more = el('p', 'vp-more');
+      const link = el('a', '', 'Read the rest at berean.bible');
+      link.href = 'https://berean.bible';
+      more.append(link);
+      block.append(more);
+    }
+    return block;
+  }
+
+  function place(anchor) {
+    pop.style.left = pop.style.top = '';
+    if (innerWidth < 640) return; // a sheet along the bottom on a phone (docs.css)
+    const rect = anchor.getBoundingClientRect();
+    const width = pop.offsetWidth;
+    const left = Math.max(12, Math.min(rect.left, document.documentElement.clientWidth - width - 12));
+    let top = rect.bottom + 8;
+    if (top + pop.offsetHeight > innerHeight - 12) top = Math.max(12, rect.top - pop.offsetHeight - 8);
+    pop.style.left = `${left + scrollX}px`;
+    pop.style.top = `${top + scrollY}px`;
+  }
+
+  // The references a reference, or a proof mark, opens.
+  const refsOf = (anchor) => anchor.dataset.r
+    ?? document.getElementById(decodeURIComponent(anchor.hash.slice(1)))?.dataset.r ?? '';
+
+  async function open(anchor) {
+    const mine = ++latest;
+    opener = anchor;
+    const codes = refsOf(anchor).trim().split(/\s+/).filter(Boolean);
+    if (!codes.length) return;
+    const parsed = codes.map(parse);
+    title.textContent = codes.length === 1
+      ? (parsed[0] ? label(parsed[0]) : codes[0])
+      : anchor.classList.contains('pm') ? `Proof ${anchor.textContent}` : 'Proof texts';
+    body.replaceChildren(el('p', 'vp-none', 'Loading…'));
+    pop.hidden = false;
+    place(anchor);
+    title.focus();
+    const blocks = await Promise.all(codes.map(passage));
+    if (mine !== latest) return;
+    // One reference: its name is the popup's title, so its own heading goes.
+    if (codes.length === 1) blocks[0].querySelector('h3')?.remove();
+    body.replaceChildren(...blocks);
+    body.scrollTop = 0;
+    place(anchor);
+  }
+
+  function close() {
+    if (pop.hidden) return;
+    pop.hidden = true;
+    latest++;
+    opener?.focus();
+    opener = null;
+  }
+
+  document.addEventListener('click', (event) => {
+    const anchor = event.target.closest('[data-r], a.pm');
+    if (anchor && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+      event.preventDefault();
+      if (anchor === opener && !pop.hidden) return close();
+      open(anchor);
+    } else if (!event.target.closest('#vp') || event.target.closest('.vp-x')) {
+      if (!pop.hidden) { pop.hidden = true; latest++; if (event.target.closest('.vp-x')) opener?.focus(); opener = null; }
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !pop.hidden) { event.preventDefault(); close(); return; }
+    const anchor = event.target.closest?.('span.r[data-r]');
+    if (anchor && (event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault();
+      open(anchor);
+    }
+  });
+  // Keep the keyboard inside the popup while it is open: Tab goes round its links.
+  pop.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab') return;
+    const stops = [title, ...pop.querySelectorAll('a[href], button')];
+    const i = stops.indexOf(document.activeElement);
+    const next = event.shiftKey ? (i <= 0 ? stops.length - 1 : i - 1) : (i + 1) % stops.length;
+    event.preventDefault();
+    stops[next].focus();
+  });
+</script>
