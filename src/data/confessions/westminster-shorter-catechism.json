@@ -1,0 +1,876 @@
+{
+  "slug": "westminster-shorter-catechism",
+  "title": "The Westminster Shorter Catechism",
+  "year": "1647",
+  "kind": "catechism",
+  "original_language": "English",
+  "source": {
+    "name": "The text of the Westminster Assembly (1647), as transcribed in Creeds.json, collated with Schaff, The Creeds of Christendom vol. 3 (1877) and the London edition of 1655; spelling as in that transcription (modernised)",
+    "url": "https://github.com/NonlinearFruit/Creeds.json",
+    "translation": "Original English"
+  },
+  "sections": [
+    {
+      "id": "1",
+      "title": null,
+      "items": [
+        {
+          "id": "1",
+          "label": "1",
+          "question": "What is the chief end of man?",
+          "text": "Man's chief end is to glorify God, and to enjoy him for ever.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "2",
+          "label": "2",
+          "question": "What rule hath God given to direct us how we may glorify and enjoy him?",
+          "text": "The Word of God, which is contained in the Scriptures of the Old and New Testaments, is the only rule to direct us how we may glorify and enjoy him.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "3",
+          "label": "3",
+          "question": "What do the Scriptures principally teach?",
+          "text": "The Scriptures principally teach what man is to believe concerning God, and what duty God requires of man.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "4",
+          "label": "4",
+          "question": "What is God?",
+          "text": "God is a Spirit, infinite, eternal, and unchangeable in his being, wisdom, power, holiness, justice, goodness, and truth.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "5",
+          "label": "5",
+          "question": "Are there more Gods than one?",
+          "text": "There is but one only, the living and true God.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "6",
+          "label": "6",
+          "question": "How many persons are there in the Godhead?",
+          "text": "There are three persons in the Godhead; the Father, the Son, and the Holy Ghost; and these three are one God, the same in substance, equal in power and glory.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "7",
+          "label": "7",
+          "question": "What are the decrees of God?",
+          "text": "The decrees of God are, his eternal purpose, according to the counsel of his will, whereby, for his own glory, he hath foreordained whatsoever comes to pass.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "8",
+          "label": "8",
+          "question": "How doth God execute his decrees?",
+          "text": "God executeth his decrees in the works of creation and providence.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "9",
+          "label": "9",
+          "question": "What is the work of creation?",
+          "text": "The work of creation is, God's making all things of nothing, by the word of his power, in the space of six days, and all very good.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "10",
+          "label": "10",
+          "question": "How did God create man?",
+          "text": "God created man male and female, after his own image, in knowledge, righteousness, and holiness, with dominion over the creatures.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "11",
+          "label": "11",
+          "question": "What are God's works of providence?",
+          "text": "God's works of providence are, his most holy, wise, and powerful preserving and governing all his creatures, and all their actions.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "12",
+          "label": "12",
+          "question": "What special act of providence did God exercise toward man in the estate wherein he was created?",
+          "text": "When God had created man, he entered into a covenant of life with him, upon condition of perfect obedience; forbidding him to eat of the tree of the knowledge of good and evil, upon pain of death.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "13",
+          "label": "13",
+          "question": "Did our first parents continue in the estate wherein they were created?",
+          "text": "Our first parents, being left to the freedom of their own will, fell from the estate wherein they were created, by sinning against God.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "14",
+          "label": "14",
+          "question": "What is sin?",
+          "text": "Sin is any want of conformity unto, or transgression of, the law of God.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "15",
+          "label": "15",
+          "question": "What was the sin whereby our first parents fell from the estate wherein they were created?",
+          "text": "The sin whereby our first parents fell from the estate wherein they were created, was their eating the forbidden fruit.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "16",
+          "label": "16",
+          "question": "Did all mankind fall in Adam's first transgression?",
+          "text": "The covenant being made with Adam, not only for himself, but for his posterity; all mankind, descending from him by ordinary generation, sinned in him, and fell with him, in his first transgression.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "17",
+          "label": "17",
+          "question": "Into what estate did the fall bring mankind?",
+          "text": "The fall brought mankind into an estate of sin and misery.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "18",
+          "label": "18",
+          "question": "Wherein consists the sinfulness of that estate whereinto man fell?",
+          "text": "The sinfulness of that estate whereinto man fell, consists in the guilt of Adam's first sin, the want of original righteousness, and the corruption of his whole nature, which is commonly called original sin; together with all actual transgressions which proceed from it.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "19",
+          "label": "19",
+          "question": "What is the misery of that estate whereinto man fell?",
+          "text": "All mankind by their fall lost communion with God, are under his wrath and curse, and so made liable to all miseries in this life, to death itself, and to the pains of hell for ever.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "question": "Did God leave all mankind to perish in the estate of sin and misery?",
+          "text": "God having, out of his mere good pleasure, from all eternity, elected some to everlasting life did enter into a covenant of grace, to deliver them out of the estate of sin and misery, and to bring them into an estate of salvation by a Redeemer.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "21",
+          "label": "21",
+          "question": "Who is the Redeemer of God's elect?",
+          "text": "The only Redeemer of God's elect is the Lord Jesus Christ, who, being the eternal Son of God, became man and so was, and continueth to be, God and man in two distinct natures, and one person, forever.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "22",
+          "label": "22",
+          "question": "How did Christ, being the Son of God, become man?",
+          "text": "Christ, the Son of God, became man, by taking to himself a true body, and a reasonable soul, being conceived by the power of the Holy Ghost, in the womb of the virgin Mary, and born of her yet without sin.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "23",
+          "label": "23",
+          "question": "What offices doth Christ execute as our Redeemer?",
+          "text": "Christ, as our Redeemer, executeth the offices of a prophet, of a priest, and of a king, both in his estate of humiliation and exaltation.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "24",
+          "label": "24",
+          "question": "How doth Christ execute the office of a prophet?",
+          "text": "Christ executeth the office of a prophet, in revealing to us, by his Word and Spirit the will of God for our salvation.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "25",
+          "label": "25",
+          "question": "How doth Christ execute the office of a priest?",
+          "text": "Christ executeth the office of a priest, in his once offering up of himself a sacrifice to satisfy divine justice, and reconcile us to God; and in making continual intercession for us.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "26",
+          "label": "26",
+          "question": "How doth Christ execute the office of a king?",
+          "text": "Christ executeth the office of a king, in subduing us to himself, in ruling and defending us, and in restraining and conquering all his and our enemies.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "27",
+          "label": "27",
+          "question": "Wherein did Christ's humiliation consist?",
+          "text": "Christ's humiliation consisted in his being born, and that in a low condition, made under the law, undergoing the miseries of this life, the wrath of God, and the cursed death of the cross; in being buried, and continuing under the power of death for a time.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "28",
+          "label": "28",
+          "question": "Wherein consisteth Christ's exaltation?",
+          "text": "Christ's exaltation consisteth in his rising again from the dead on the third day, in ascending up into heaven, in sitting at the right hand of God the Father, and in coming to judge the world at the last day.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "29",
+          "label": "29",
+          "question": "How are we made partakers of the redemption purchased by Christ?",
+          "text": "We are made partakers of the redemption purchased by Christ, by the effectual application of it to us by his Holy Spirit.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "30",
+          "label": "30",
+          "question": "How doth the Spirit apply to us the redemption purchased by Christ?",
+          "text": "The Spirit applieth to us the redemption purchased by Christ, by working faith in us, and thereby uniting us to Christ in our effectual calling.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "31",
+          "label": "31",
+          "question": "What is effectual calling?",
+          "text": "Effectual calling is the work of God's Spirit, whereby, convincing us of our sin and misery, enlightening our minds in the knowledge of Christ, and renewing our wills, he doth persuade and enable us to embrace Jesus Christ, freely offered to us in the gospel.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "32",
+          "label": "32",
+          "question": "What benefits do they that are effectually called partake of in this life?",
+          "text": "They that are effectually called do in this life partake of justification, adoption, sanctification, and the several benefits which in this life do either accompany or flow from them.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "33",
+          "label": "33",
+          "question": "What is justification?",
+          "text": "Justification is an act of God's free grace, wherein he pardoneth all our sins, and accepteth us as righteous in his sight, only for the righteousness of Christ imputed to us, and received by faith alone.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "34",
+          "label": "34",
+          "question": "What is adoption?",
+          "text": "Adoption is an act of God's free grace, whereby we are received into the number, and have a right to all the privileges, of the sons of God.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "35",
+          "label": "35",
+          "question": "What is sanctification?",
+          "text": "Sanctification is the work of God's free grace, whereby we are renewed in the whole man after the image of God, and are enabled more and more to die unto sin, and live unto righteousness.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "36",
+          "label": "36",
+          "question": "What are the benefits which in this life do accompany or flow from justification, adoption, and sanctification?",
+          "text": "The benefits which in this life do accompany or flow from justification, adoption, and sanctification, are, assurance of God's love, peace of conscience, joy in the Holy Ghost, increase of grace, and perseverance therein to the end.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "37",
+          "label": "37",
+          "question": "What benefits do believers receive from Christ at death?",
+          "text": "The souls of believers are at their death made perfect in holiness, and do immediately pass into glory; and their bodies, being still united to Christ, do rest in their graves till the resurrection.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "38",
+          "label": "38",
+          "question": "What benefits do believers receive from Christ at the resurrection?",
+          "text": "At the resurrection, believers being raised up in glory, shall be openly acknowledged and acquitted in the day of judgment, and made perfectly blessed in the full enjoying of God to all eternity.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "39",
+          "label": "39",
+          "question": "What is the duty which God requireth of man?",
+          "text": "The duty which God requireth of man, is obedience to his revealed will.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "40",
+          "label": "40",
+          "question": "What did God at first reveal to man for the rule of his obedience?",
+          "text": "The rule which God at first revealed to man for his obedience, was the moral law.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "41",
+          "label": "41",
+          "question": "Wherein is the moral law summarily comprehended?",
+          "text": "The moral law is summarily comprehended in the ten commandments.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "42",
+          "label": "42",
+          "question": "What is the sum of the ten commandments?",
+          "text": "The sum of the ten commandments is, To love the Lord our God with all our heart, with all our soul, with all our strength, and with all our mind; and our neighbour as ourselves.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "43",
+          "label": "43",
+          "question": "What is the preface to the ten commandments?",
+          "text": "The preface to the ten commandments is in these words, I am the Lord thy God, which brought thee out of the land of Egypt, out of the house of bondage.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "44",
+          "label": "44",
+          "question": "What doth the preface to the ten commandments teach us?",
+          "text": "The preface to the ten commandments teacheth us, That because God is the Lord, and our God, and Redeemer, therefore we are bound to keep all his commandments.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "45",
+          "label": "45",
+          "question": "Which is the first commandment?",
+          "text": "The first commandment is, Thou shalt have no other gods before me.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "46",
+          "label": "46",
+          "question": "What is required in the first commandment?",
+          "text": "The first commandment requireth us to know and acknowledge God to be the only true God, and our God; and to worship and glorify him accordingly.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "47",
+          "label": "47",
+          "question": "What is forbidden in the first commandment?",
+          "text": "The first commandment forbiddeth the denying, or not worshipping and glorifying the true God as God, and our God; and the giving that worship and glory to any other, which is due to him alone.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "48",
+          "label": "48",
+          "question": "What are we specially taught by these words, 'before me', in the first commandment?",
+          "text": "These words, before me, in the first commandment teach us, that God, who seeth all things, taketh notice of, and is much displeased with, the sin of having any other God.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "49",
+          "label": "49",
+          "question": "Which is the second commandment?",
+          "text": "The second commandment is, Thou shalt not make unto thee any graven image, or any likeness of anything that is in heaven above, or that is in the earth beneath, or that is in the water under the earth: thou shalt not bow down thy self to them, nor serve them: for I the Lord thy God am a jealous God, visiting the iniquity of the fathers upon the children unto the third and fourth generation of them that hate me; and showing mercy unto thousands of them that love me, and keep my commandments.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "50",
+          "label": "50",
+          "question": "What is required in the second commandment?",
+          "text": "The second commandment requireth the receiving, observing, and keeping pure and entire, all such religious worship and ordinances as God hath appointed in his Word.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "51",
+          "label": "51",
+          "question": "What is forbidden in the second commandment?",
+          "text": "The second commandment forbiddeth the worshipping of God by images, or any other way not appointed in his Word.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "52",
+          "label": "52",
+          "question": "What are the reasons annexed to the second commandment?",
+          "text": "The reasons annexed to the second commandment are, God's sovereignty over us, his propriety in us, and the zeal he hath to his own worship.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "53",
+          "label": "53",
+          "question": "Which is the third commandment?",
+          "text": "The third commandment is, Thou shalt not take the name of the Lord thy God in vain; for the Lord will not hold him guiltless that taketh his name in vain.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "54",
+          "label": "54",
+          "question": "What is required in the third commandment?",
+          "text": "The third commandment requireth the holy and reverent use of God's names, titles, attributes, ordinances, Word, and works.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "55",
+          "label": "55",
+          "question": "What is forbidden in the third commandment?",
+          "text": "The third commandment forbiddeth all profaning or abusing of anything whereby God maketh himself known.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "56",
+          "label": "56",
+          "question": "What is the reason annexed to the third commandment?",
+          "text": "The reason annexed to the third commandment is, that however the breakers of this commandment may escape punishment from men, yet the Lord our God will not suffer them to escape his righteous judgment.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "57",
+          "label": "57",
+          "question": "Which is the fourth commandment?",
+          "text": "The fourth commandment is, Remember the sabbath day, to keep it holy. Six days shalt thou labor, and do all thy work; but the seventh day is the sabbath of the Lord thy God: in it thou shalt not do any work, thou, nor thy son, nor thy daughter, thy manservant, nor thy maidservant, nor thy cattle, nor thy stranger that is within thy gates. For in six days the Lord made heaven and earth, the sea, and all that in them is, and rested the seventh day: wherefore the Lord blessed the sabbath day, and hallowed it.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "58",
+          "label": "58",
+          "question": "What is required in the fourth commandment?",
+          "text": "The fourth commandment requireth the keeping holy to God such set times as he hath appointed in his Word; expressly one whole day in seven, to be a holy sabbath to himself.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "59",
+          "label": "59",
+          "question": "Which day of the seven hath God appointed to be the weekly sabbath?",
+          "text": "From the beginning of the world to the resurrection of Christ, God appointed the seventh day of the week to be the weekly sabbath; and the first day of the week ever since, to continue to the end of the world, which is the Christian sabbath.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "60",
+          "label": "60",
+          "question": "How is the sabbath to be sanctified?",
+          "text": "The sabbath is to be sanctified by a holy resting all that day, even from such worldly employments and recreations as are lawful on other days; and spending the whole time in the public and private exercises of God's worship, except so much as is to be taken up in the works of necessity and mercy.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "61",
+          "label": "61",
+          "question": "What is forbidden in the fourth commandment?",
+          "text": "The fourth commandment forbiddeth the omission or careless performance of the duties required, and the profaning the day by idleness, or doing that which is in itself sinful, or by unnecessary thoughts, words, or works, about our worldly employments or recreations.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "62",
+          "label": "62",
+          "question": "What are the reasons annexed to the fourth commandment?",
+          "text": "The reasons annexed to the fourth commandment are, God's allowing us six days of the week for our own employments, his challenging a special propriety in the seventh, his own example, and his blessing the sabbath day.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "63",
+          "label": "63",
+          "question": "Which is the fifth commandment?",
+          "text": "The fifth commandment is, Honour thy father and thy mother; that thy days may be long upon the land which the Lord thy God giveth thee.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "64",
+          "label": "64",
+          "question": "What is required in the fifth commandment?",
+          "text": "The fifth commandment requireth the preserving the honor, and performing the duties, belonging to everyone in their several places and relations, as superiors, inferiors, or equals.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "65",
+          "label": "65",
+          "question": "What is forbidden in the fifth commandment?",
+          "text": "The fifth commandment forbiddeth the neglecting of, or doing anything against, the honor and duty which belongeth to everyone in their several places and relations.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "66",
+          "label": "66",
+          "question": "What is the reason annexed to the fifth commandment?",
+          "text": "The reason annexed to the fifth commandment is, a promise of long life and prosperity (as far as it shall serve for God's glory and their own good) to all such as keep this commandment.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "67",
+          "label": "67",
+          "question": "Which is the sixth commandment?",
+          "text": "The sixth commandment is, Thou shalt not kill.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "68",
+          "label": "68",
+          "question": "What is required in the sixth commandment?",
+          "text": "The sixth commandment requireth all lawful endeavors to preserve our own life, and the life of others.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "69",
+          "label": "69",
+          "question": "What is forbidden in the sixth commandment?",
+          "text": "The sixth commandment forbiddeth the taking away of our own life, or the life of our neighbour, unjustly, or whatsoever tendeth thereunto.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "70",
+          "label": "70",
+          "question": "Which is the seventh commandment?",
+          "text": "The seventh commandment is, Thou shalt not commit adultery.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "71",
+          "label": "71",
+          "question": "What is required in the seventh commandment?",
+          "text": "The seventh commandment requireth the preservation of our own and our neighbour's chastity, in heart, speech, and behavior.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "72",
+          "label": "72",
+          "question": "What is forbidden in the seventh commandment?",
+          "text": "The seventh commandment forbiddeth all unchaste thoughts, words, and actions.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "73",
+          "label": "73",
+          "question": "Which is the eighth commandment?",
+          "text": "The eighth commandment is, Thou shalt not steal.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "74",
+          "label": "74",
+          "question": "What is required in the eighth commandment?",
+          "text": "The eighth commandment requireth the lawful procuring and furthering the wealth and outward estate of ourselves and others.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "75",
+          "label": "75",
+          "question": "What is forbidden in the eighth commandment?",
+          "text": "The eighth commandment forbiddeth whatsoever doth, or may, unjustly hinder our own, or our neighbour's, wealth or outward estate.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "76",
+          "label": "76",
+          "question": "Which is the ninth commandment?",
+          "text": "The ninth commandment is, Thou shalt not bear false witness against thy neighbour.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "77",
+          "label": "77",
+          "question": "What is required in the ninth commandment?",
+          "text": "The ninth commandment requireth the maintaining and promoting of truth between man and man, and of our own and our neighbour's good name, especially in witness bearing.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "78",
+          "label": "78",
+          "question": "What is forbidden in the ninth commandment?",
+          "text": "The ninth commandment forbiddeth whatsoever is prejudicial to truth, or injurious to our own, or our neighbour's, good name.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "79",
+          "label": "79",
+          "question": "Which is the tenth commandment?",
+          "text": "The tenth commandment is, Thou shalt not covet thy neighbour's house, thou shalt not covet thy neighbour's wife, nor his manservant, nor his maidservant, nor his ox, nor his ass, nor anything that is thy neighbour's.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "80",
+          "label": "80",
+          "question": "What is required in the tenth commandment?",
+          "text": "The tenth commandment requireth full contentment with our own condition, with a right and charitable frame of spirit toward our neighbour, and all that is his.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "81",
+          "label": "81",
+          "question": "What is forbidden in the tenth commandment?",
+          "text": "The tenth commandment forbiddeth all discontentment with our own estate, envying or grieving at the good of our neighbour, and all inordinate motions and affections to anything that is his.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "82",
+          "label": "82",
+          "question": "Is any man able perfectly to keep the commandments of God?",
+          "text": "No mere man, since the fall, is able in this life perfectly to keep the commandments of God, but doth daily break them in thought, word, and deed.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "83",
+          "label": "83",
+          "question": "Are all transgressions of the law equally heinous?",
+          "text": "Some sins in themselves, and by reason of several aggravations, are more heinous in the sight of God than others.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "84",
+          "label": "84",
+          "question": "What doth every sin deserve?",
+          "text": "Every sin deserveth God's wrath and curse, both in this life, and that which is to come.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "85",
+          "label": "85",
+          "question": "What doth God require of us, that we may escape his wrath and curse, due to us for sin?",
+          "text": "To escape the wrath and curse of God, due to us for sin, God requireth of us faith in Jesus Christ, repentance unto life, with the diligent use of all the outward means whereby Christ communicateth to us the benefits of redemption.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "86",
+          "label": "86",
+          "question": "What is faith in Jesus Christ?",
+          "text": "Faith in Jesus Christ is a saving grace, whereby we receive and rest upon him alone for salvation, as he is offered to us in the gospel.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "87",
+          "label": "87",
+          "question": "What is repentance unto life?",
+          "text": "Repentance unto life is a saving grace, whereby a sinner, out of a true sense of his sin, and apprehension of the mercy of God in Christ, doth, with grief and hatred of his sin, turn from it unto God, with full purpose of, and endeavour after, new obedience.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "88",
+          "label": "88",
+          "question": "What are the outward and ordinary means whereby Christ communicateth to us the benefits of redemption?",
+          "text": "The outward and ordinary means whereby Christ communicateth to us the benefits of redemption are, his ordinances, especially the Word, sacraments, and prayer; all which are made effectual to the elect for salvation.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "89",
+          "label": "89",
+          "question": "How is the Word made effectual to salvation?",
+          "text": "The Spirit of God maketh the reading, but especially the preaching of the Word, an effectual means of convincing and converting sinners, and of building them up in holiness and comfort, through faith, unto salvation.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "90",
+          "label": "90",
+          "question": "How is the Word to be read and heard, that it may become effectual to salvation?",
+          "text": "That the Word may become effectual to salvation, we must attend thereunto with diligence, preparation, and prayer; receive it with faith and love, lay it up in our hearts, and practice it in our lives.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "91",
+          "label": "91",
+          "question": "How do the sacraments become effectual means of salvation?",
+          "text": "The sacraments become effectual means of salvation, not from any virtue in them, or in him that doth administer them; but only by the blessing of Christ, and the working of his Spirit in them that by faith receive them.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "92",
+          "label": "92",
+          "question": "What is a sacrament?",
+          "text": "A sacrament is an holy ordinance instituted by Christ; wherein, by sensible signs, Christ, and the benefits of the new covenant, are represented, sealed, and applied to believers.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "93",
+          "label": "93",
+          "question": "Which are the sacraments of the New Testament?",
+          "text": "The sacraments of the New Testament are, Baptism, and the Lord's Supper.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "94",
+          "label": "94",
+          "question": "What is Baptism?",
+          "text": "Baptism is a sacrament, wherein the washing with water in the name of the Father, and of the Son, and of the Holy Ghost, doth signify and seal our ingrafting into Christ, and partaking of the benefits of the covenant of grace, and our engagement to be the Lord's.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "95",
+          "label": "95",
+          "question": "To whom is Baptism to be administered?",
+          "text": "Baptism is not to be administered to any that are out of the visible church, till they profess their faith in Christ, and obedience to him; but the infants of such as are members of the visible church are to be baptized.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "96",
+          "label": "96",
+          "question": "What is the Lord's Supper?",
+          "text": "The Lord's Supper is a sacrament, wherein, by giving and receiving bread and wine, according to Christ's appointment, his death is showed forth; and the worthy receivers are, not after a corporal and carnal manner, but by faith, made partakers of his body and blood, with all his benefits, to their spiritual nourishment, and growth in grace.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "97",
+          "label": "97",
+          "question": "What is required to the worthy receiving of the Lord's Supper?",
+          "text": "It is required of them that would worthily partake of the Lord's Supper, that they examine themselves of their knowledge to discern the Lord's body, of their faith to feed upon him, of their repentance, love, and new obedience; lest, coming unworthily, they eat and drink judgment to themselves.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "98",
+          "label": "98",
+          "question": "What is prayer?",
+          "text": "Prayer is an offering up of our desires unto God, for things agreeable to his will, in the name of Christ, with confession of our sins, and thankful acknowledgement of his mercies.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "99",
+          "label": "99",
+          "question": "What rule hath God given for our direction in prayer?",
+          "text": "The whole Word of God is of use to direct us in prayer; but the special rule of direction is that form of prayer which Christ taught his disciples, commonly called The Lord's Prayer.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "100",
+          "label": "100",
+          "question": "What doth the preface of the Lord's Prayer teach us?",
+          "text": "The preface of the Lord's Prayer, which is, Our Father which art in heaven, teacheth us to draw near to God with all holy reverence and confidence, as children to a father, able and ready to help us; and that we should pray with and for others.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "101",
+          "label": "101",
+          "question": "What do we pray for in the first petition?",
+          "text": "In the first petition, which is, Hallowed be thy name, we pray, that God would enable us, and others, to glorify him in all that whereby he maketh himself known; and that he would dispose all things to his own glory.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "102",
+          "label": "102",
+          "question": "What do we pray for in the second petition?",
+          "text": "In the second petition, which is, Thy kingdom come, we pray, that Satan's kingdom may be destroyed; and that the kingdom of grace may be advanced, ourselves and others brought into it, and kept in it; and that the kingdom of glory may be hastened.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "103",
+          "label": "103",
+          "question": "What do we pray for in the third petition?",
+          "text": "In the third petition, which is, Thy will be done in earth, as it is in heaven, we pray, that God, by his grace, would make us able and willing to know, obey, and submit to his will in all things, as the angels do in heaven.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "104",
+          "label": "104",
+          "question": "What do we pray for in the fourth petition?",
+          "text": "In the fourth petition, which is, Give us this day our daily bread, we pray that of God's free gift we may receive a competent portion of the good things of this life, and enjoy his blessing with them.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "105",
+          "label": "105",
+          "question": "What do we pray for in the fifth petition?",
+          "text": "In the fifth petition, which is, And forgive us our debts, as we forgive our debtors, we pray that God, for Christ's sake, would freely pardon all our sins; which we are the rather encouraged to ask, because by his grace we are enabled from the heart to forgive others.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "106",
+          "label": "106",
+          "question": "What do we pray for in the sixth petition?",
+          "text": "In the sixth petition, which is, And lead us not into temptation, but deliver us from evil, we pray, that God would either keep us from being tempted to sin, or support and deliver us when we are tempted.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "107",
+          "label": "107",
+          "question": "What doth the conclusion of the Lord's Prayer teach us?",
+          "text": "The conclusion of the Lord's Prayer, which is, For thine is the kingdom, and the power, and the glory, for ever, Amen. teacheth us to take our encouragement in prayer from God only, and in our prayers to praise him, ascribing kingdom, power, and glory to him; and, in testimony of our desire, and assurance to be heard, we say, Amen.",
+          "proofs": [],
+          "revision": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "slug": "nicene-creed",
+  "title": "The Nicene Creed",
+  "year": "381",
+  "kind": "creed",
+  "original_language": "Greek",
+  "source": {
+    "name": "Philip Schaff, The Creeds of Christendom, vol. 2: The Greek and Latin Creeds (New York: Harper, 1877; 6th ed. 1931), as transcribed by the Christian Classics Ethereal Library",
+    "url": "https://ccel.org/ccel/schaff/creeds2.iv.i.ii.ii.html",
+    "translation": "The received English text of the Protestant churches (Book of Common Prayer), as printed by Schaff"
+  },
+  "sections": [
+    {
+      "id": "1",
+      "title": null,
+      "items": [
+        {
+          "id": "1",
+          "label": null,
+          "question": null,
+          "text": "I believe in one God the Father Almighty; Maker of heaven and earth, and of all things visible and invisible.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "2",
+          "label": null,
+          "question": null,
+          "text": "And in one Lord Jesus Christ, the only-begotten Son of God, begotten of the Father before all worlds [God of God], Light of Light, very God of very God, begotten, not made, being of one substance with the Father; by whom all things were made; who, for us men and for our salvation, came down from heaven, and was incarnate by the Holy Ghost of the Virgin Mary, and was made man; and was crucified also for us under Pontius Pilate; he suffered and was buried; and the third day he rose again, according to the Scriptures; and ascended into heaven, and sitteth on the right hand of the Father; and he shall come again, with glory, to judge both the quick and the dead; whose kingdom shall have no end.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "3",
+          "label": null,
+          "question": null,
+          "text": "And [I believe] in the Holy Ghost, the Lord and Giver of Life; who proceedeth from the Father [and the Son]; who with the Father and the Son together is worshiped and glorified; who spake by the Prophets. And [I believe] one Holy Catholic and Apostolic Church. I acknowledge one Baptism for the remission of sins; and I look for the resurrection of the dead, and the life of the world to come. Amen.",
+          "proofs": [],
+          "revision": null
+        }
+      ]
+    }
+  ]
+}

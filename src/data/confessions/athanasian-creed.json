@@ -1,0 +1,372 @@
+{
+  "slug": "athanasian-creed",
+  "title": "The Athanasian Creed",
+  "year": "c. 500",
+  "kind": "creed",
+  "original_language": "Latin",
+  "source": {
+    "name": "Philip Schaff, The Creeds of Christendom, vol. 2: The Greek and Latin Creeds (New York: Harper, 1877; 6th ed. 1931), as transcribed by the Christian Classics Ethereal Library",
+    "url": "https://ccel.org/ccel/schaff/creeds2.iv.i.iv.html",
+    "translation": "The old English translation of the Book of Common Prayer, as revised and printed by Schaff ('Old Translation Revised', 1877)"
+  },
+  "sections": [
+    {
+      "id": "1",
+      "title": null,
+      "items": [
+        {
+          "id": "1",
+          "label": "1",
+          "question": null,
+          "text": "Whosoever will be saved: before all things it is necessary that he hold the Catholic Faith:",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "2",
+          "label": "2",
+          "question": null,
+          "text": "Which Faith except every one do keep whole and undefiled: without doubt he shall perish everlastingly.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "3",
+          "label": "3",
+          "question": null,
+          "text": "And the Catholic Faith is this: That we worship one God in Trinity, and Trinity in Unity;",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "4",
+          "label": "4",
+          "question": null,
+          "text": "Neither confounding the Persons: nor dividing the Substance.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "5",
+          "label": "5",
+          "question": null,
+          "text": "For there is one Person of the Father: another of the Son: and another of the Holy Ghost.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "6",
+          "label": "6",
+          "question": null,
+          "text": "But the Godhead of the Father, of the Son, and of the Holy Ghost, is all one: the Glory equal, the Majesty coeternal.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "7",
+          "label": "7",
+          "question": null,
+          "text": "Such as the Father is: such is the Son: and such is the Holy Ghost.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "8",
+          "label": "8",
+          "question": null,
+          "text": "The Father uncreate: the Son uncreate: and the Holy Ghost uncreate.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "9",
+          "label": "9",
+          "question": null,
+          "text": "The Father incomprehensible: the Son incomprehensible: and the Holy Ghost incomprehensible.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "10",
+          "label": "10",
+          "question": null,
+          "text": "The Father eternal: the Son eternal: and the Holy Ghost eternal.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "11",
+          "label": "11",
+          "question": null,
+          "text": "And yet they are not three eternals: but one eternal.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "12",
+          "label": "12",
+          "question": null,
+          "text": "As also there are not three uncreated: nor three incomprehensibles, but one uncreated: and one incomprehensible.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "13",
+          "label": "13",
+          "question": null,
+          "text": "So likewise the Father is Almighty: the Son Almighty: and the Holy Ghost Almighty.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "14",
+          "label": "14",
+          "question": null,
+          "text": "And yet they are not three Almighties: but one Almighty.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "15",
+          "label": "15",
+          "question": null,
+          "text": "So the Father is God: the Son is God: and the Holy Ghost is God.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "16",
+          "label": "16",
+          "question": null,
+          "text": "And yet they are not three Gods: but one God.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "17",
+          "label": "17",
+          "question": null,
+          "text": "So likewise the Father is Lord: the Son Lord: and the Holy Ghost Lord.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "18",
+          "label": "18",
+          "question": null,
+          "text": "And yet not three Lords: but one Lord.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "19",
+          "label": "19",
+          "question": null,
+          "text": "For like as we are compelled by the Christian verity: to acknowledge every Person by himself to be God and Lord:",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "question": null,
+          "text": "So are we forbidden by the Catholic Religion: to say, There be three Gods, or three Lords.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "21",
+          "label": "21",
+          "question": null,
+          "text": "The Father is made of none: neither created, nor begotten.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "22",
+          "label": "22",
+          "question": null,
+          "text": "The Son is of the Father alone: not made, nor created: but begotten.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "23",
+          "label": "23",
+          "question": null,
+          "text": "The Holy Ghost is of the Father and of the Son: neither made, nor created, nor begotten: but proceeding.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "24",
+          "label": "24",
+          "question": null,
+          "text": "So there is one Father, not three Fathers: one Son, not three Sons: one Holy Ghost, not three Holy Ghosts.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "25",
+          "label": "25",
+          "question": null,
+          "text": "And in this Trinity none is afore, or after another: none is greater, or less than another.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "26",
+          "label": "26",
+          "question": null,
+          "text": "But the whole three Persons are coeternal, and coequal.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "27",
+          "label": "27",
+          "question": null,
+          "text": "So that in all things, as aforesaid: the Unity in Trinity, and the Trinity in Unity, is to be worshiped.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "28",
+          "label": "28",
+          "question": null,
+          "text": "He therefore that will be saved, must thus think of the Trinity.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "29",
+          "label": "29",
+          "question": null,
+          "text": "Furthermore it is necessary to everlasting salvation: that he also believe rightly the Incarnation of our Lord Jesus Christ.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "30",
+          "label": "30",
+          "question": null,
+          "text": "For the right Faith is, that we believe and confess: that our Lord Jesus Christ, the Son of God, is God and Man;",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "31",
+          "label": "31",
+          "question": null,
+          "text": "God, of the Substance of the Father; begotten before the worlds: and Man, of the Substance of his Mother, born in the world.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "32",
+          "label": "32",
+          "question": null,
+          "text": "Perfect God: and perfect Man, of a reasonable soul and human flesh subsisting.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "33",
+          "label": "33",
+          "question": null,
+          "text": "Equal to the Father, as touching his Godhead: and inferior to the Father as touching his Manhood.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "34",
+          "label": "34",
+          "question": null,
+          "text": "Who although he be God and Man; yet he is not two, but one Christ.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "35",
+          "label": "35",
+          "question": null,
+          "text": "One; not by conversion of the Godhead into flesh: but by taking of the Manhood into God.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "36",
+          "label": "36",
+          "question": null,
+          "text": "One altogether; not by confusion of Substance: but by unity of Person.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "37",
+          "label": "37",
+          "question": null,
+          "text": "For as the reasonable soul and flesh is one man: so God and Man is one Christ;",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "38",
+          "label": "38",
+          "question": null,
+          "text": "Who suffered for our salvation: descended into hell: rose again the third day from the dead.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "39",
+          "label": "39",
+          "question": null,
+          "text": "He ascended into heaven, he sitteth on the right hand of the Father God Almighty.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "40",
+          "label": "40",
+          "question": null,
+          "text": "From whence he shall come to judge the quick and the dead.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "41",
+          "label": "41",
+          "question": null,
+          "text": "At whose coming all men shall rise again with their bodies;",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "42",
+          "label": "42",
+          "question": null,
+          "text": "And shall give account for their own works.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "43",
+          "label": "43",
+          "question": null,
+          "text": "And they that have done good shall go into life everlasting: and they that have done evil, into everlasting fire.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "44",
+          "label": "44",
+          "question": null,
+          "text": "This is the Catholic Faith: which except a man believe faithfully, he can not be saved.",
+          "proofs": [],
+          "revision": null
+        }
+      ]
+    }
+  ]
+}

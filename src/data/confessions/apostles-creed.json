@@ -1,0 +1,44 @@
+{
+  "slug": "apostles-creed",
+  "title": "The Apostles' Creed",
+  "year": "c. 700",
+  "kind": "creed",
+  "original_language": "Latin",
+  "source": {
+    "name": "Philip Schaff, The Creeds of Christendom, vol. 2: The Greek and Latin Creeds (New York: Harper, 1877; 6th ed. 1931), as transcribed by the Christian Classics Ethereal Library",
+    "url": "https://ccel.org/ccel/schaff/creeds2.iv.i.i.i.html",
+    "translation": "The traditional English of the Book of Common Prayer, as printed by Schaff ('Received Form')"
+  },
+  "sections": [
+    {
+      "id": "1",
+      "title": null,
+      "items": [
+        {
+          "id": "1",
+          "label": null,
+          "question": null,
+          "text": "I believe in God the Father Almighty; Maker of heaven and earth.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "2",
+          "label": null,
+          "question": null,
+          "text": "And in Jesus Christ his only (begotten) Son our Lord; who was conceived by the Holy Ghost, born of the Virgin Mary; suffered under Pontius Pilate, was crucified, dead, and buried; he descended into hell; the third day he rose from the dead; he ascended into heaven; and sitteth at the right hand of God the Father Almighty; from thence he shall come to judge the quick and the dead.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "3",
+          "label": null,
+          "question": null,
+          "text": "I believe in the Holy Ghost; the holy catholic Church; the communion of saints; the forgiveness of sins; the resurrection of the body; and the life everlasting. Amen.",
+          "proofs": [],
+          "revision": null
+        }
+      ]
+    }
+  ]
+}

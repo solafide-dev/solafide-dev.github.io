@@ -1,0 +1,4330 @@
+{
+  "slug": "heidelberg-catechism",
+  "title": "The Heidelberg Catechism",
+  "year": "1563",
+  "kind": "catechism",
+  "original_language": "German",
+  "source": {
+    "name": "Philip Schaff, The Creeds of Christendom, vol. 3: The Evangelical Protestant Creeds (New York: Harper, 1877; 6th ed. 1931), as transcribed by the Christian Classics Ethereal Library",
+    "url": "https://ccel.org/ccel/schaff/creeds3.iv.vi.html",
+    "translation": "The tercentenary English translation (New York, 1863), prepared for the German Reformed Church in the United States, as printed by Schaff"
+  },
+  "sections": [
+    {
+      "id": "1",
+      "title": "Lord's Day 1",
+      "items": [
+        {
+          "id": "1",
+          "label": "1",
+          "question": "What is thy only comfort in life and in death?",
+          "text": "That I, with body and soul, both in life and in death, am not my own, but belong to my faithful Saviour Jesus Christ, who with his precious blood has fully satisfied for all my sins, and redeemed me from all the power of the devil; and so preserves me that without the will of my Father in heaven not a hair can fall from my head; yea, that all things must work together for my salvation. Wherefore, by his Holy Spirit, he also assures me of eternal life, and makes me heartily willing and ready henceforth to live unto him.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "1Cor.6.19",
+                "1Cor.6.2"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.14.7-Rom.14.9"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "1Cor.3.23",
+                "Titus.2.14"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "1Pet.1.18-1Pet.1.19",
+                "1John.1.7",
+                "1John.2.2"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "John.8.34-John.8.36",
+                "Heb.2.14-Heb.2.15",
+                "1John.3.8"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "John.6.39-John.6.40",
+                "John.10.27-John.10.30",
+                "2Thess.3.3",
+                "1Pet.1.5"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Matt.10.29-Matt.10.31",
+                "Luke.21.16-Luke.21.18"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.8.28"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.8.15-Rom.8.16",
+                "2Cor.1.21-2Cor.1.22",
+                "2Cor.5.5",
+                "Eph.1.13-Eph.1.14"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.8.14"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "2",
+          "label": "2",
+          "question": "How many things are necessary for thee to know, that thou in this comfort mayest live and die happily?",
+          "text": "Three things: First, the greatness of my sin and misery. Second, how I am redeemed from all my sins and misery. Third, how I am to be thankful to God for such redemption.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Rom.3.9-Rom.3.10",
+                "1John.1.10"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "John.17.3",
+                "Acts.4.12",
+                "Acts.10.43"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Matt.5.16",
+                "Rom.6.13",
+                "Eph.5.8-Eph.5.10",
+                "1Pet.2.9-1Pet.2.10"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Lord's Day 2",
+      "items": [
+        {
+          "id": "3",
+          "label": "3",
+          "question": "Whence knowest thou thy misery?",
+          "text": "Out of the Law of God.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Rom.3.20"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "4",
+          "label": "4",
+          "question": "What does the Law of God require of us?",
+          "text": "This Christ teaches us in sum, Matt 22: Thou shalt love the Lord thy God with all thy heart, and with all thy soul, and with all thy mind, and with all thy strength. This is the first and great commandmen; and the second is like unto it: Thou shalt love thy neighbor as thyself.—On these two commandments hang all the law and the prophets.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Matt.22"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Deut.6.5"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Lev.19.18"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "5",
+          "label": "5",
+          "question": "Canst thou keep all this perfectly?",
+          "text": "No; for I am by nature prone to hate God and my neighbor.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Rom.3.10",
+                "Rom.3.23",
+                "1John.1.8",
+                "1John.1.10"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Gen.6.5",
+                "Gen.8.21",
+                "Jer.17.9",
+                "Rom.7.23",
+                "Rom.8.7",
+                "Eph.2.3",
+                "Titus.3.3"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Lord's Day 3",
+      "items": [
+        {
+          "id": "6",
+          "label": "6",
+          "question": "Did God create man thus wicked and perverse?",
+          "text": "No; but God created man good, and after his own image—that is, in righteousness and true holiness; that he might rightly know God his Creator, heartily love him, and live with him in eternal blessedness, to praise and glorify him.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Gen.1.31"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Gen.1.26-Gen.1.27"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Eph.4.24"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Col.3.10"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Ps.8"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "7",
+          "label": "7",
+          "question": "Whence, then, comes this depraved nature of man?",
+          "text": "From the fall and disobedience of our first parents, Adam and Eve, in Paradise, whereby our nature became so corrupt that we are all conceived and born in sin.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Gen.3"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.5.12",
+                "Rom.5.18-Rom.5.19"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Ps.51.5"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "8",
+          "label": "8",
+          "question": "But are we so far depraved that we are wholly unapt to any good, and prone to all evil?",
+          "text": "Yes; unless we are born again by the Spirit of God.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Gen.6.5",
+                "Gen.8.21",
+                "Job.14.4",
+                "Isa.53.6"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "John.3.3-John.3.5"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Lord's Day 4",
+      "items": [
+        {
+          "id": "9",
+          "label": "9",
+          "question": "Does not God, then, wrong man by requiring of him in his law that which he can not perform?",
+          "text": "No; for God so made man that he could perform it; but man, through the instigation of the devil, by willful disobedience deprived himself and all his posterity of this power.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Gen.1.31"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Gen.3.13",
+                "John.8.44",
+                "1Tim.2.13-1Tim.2.14"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Gen.3.6"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.5.12",
+                "Rom.5.18-Rom.5.19"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "10",
+          "label": "10",
+          "question": "Will God suffer such disobedience and apostasy to go unpunished?",
+          "text": "By no means; but he is terribly displeased with our inborn as well as actual sins, and will punish them in just judgment in time and eternity, as he has declared: Cursed is every one that continueth not in all things which are written in the book of the law, to do them.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Exod.34.7",
+                "Ps.5.4-Ps.5.6",
+                "Ps.7.10",
+                "Nah.1.2",
+                "Rom.1.18",
+                "Rom.5.12",
+                "Eph.5.6",
+                "Heb.9.27"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Deut.27.26"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "11",
+          "label": "11",
+          "question": "Is, then, God not also merciful?",
+          "text": "God is indeed merciful, but he is likewise just; wherefore his justice requires that sin, which is committed against the most high majesty of God, be also punished with extreme, that is, with everlasting punishment both of body and soul.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Exod.20.6",
+                "Exod.34.6-Exod.34.7",
+                "Ps.103.8-Ps.103.9"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Exod.20.5",
+                "Exod.34.7",
+                "Deut.7.9-Deut.7.11",
+                "Ps.5.4-Ps.5.6",
+                "Heb.10.30-Heb.10.31"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Matt.25.45-Matt.25.46"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Lord's Day 5",
+      "items": [
+        {
+          "id": "12",
+          "label": "12",
+          "question": "Since, then, by the righteous judgment of God we deserve temporal and eternal punishment, what is required that we may escape this punishment and be again received into favor?",
+          "text": "God wills that his justice be satisfied; therefore must we make full satisfaction to the same, either by ourselves or by another.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Exod.20.5",
+                "Exod.23.7",
+                "Rom.2.1-Rom.2.11"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Isa.53.11",
+                "Rom.8.3-Rom.8.4"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "13",
+          "label": "13",
+          "question": "Can we ourselves make this satisfaction?",
+          "text": "By no means; on the contrary, we daily increase our guilt.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Ps.130.3",
+                "Matt.6.12",
+                "Rom.2.4-Rom.2.5"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "14",
+          "label": "14",
+          "question": "Can any mere creature make satisfaction for us?",
+          "text": "None; for, first, God will not punish, in any other creature, that of which man has made himself guilty; and, further, no mere creature can sustain the burden of God's eternal wrath against sin, and redeem others therefrom.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Ezek.18.4",
+                "Ezek.18.20",
+                "Heb.2.14-Heb.2.18"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Ps.130.3",
+                "Nah.1.6"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "15",
+          "label": "15",
+          "question": "What manner of mediator and redeemer, then, must we seek?",
+          "text": "One who is a true and sinless man, and yet more powerful than all creatures; that is, one who is at the same time true God.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "1Cor.15.21",
+                "Heb.2.17"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Isa.53.9",
+                "2Cor.5.21",
+                "Heb.7.26"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Isa.7.14",
+                "Isa.9.6",
+                "Jer.23.6",
+                "John.1.1",
+                "Rom.8.3-Rom.8.4"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Lord's Day 6",
+      "items": [
+        {
+          "id": "16",
+          "label": "16",
+          "question": "Why must he be a true and sinless man?",
+          "text": "Because the justice of God requires that the same human nature which has sinned should make satisfaction for sin; but no man, being himself a sinner, could satisfy for others.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Rom.5.12",
+                "Rom.5.15",
+                "1Cor.15.21",
+                "Heb.2.14-Heb.2.16"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Heb.7.26-Heb.7.27",
+                "1Pet.3.18"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "17",
+          "label": "17",
+          "question": "Why must he be at the same time true God?",
+          "text": "That by the power of his Godhead he might bear, in his manhood, the burden of God's wrath, and so obtain for and restore to us righteousness and life.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Isa.9.5"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Deut.4.24",
+                "Nah.1.6",
+                "Ps.130.3"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Isa.53.5",
+                "Isa.53.11",
+                "John.3.16",
+                "2Cor.5.21"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "18",
+          "label": "18",
+          "question": "But who, now, is that mediator, who is at the same time true God and a true, sinless man?",
+          "text": "Our Lord Jesus Christ, who is freely given unto ns for complete redemption and righteousness.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Matt.1.21-Matt.1.23",
+                "Luke.2.11",
+                "1Tim.2.5",
+                "1Tim.3.16"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "19",
+          "label": "19",
+          "question": "Whence knowest thou this?",
+          "text": "From the Holy Gospel, which God himself first revealed in Paradise, afterwards proclaimed by the holy Patriarchs and Prophets, and foreshadowed by the sacrifices and other ceremonies of the law, and finally fulfilled by his well-beloved Son.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Gen.3.15"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Gen.12.3",
+                "Gen.22.18",
+                "Gen.49.10"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Isa.53",
+                "Jer.23.5-Jer.23.6",
+                "Mic.7.18-Mic.7.20",
+                "Acts.10.43",
+                "Heb.1.1"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Lev.1.7",
+                "John.5.46",
+                "Heb.10.1-Heb.10.10"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.10.4",
+                "Gal.4.4-Gal.4.5",
+                "Col.2.17"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "title": "Lord's Day 7",
+      "items": [
+        {
+          "id": "20",
+          "label": "20",
+          "question": "Are all men, then, saved by Christ, as they have perished by Adam?",
+          "text": "No; only such as by true faith are ingrafted into him, and receive all his benefits.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Matt.7.14",
+                "John.1.12",
+                "John.3.16",
+                "John.3.18",
+                "John.3.36",
+                "Rom.11.16-Rom.11.21"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "21",
+          "label": "21",
+          "question": "What is true faith?",
+          "text": "It is not only a certain knowledge whereby I hold for truth all that God has revealed to us in his Word, but also a hearty trust which the Holy Ghost works in me by the Gospel, that not only to others, but to me also, forgiveness of sins, everlasting righteousness and salvation, are freely given by God, merely of grace, only for the sake of Christ's merits.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "John.17.3",
+                "John.17.17",
+                "Heb.11.1-Heb.11.3",
+                "Jas.2.19"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.4.18-Rom.4.21",
+                "Rom.5.1",
+                "Rom.10.10",
+                "Heb.4.16"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Gal.2.20"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.1.17",
+                "Heb.10.10"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.3.20-Rom.3.26",
+                "Gal.2.16",
+                "Eph.2.8-Eph.2.10"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Acts.16.14",
+                "Rom.1.16",
+                "Rom.10.17",
+                "1Cor.1.21"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "22",
+          "label": "22",
+          "question": "What is it, then, necessary for a Christian to believe?",
+          "text": "All that is promised us in the Gospel, which the articles of our catholic, undoubted Christian faith teach us in sum.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Matt.28.19",
+                "John.20.30-John.20.31"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "23",
+          "label": "23",
+          "question": "What are these Articles?",
+          "text": "I believe in God the Father Almighty, Maker of heaven and earth.\n\nAnd in Jesus Christ, his only-begotten Son, our Lord: who was conceived by the Holy Ghost, born of the Virgin Mary; suffered under Pontius Pilate, was crucified, dead, and buried; he descended into Hades; the third day he rose from the dead; he ascended into Heaven, and sitteth at the right hand of God the Father Almighty; from, thence he shall come to judge the quick and the dead.\n\nI believe in the Holy Ghost; the holy Catholic Church; the communion of saints; the forgiveness of sins; the resurrection of the body, and the life everlasting.",
+          "proofs": [],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "title": "Lord's Day 8",
+      "items": [
+        {
+          "id": "24",
+          "label": "24",
+          "question": "How are these Articles divided?",
+          "text": "Into three parts: The first is of God the Father and our creation; the second, of God the Son and our redemption; the third, of God the Holy Ghost and our sanctification.",
+          "proofs": [],
+          "revision": null
+        },
+        {
+          "id": "25",
+          "label": "25",
+          "question": "Since there is but one Divine Being, why speakest thou of three, Father, Son, and Holy Ghost?",
+          "text": "Because God has so revealed himself in his Word that these three distinct Persons are the one, true, eternal God.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Deut.6.4",
+                "Isa.44.6",
+                "Isa.45.5",
+                "1Cor.8.4",
+                "1Cor.8.6"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Gen.1.2-Gen.1.3",
+                "Isa.61.1",
+                "Isa.63.8-Isa.63.10",
+                "Matt.3.16-Matt.3.17",
+                "Matt.28.18-Matt.28.19",
+                "Luke.4.18",
+                "John.14.26",
+                "John.15.26",
+                "2Cor.13.14",
+                "Gal.4.6",
+                "Titus.3.5-Titus.3.6"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "title": "Lord's Day 9",
+      "items": [
+        {
+          "id": "26",
+          "label": "26",
+          "question": "What dost thon believe when thou sayest: I believe in God the Father Almighty, Maker of Heaven and Earth?",
+          "text": "That the eternal Father of our Lord Jesus Christ, who of nothing made heaven and earth, with all that in them is, who likewise upholds and governs the same by his eternal counsel and providence, is for the sake of Christ his Son my God and my Father, in whom I so trust as to have no doubt that he will provide me with all things necessary for body and soul; and further, that whatever evil he sends upon me in this vale of tears, he will turn to my good; for he is able to do it, being Almighty God, and willing also, being a faithful Father.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Gen.1-Gen.2",
+                "Exod.20.11",
+                "Job.38-Job.39",
+                "Ps.33.6",
+                "Isa.44.24",
+                "Acts.4.24",
+                "Acts.14.15"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Ps.104.27-Ps.104.30",
+                "Matt.6.30",
+                "Matt.10.29",
+                "Eph.1.11"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "John.1.12-John.1.13",
+                "Rom.8.15-Rom.8.16",
+                "Gal.4.4-Gal.4.7",
+                "Eph.1.5"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Ps.55.22",
+                "Matt.6.25-Matt.6.26",
+                "Luke.12.22-Luke.12.31"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.8.28"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Gen.18.14",
+                "Rom.8.31-Rom.8.39"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Matt.6.32-Matt.6.33",
+                "Matt.7.9-Matt.7.11"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "title": "Lord's Day 10",
+      "items": [
+        {
+          "id": "27",
+          "label": "27",
+          "question": "What dost thou understand by the Providence of God?",
+          "text": "The almighty and every where present power of God, whereby, as it were by his hand, he still upholds heaven and earth, with all creatures, and so governs them that herbs and grass, rain and drought, fruitful and barren years, meat and drink, health and sickness, riches and poverty, yea, all things, come not by chance, but by his fatherly hand.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Jer.23.23-Jer.23.24",
+                "Acts.17.24-Acts.17.28"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Heb.1.3"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Jer.5.24",
+                "Acts.14.15-Acts.14.17",
+                "John.9.3",
+                "Prov.22.2"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Prov.16.33"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Matt.10.29"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "28",
+          "label": "28",
+          "question": "What does it profit us to know that God has created, and by his providence still upholds all things?",
+          "text": "That we may be patient in adversity, thankful in prosperity, and for what is future have good confidence in our faithful God and Father that no creature shall separate us from his love, since all creatures are so in his hand that without his will they can not so much as move.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Job.1.21-Job.1.22",
+                "Ps.39.10",
+                "Jas.1.3"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Deut.8.10",
+                "1Thess.5.18"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Ps.55.22",
+                "Rom.5.3-Rom.5.5",
+                "Rom.8.38-Rom.8.39"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Job.1.12",
+                "Job.2.6",
+                "Prov.21.1",
+                "Acts.17.24-Acts.17.28"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "title": "Lord's Day 11",
+      "items": [
+        {
+          "id": "29",
+          "label": "29",
+          "question": "Why is the Son of God called Jesus, that is, Saviour?",
+          "text": "Because he saves us from our sins; and no salvation is to be either sought or found in any other.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Matt.1.21",
+                "Heb.7.25"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Isa.43.11",
+                "John.15.4-John.15.5",
+                "Acts.4.11-Acts.4.12",
+                "1Tim.2.5"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "30",
+          "label": "30",
+          "question": "Do such, then, believe in the only Saviour Jesus who seek their salvation and welfare of saints, of themselves, or any where else?",
+          "text": "No; although they may make their boast of him, yet in act they deny the only Saviour Jesus. For either Jesus is not a complete Saviour, or they who by true faith receive this Saviour must have in him all that is necessary to their salvation.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "1Cor.1.12-1Cor.1.13",
+                "Gal.5.4"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Col.1.19-Col.1.20",
+                "Col.2.10",
+                "1John.1.7"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "title": "Lord's Day 12",
+      "items": [
+        {
+          "id": "31",
+          "label": "31",
+          "question": "Why is he called Christ, that is, Anointed?",
+          "text": "Because he is ordained of God the Father, and anointed with the Holy Ghost, to be our chief Prophet and Teacher, who fully reveals to us the secret counsel and will of God concerning our redemption; and our only High Priest, who by the one sacrifice of his body has redeemed us, and ever liveth to make intercession for us with the Father; and our eternal King, who governs us by his Word and Spirit, and defends and preserves us in the redemption obtained for us.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Ps.45.7",
+                "Heb.1.9",
+                "Isa.61.1",
+                "Luke.4.18",
+                "Luke.3.21-Luke.3.22"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Deut.18.15",
+                "Acts.3.22"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "John.1.18",
+                "John.15.15"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Ps.110.4",
+                "Heb.7.17"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Heb.9.12",
+                "Heb.10.11-Heb.10.14"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.8.34",
+                "Heb.9.24",
+                "1John.2.1"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Zech.9.9",
+                "Matt.21.5",
+                "Luke.1.33"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Matt.28.18-Matt.28.20",
+                "John.10.28",
+                "Rev.12.10-Rev.12.11"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "32",
+          "label": "32",
+          "question": "But why art thou called a Christian?",
+          "text": "Because by faith I am a member of Christ, and thus a partaker of his anointing; in order that I also may confess his name, may present myself a living sacrifice of thankfulness to him, and may with free conscience fight against sin and the devil in this life, and hereafter, in eternity, reign with him over all creatures.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "1Cor.12.12-1Cor.12.27"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Joel.2.28",
+                "Acts.2.17",
+                "1John.2.27"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Matt.10.32",
+                "Rom.10.9-Rom.10.10",
+                "Heb.13.15"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.12.1",
+                "1Pet.2.5",
+                "1Pet.2.9"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Gal.5.16-Gal.5.17",
+                "Eph.6.11",
+                "1Tim.1.18-1Tim.1.19"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Matt.25.34",
+                "2Tim.2.12"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "title": "Lord's Day 13",
+      "items": [
+        {
+          "id": "33",
+          "label": "33",
+          "question": "Why is he called God's only-begotten Son, since we also are the children of God?",
+          "text": "Because Christ alone is the eternal natural Son of God; but we are children of God by adoption through grace for his sake.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "John.1.1-John.1.3",
+                "John.1.14",
+                "John.1.18",
+                "John.3.16",
+                "Rom.8.32",
+                "Heb.1",
+                "1John.4.9"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "John.1.12",
+                "Rom.8.14-Rom.8.17",
+                "Gal.4.6",
+                "Eph.1.5-Eph.1.6"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "34",
+          "label": "34",
+          "question": "Why callest thou him our Lord?",
+          "text": "Because, not with silver or gold, but with his precious blood, he has redeemed and purchased us, body and soul, from sin and from all the power of the devil, to be his own.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "1Cor.6.20",
+                "1Tim.2.5-1Tim.2.6"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "1Pet.1.18-1Pet.1.19"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Col.1.13-Col.1.14",
+                "Heb.2.14-Heb.2.15"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "title": "Lord's Day 14",
+      "items": [
+        {
+          "id": "35",
+          "label": "35",
+          "question": "What is the meaning of Conceived by the Holy Ghost, born of the Virgin Mary?",
+          "text": "That the eternal Son of God, who is and continues true and eternal God, took upon him the very nature of man, of the flesh and blood of the Virgin Mary, by the operation of the Holy Ghost, so that he also might be the true seed of David, like unto his brethren in all things, sin excepted.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "John.1.1",
+                "John.10.30-John.10.36",
+                "Rom.1.3",
+                "Rom.9.5",
+                "Col.1.15-Col.1.17",
+                "1John.5.20"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Matt.1.18-Matt.1.23",
+                "John.1.14",
+                "Gal.4.4",
+                "Heb.2.14"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Luke.1.35"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "2Sam.7.12-2Sam.7.16",
+                "Ps.132.11",
+                "Matt.1.1",
+                "Luke.1.32",
+                "Rom.1.3"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Phil.2.7",
+                "Heb.2.17"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Heb.4.15",
+                "Heb.7.26-Heb.7.27"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "36",
+          "label": "36",
+          "question": "What benefit dost thou receive from the holy conception and birth of Christ?",
+          "text": "That he is our Mediator, and with his innocence and perfect holiness covers, in the sight of God, my sin wherein I was conceived.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "1Tim.2.5-1Tim.2.6",
+                "Heb.9.13-Heb.9.15"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.8.3-Rom.8.4",
+                "2Cor.5.21",
+                "Gal.4.4-Gal.4.5",
+                "1Pet.1.18-1Pet.1.19"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "title": "Lord's Day 15",
+      "items": [
+        {
+          "id": "37",
+          "label": "37",
+          "question": "What dost thou understand by the word Suffered?",
+          "text": "That all the time he lived on earth, but especially at the end of his life, he bore, in body and soul, the wrath of God against the sin of the whole human race, in order that by his passion, as the only atoning sacrifice, he might redeem our body and soul from everlasting damnation, and obtain for us the grace of God, righteousness, and eternal life.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Isa.53",
+                "1Tim.2.6",
+                "1Pet.2.24",
+                "1Pet.3.18"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.3.25",
+                "1Cor.5.7",
+                "Eph.5.2",
+                "Heb.10.14",
+                "1John.2.2",
+                "1John.4.10"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.8.1-Rom.8.4",
+                "Gal.3.13",
+                "Col.1.13",
+                "Heb.9.12",
+                "1Pet.1.18-1Pet.1.19"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "John.3.16",
+                "Rom.3.24-Rom.3.26",
+                "2Cor.5.21",
+                "Heb.9.15"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "38",
+          "label": "38",
+          "question": "Why did he suffer under Pontius Pilate, as judge?",
+          "text": "That he, being innocent, might be condemned by the temporal judge, and thereby deliver us from the severe judgment of God to which we were exposed.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Luke.23.13-Luke.23.24",
+                "John.19.4",
+                "John.19.12-John.19.16"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Isa.53.4-Isa.53.5",
+                "2Cor.5.21",
+                "Gal.3.13"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "39",
+          "label": "39",
+          "question": "Is there any thing more in his having been crucified than if he had died some other death?",
+          "text": "Yes; for thereby I am assured that he took on himself the curse which lay upon me, because the death of the cross was accursed of God.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Deut.21.23",
+                "Gal.3.13"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "title": "Lord's Day 16",
+      "items": [
+        {
+          "id": "40",
+          "label": "40",
+          "question": "Why was it necessary for Christ to suffer death?",
+          "text": "Because, by reason of the justice and truth of God, satisfaction for our sins could be made no other wise than by the death of the Son of God.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Gen.2.17"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.8.3",
+                "Phil.2.8",
+                "Heb.2.9",
+                "Heb.2.14-Heb.2.15"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "41",
+          "label": "41",
+          "question": "Why was he buried?",
+          "text": "To show thereby that he was really dead.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Isa.53.9",
+                "John.19.38-John.19.42",
+                "Acts.13.29",
+                "1Cor.15.3-1Cor.15.4"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "42",
+          "label": "42",
+          "question": "Since, then, Christ died for us, why must we also die?",
+          "text": "Our death is not a satisfaction for our sin, but only a dying to sins and entering into eternal life.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "John.5.24",
+                "Phil.1.21-Phil.1.23",
+                "1Thess.5.9-1Thess.5.10"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "43",
+          "label": "43",
+          "question": "What further benefit do we receive from the sacrifice and death of Christ on the cross?",
+          "text": "That by his power our old man is with him crucified, slain, and buried; that so the evil lusts of the flesh may no more reign in us, but that we may offer ourselves unto him a sacrifice of thanksgiving.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Rom.6.5-Rom.6.11",
+                "Col.2.11-Col.2.12"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.6.12-Rom.6.14"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.12.1",
+                "Eph.5.1-Eph.5.2"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "44",
+          "label": "44",
+          "question": "Why is it added: He descended into Hades?",
+          "text": "That in my greatest temptations I may be assured that Christ, my Lord, by his inexpressible anguish, pains, and terrors which he suffered in his soul on the cross and before, has redeemed me from the anguish and torment of hell.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Ps.18.5-Ps.18.6",
+                "Ps.116.3",
+                "Matt.26.36-Matt.26.46",
+                "Matt.27.45-Matt.27.46",
+                "Heb.5.7-Heb.5.10"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Isa.53"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "title": "Lord's Day 17",
+      "items": [
+        {
+          "id": "45",
+          "label": "45",
+          "question": "What benefit do we receive from the resurrection of Christ?",
+          "text": "First, by his resurrection he has overcome death, that he might make us partakers of the righteousness which by his death he has obtained for us. Secondly, we also are now by his power raised up to a new life. Thirdly the resurrection of Christ is to us a sure pledge of our blessed resurrection.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Rom.4.25",
+                "1Cor.15.16-1Cor.15.20",
+                "1Pet.1.3-1Pet.1.5"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.6.5-Rom.6.11",
+                "Eph.2.4-Eph.2.6",
+                "Col.3.1-Col.3.4"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.8.11",
+                "1Cor.15.12-1Cor.15.23",
+                "Phil.3.20-Phil.3.21"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "title": "Lord's Day 18",
+      "items": [
+        {
+          "id": "46",
+          "label": "46",
+          "question": "How dost thon understand the words, He ascended into Heaven?",
+          "text": "That Christ, in sight of his disciples, was taken up from the earth into heaven, and in our behalf there continues, until he shall come again to judge the living and the dead.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Mark.16.19",
+                "Luke.24.50-Luke.24.51",
+                "Acts.1.9-Acts.1.11"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.8.34",
+                "Heb.4.14",
+                "Heb.7.23-Heb.7.25",
+                "Heb.9.24"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Matt.24.30",
+                "Acts.1.11"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "47",
+          "label": "47",
+          "question": "Is not, then, Christ with us even unto the end of the world, as he has promised?",
+          "text": "Christ is true Man and true God: according to his human nature, he is now not upon earth; but according to his Godhead, majesty, grace, and Spirit, he is at no time absent from us.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Matt.28.20"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Matt.26.11",
+                "John.16.28",
+                "John.17.11",
+                "Acts.3.19-Acts.3.21",
+                "Heb.8.4"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Matt.28.18-Matt.28.20",
+                "John.14.16-John.14.19",
+                "John.16.13"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "48",
+          "label": "48",
+          "question": "But are not, in this way, the two natures in Christ separated from one another, if the Manhood be not wherever the Godhead is?",
+          "text": "By no means; for since the Godhead is incomprehensible and every where present, it must follow that it is indeed beyond the bounds of the Manhood which it has assumed, but is yet none the less in the same also, and remains personally united to it.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Jer.23.23-Jer.23.24",
+                "Acts.7.48-Acts.7.49"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "John.1.14",
+                "John.3.13",
+                "Col.2.9"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "49",
+          "label": "49",
+          "question": "What benefit do we receive from Christi ascension into heaven?",
+          "text": "First, that he is our Advocate in the presence of his Father in heaven. Secondly, that we have our flesh in heaven, as a sure pledge that he, as the Head, will also take us, his members, up to himself. Thirdly, that he sends us his Spirit, as an earnest, by whose power we seek those things which are above, where Christ sitteth on the right hand of God, and not things on the earth.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Rom.8.34",
+                "1John.2.1"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "John.14.2",
+                "John.17.24",
+                "Eph.2.4-Eph.2.6"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "John.14.16",
+                "Acts.2.33",
+                "2Cor.1.21-2Cor.1.22",
+                "2Cor.5.5"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Col.3.1-Col.3.4"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "title": "Lord's Day 19",
+      "items": [
+        {
+          "id": "50",
+          "label": "50",
+          "question": "Why is it added, And sitteth at the right hand of God?",
+          "text": "Because Christ ascended into heaven for this end, that he might there appear as Head of his Church, by whom the Father governs all things.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Eph.1.20-Eph.1.23",
+                "Col.1.18"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Matt.28.18",
+                "John.5.22-John.5.23"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "51",
+          "label": "51",
+          "question": "What benefit do we receive from this glory of our Head, Christ?",
+          "text": "First, that by his Holy Spirit he sheds forth heavenly gifts in us, his members; then, that by his power he defends and preserves us against all enemies.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Acts.2.33",
+                "Eph.4.7-Eph.4.12"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Ps.2.9",
+                "Ps.110.1-Ps.110.2",
+                "John.10.27-John.10.30",
+                "Rev.19.11-Rev.19.16"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "52",
+          "label": "52",
+          "question": "What comfort is it to thee that Christ shall come again to judge the quick and the dead?",
+          "text": "That in all my sorrows and persecutions, with uplifted head, I look for the self-same One who has before offered himself for me to the judgment of God, and removed from me all curse, to come again as Judge from heaven; who shall cast all his and my enemies into everlasting condemnation, but shall take me, with all his chosen ones, to himself, into heavenly joy and glory.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Luke.21.28",
+                "Rom.8.22-Rom.8.25",
+                "Phil.3.20-Phil.3.21",
+                "Titus.2.13-Titus.2.14"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Matt.25.31-Matt.25.46",
+                "1Thess.4.16-1Thess.4.17",
+                "2Thess.1.6-2Thess.1.10"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "title": "Lord's Day 20",
+      "items": [
+        {
+          "id": "53",
+          "label": "53",
+          "question": "What dost thou believe concerning the Holy Ghost?",
+          "text": "First, that he is co-eternal God with the Father and the Son. Secondly, that he is also given unto me, makes me by a true faith partaker of Christ and all his benefits, comforts me, and shall abide with me forever.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Gen.1.1-Gen.1.2",
+                "Matt.28.19",
+                "Acts.5.3-Acts.5.4",
+                "1Cor.3.16"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "1Cor.6.19",
+                "2Cor.1.21-2Cor.1.22",
+                "Gal.4.6",
+                "Eph.1.13"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Gal.3.14",
+                "1Pet.1.2"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "John.15.26",
+                "Acts.9.31"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "John.14.16-John.14.17",
+                "1Pet.4.14"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "title": "Lord's Day 21",
+      "items": [
+        {
+          "id": "54",
+          "label": "54",
+          "question": "What dost thou believe concerning the Holy Catholic Church?",
+          "text": "That out of the whole human race, from the beginning to the end of the world, the Son of God, by his Spirit and Word, gathers, defends, and preserves for himself unto everlasting life, a chosen communion in the unity of the true faith; and that I am, and forever shall remain, a living member of the same.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "John.10.11",
+                "Acts.20.28",
+                "Eph.4.11-Eph.4.13",
+                "Col.1.18"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Gen.26.4",
+                "Rev.5.9"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Isa.59.21",
+                "1Cor.11.26"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Ps.129.1-Ps.129.5",
+                "Matt.16.18",
+                "John.10.28-John.10.30"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.1.16",
+                "Rom.10.14-Rom.10.17",
+                "Eph.5.26"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Acts.2.42-Acts.2.47",
+                "Eph.4.1-Eph.4.6"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.8.29",
+                "Eph.1.3-Eph.1.14"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "1John.3.14",
+                "1John.3.19-1John.3.21"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Ps.23.6",
+                "John.10.27-John.10.28",
+                "1Cor.1.4-1Cor.1.9",
+                "1Pet.1.3-1Pet.1.5"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "55",
+          "label": "55",
+          "question": "What dost thou understand by the communion of saints?",
+          "text": "First, that believers, all and every one, as members of Christ, have part in him and in all his treasures and gifts. Secondly, that each one must feel himself bound to use his gifts, readily and cheerfully, for the advantage and welfare of other members.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Rom.8.32",
+                "1Cor.6.17",
+                "1Cor.12.4-1Cor.12.7",
+                "1Cor.12.12-1Cor.12.13",
+                "1John.1.3"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.12.4-Rom.12.8",
+                "1Cor.12.20-1Cor.12.27",
+                "1Cor.13.1-1Cor.13.7",
+                "Phil.2.4-Phil.2.8"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "56",
+          "label": "56",
+          "question": "What dost thou believe concerning the forgiveness of sins?",
+          "text": "That God, for the sake of Christ's satisfaction, will no more remember my sins, neither the sinful nature with which I have to struggle all my life long; but graciously imparts to me the righteousness of Christ, that I may nevermore come into condemnation.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Ps.103.3-Ps.103.4",
+                "Ps.103.10",
+                "Ps.103.12",
+                "Mic.7.18-Mic.7.19",
+                "2Cor.5.18-2Cor.5.21",
+                "1John.1.7",
+                "1John.2.2"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.7.21-Rom.7.25"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "John.3.17-John.3.18",
+                "John.5.24",
+                "Rom.8.1-Rom.8.2"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "title": "Lord's Day 22",
+      "items": [
+        {
+          "id": "57",
+          "label": "57",
+          "question": "What comfort does the resurrection of the body afford thee?",
+          "text": "That not only my soul, after this life, shall be immediately taken up to Christ its Head, but also that this my body, raised by the power of Christ, shall again be united with my soul, and made like unto the glorious body of Christ.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Luke.16.22",
+                "Luke.23.43",
+                "Phil.1.21-Phil.1.23"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Job.19.25-Job.19.26",
+                "1Cor.15.20",
+                "1Cor.15.42-1Cor.15.46",
+                "1Cor.15.54",
+                "Phil.3.21",
+                "1John.3.2"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "58",
+          "label": "58",
+          "question": "What comfort hast thou from the article of the life everlasting?",
+          "text": "That, inasmuch as I now feel in my heart the beginning of eternal joy, I shall after this life possess complete bliss, such as eye hath not seen, nor ear heard, neither hath entered into the heart of man, therein to praise God forever.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "John.17.3",
+                "Rom.14.17",
+                "2Cor.5.2-2Cor.5.3"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "John.17.24",
+                "1Cor.2.9"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "title": "Lord's Day 23",
+      "items": [
+        {
+          "id": "59",
+          "label": "59",
+          "question": "But what does it help thee now that thou believest all this?",
+          "text": "That I am righteous in Christ before God, and an heir of eternal life.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Hab.2.4",
+                "John.3.36",
+                "Rom.1.17",
+                "Rom.5.1-Rom.5.2"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "60",
+          "label": "60",
+          "question": "How art thou righteous before God?",
+          "text": "Only by true faith in Jesus Christ; that is, although my conscience accuse me that I have grievously sinned against all the commandments of God, and have never kept any of them, and that I am still prone always to all evil, yet God, without any merit of mine, of mere grace, grants and imputes to me the perfect satisfaction, righteousness, and holiness of Christ, as if I had never committed nor had any sin, and had myself accomplished all the obedience which Christ has fulfilled for me, if only I accept such benefit with a believing heart.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Rom.3.21-Rom.3.28",
+                "Gal.2.16",
+                "Eph.2.8-Eph.2.9",
+                "Phil.3.8-Phil.3.11"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.3.9-Rom.3.10"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.7.23"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Deut.9.6",
+                "Ezek.36.22",
+                "Titus.3.4-Titus.3.5"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.3.24",
+                "Eph.2.8"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.4.3-Rom.4.5",
+                "2Cor.5.17-2Cor.5.19",
+                "1John.2.1-1John.2.2"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.4.24-Rom.4.25",
+                "2Cor.5.21"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "John.3.18",
+                "Acts.16.30-Acts.16.31",
+                "Rom.3.22"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "61",
+          "label": "61",
+          "question": "Why sayest thou that thou art righteous only by faith?",
+          "text": "Not that I am acceptable to God on account of the worthiness of my faith; but because only the satisfaction, righteousness, and holiness of Christ is my righteousness before trod, and I can receive the same and make it my own in no other way than by faith only.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "1Cor.1.30-1Cor.1.31",
+                "1Cor.2.2"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.10.10",
+                "1John.5.10-1John.5.12"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "title": "Lord's Day 24",
+      "items": [
+        {
+          "id": "62",
+          "label": "62",
+          "question": "But why can not our good works be the whole or part of oar righteousness before God?",
+          "text": "Because the righteousness which can stand before the judgment-seat of God must be perfect throughout, and wholly conformable to the divine law; whereas even our best works in this life are all imperfect and defiled with sin.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Deut.27.26",
+                "Gal.3.10"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Isa.64.6"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "63",
+          "label": "63",
+          "question": "How is it that our good works merit nothing, while yet it is God's will to reward them in this life and in that which is to come?",
+          "text": "The reward comes not of merit, but of grace.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Matt.5.12",
+                "Heb.11.6"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Luke.17.10",
+                "2Tim.4.7-2Tim.4.8"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "64",
+          "label": "64",
+          "question": "But does not this doctrine make men careless and profane?",
+          "text": "No; for it is impossible that those who are implanted into Christ by true faith should not bring forth fruits of righteousness.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Matt.7.18",
+                "Luke.6.43-Luke.6.45",
+                "John.15.5"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "title": "Lord's Day 25",
+      "items": [
+        {
+          "id": "65",
+          "label": "65",
+          "question": "Since, then, we are made partakers of Christ and all his benefits by faith only, whence comes this faith?",
+          "text": "The Holy Ghost works it in our hearts by the preaching of the holy Gospel, and confirms it by the use of the holy Sacraments.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "John.3.5",
+                "1Cor.2.10-1Cor.2.14",
+                "Eph.2.8",
+                "Phil.1.29"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.10.17",
+                "1Pet.1.23-1Pet.1.25"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Matt.28.19-Matt.28.20",
+                "1Cor.10.16"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "66",
+          "label": "66",
+          "question": "What are the Sacraments?",
+          "text": "The Sacraments are visible, holy signs and seals, appointed of God for this end, that by the use thereof he may the more fully declare and seal to us the promise of the Gospel; namely, that he grants us out of free grace the forgiveness of sins and everlasting life, for the sake of the one sacrifice of Christ accomplished on the cross.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Gen.17.11",
+                "Deut.30.6",
+                "Rom.4.1"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Matt.26.27-Matt.26.28",
+                "Acts.2.38",
+                "Heb.10.10"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "67",
+          "label": "67",
+          "question": "Are both these, then, the Word and the sacraments, designed to direct our faith to the sacrifice of Jesus Christ on the cross as the only ground of our salvation?",
+          "text": "Yes, truly; for the Holy Ghost teaches in the Gospel, and by the holy Sacraments assures us, that our whole salvation stands in the one sacrifice of Christ made for us on the cross.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Rom.6.3",
+                "1Cor.11.26",
+                "Gal.3.27"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "68",
+          "label": "68",
+          "question": "How many Sacraments has Christ appointed in the New Testament?",
+          "text": "Two: holy Baptism and the holy Supper.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Matt.28.19-Matt.28.20",
+                "1Cor.11.23-1Cor.11.26"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "26",
+      "title": "Lord's Day 26",
+      "items": [
+        {
+          "id": "69",
+          "label": "69",
+          "question": "How is it signified and sealed unto thee in holy Baptism that thou hast part in the one sacrifice of Christ on the cross?",
+          "text": "Thus: that Christ has appointed this outward washing with water, and has joined therewith this promise, that I am washed with his blood and Spirit from the pollution of my soul, that is, from all my sins, as certainly as I am washed outwardly with water whereby commonly the filthiness of the body is taken away.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Matt.28.19"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Matt.3.11",
+                "Mark.16.16",
+                "John.1.33",
+                "Acts.2.38",
+                "Rom.6.3-Rom.6.4",
+                "1Pet.3.21"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "70",
+          "label": "70",
+          "question": "What is it to be washed with the blood and Spirit of Christ?",
+          "text": "It is to have the forgiveness of sins from God, through grace, for the sake of Christ's blood, which he shed for us in his sacrifice on the cross; and also to be renewed by the Holy Ghost, and sanctified to be members of Christ, that so we may more and more die unto sin, and lead holy and unblamable lives.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Ezek.36.25",
+                "Zech.13.1",
+                "Eph.1.7",
+                "Heb.12.24",
+                "1Pet.1.2",
+                "Rev.1.5",
+                "Rev.7.14"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "John.3.5-John.3.8",
+                "Rom.6.4",
+                "1Cor.6.11",
+                "Col.2.11-Col.2.12"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "71",
+          "label": "71",
+          "question": "Where has Christ promised that we are as certainly washed with his blood and Spirit as with the water of Baptism?",
+          "text": "In the institution of Baptism, which runs thus: Go ye, therefore, and teach all nations, baptizing them in the name of the Father, and of the Son, and of the Holy Ghost. He. that believeth and is baptized, shall be saved y but he that believeth not, shall be damned. This promise is also repeated where the Scripture calls Baptism the washing of regeneration and the washing away of sins.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Matt.28.19"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Mark.16.16"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Titus.3.5",
+                "Acts.22.16"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "27",
+      "title": "Lord's Day 27",
+      "items": [
+        {
+          "id": "72",
+          "label": "72",
+          "question": "Is, then, the outward washing of water itself the washing away of sins?",
+          "text": "No; for only the blood of Jesus Christ and the Holy Spirit cleanse us from all sin.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Matt.3.11",
+                "1Pet.3.21",
+                "1John.1.7"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "73",
+          "label": "73",
+          "question": "Why, then, doth the Holy Ghost call Baptism the washing of regeneration and the washing away of sins?",
+          "text": "God speaks thus not without great cause: namely, not only to teach us thereby that like as the filthiness of the body is taken away by water, so our sins also are taken away by the blood and Spirit of Christ; but much more, that by this divine pledge and token he may assure us that we are as really washed from our sins spiritually as our bodies are washed with water.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "1Cor.6.11",
+                "Rev.1.5",
+                "Rev.7.14"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Mark.16.16",
+                "Acts.2.38",
+                "Rom.6.3-Rom.6.4",
+                "Gal.3.27"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "74",
+          "label": "74",
+          "question": "Are infants also to be baptized?",
+          "text": "Yes; for since they, as well as their parents, belong to the covenant and people of God, and both redemption from sin and the Holy Ghost, who works faith, are through the blood of Christ promised to them no less than to their parents, they are also by Baptism, as a sign of the covenant, to be ingrafted into the Christian Church, and distinguished from the children of unbelievers, as was done in the Old Testament by Circumcision, in place of which in the New Testament Baptism is appointed.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Gen.17.7",
+                "Matt.19.14"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Ps.22.11",
+                "Isa.44.1-Isa.44.3",
+                "Acts.2.38-Acts.2.39",
+                "Acts.16.31"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Acts.10.47",
+                "1Cor.7.14"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Gen.17.9-Gen.17.14"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Col.2.11-Col.2.13"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "28",
+      "title": "Lord's Day 28",
+      "items": [
+        {
+          "id": "75",
+          "label": "75",
+          "question": "How is it signified and sealed unto thee in the Holy Supper that thon dost partake of the one sacrifice of Christ on the cross and all his benefits?",
+          "text": "Thus, that Christ has commanded me and all believers to eat of this broken bread, and to drink of this cup, and has joined therewith these promises: First, that his body was offered and broken on the cross for me, and his blood shed for me, as certainly as I see with my eyes the bread of the Lord broken for me, and the cup communicated to me; and, further, that with his crucified body and shed blood he himself feeds and nourishes my soul to everlasting life, as certainly as I receive from the hand of the minister, and taste with my mouth, the bread and cup of the Lord, which are given me as certain tokens of the body and blood of Christ.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Matt.26.26-Matt.26.28",
+                "Mark.14.22-Mark.14.24",
+                "Luke.22.19-Luke.22.20",
+                "1Cor.11.23-1Cor.11.25"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "76",
+          "label": "76",
+          "question": "What is it to eat the crucified body and drink the shed blood of Christ?",
+          "text": "It is not only to embrace with a believing heart all the sufferings and death of Christ, and thereby to obtain the forgiveness of sins and life eternal, but moreover, also, to be so united more and more to his sacred body by the Holy Ghost, who dwells both in Christ and in us, that although he is in heaven, and we on the earth, we are nevertheless flesh of his flesh and bone of his bones, and live and are governed forever by one Spirit, as members of the same body are by one soul.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "John.6.35",
+                "John.6.40",
+                "John.6.50-John.6.54"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "John.6.55-John.6.56",
+                "1Cor.12.13"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Acts.1.9-Acts.1.11",
+                "Acts.3.21",
+                "1Cor.11.26",
+                "Col.3.1"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "1Cor.6.15",
+                "1Cor.6.17",
+                "Eph.5.29-Eph.5.30",
+                "1John.4.13"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "John.6.56-John.6.58",
+                "John.15.1-John.15.6",
+                "Eph.4.15-Eph.4.16",
+                "1John.3.24"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "77",
+          "label": "77",
+          "question": "Where has Christ promised that he will thus feed and nourish believers with his body and blood, as certainly as they eat of this broken bread and drink of this cup?",
+          "text": "In the institution of the Supper, which runs thus: The Lord Jesus, the same night in which he was betrayed, took bread; and when he had given thanks, he brake it and said: 'Take, eat, this is my body, which is broken for you; this do in remembrance of me' After the same manner also he took the cup, when he had supped, saying: 'This cup is the New Testament in my blood; this do ye as often as ye drink it, in remembrance of me. For as often as ye eat this bread, and drink this cup, ye do show the Lord's death till he come.' And this promise is repeated also by St. Paul, where he says: The cup of blessing which we bless, is it not the communion of the blood of Christ? The bread which we break, is it not the communion of the body of Christ? For we, being many, are one bread, and one body; for we are all partakers of that one bread.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "1Cor.11.23-1Cor.11.26"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "1Cor.10.16-1Cor.10.17"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "29",
+      "title": "Lord's Day 29",
+      "items": [
+        {
+          "id": "78",
+          "label": "78",
+          "question": "Do, then, the bread and wine become the real body and blood of Christ?",
+          "text": "No; but as the water in Baptism is not changed into the blood of Christ, nor becomes the washing away of sins itself, being only the divine token and assurance thereof, so also in the Lord's Supper the sacred bread does not become the body of Christ itself, though agreeably to the nature and usage of sacraments it is called the body of Christ.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Eph.5.26",
+                "Titus.3.5"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Matt.26.26-Matt.26.29"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "1Cor.10.16-1Cor.10.17",
+                "1Cor.11.26-1Cor.11.28"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Gen.17.10-Gen.17.11",
+                "Exod.12.11",
+                "Exod.12.13",
+                "1Cor.10.3-1Cor.10.4",
+                "1Pet.3.21"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "79",
+          "label": "79",
+          "question": "Why, then, doth Christ call the bread his body, and the cup his blood, or the New Testament in his blood; and St. Paul, the communion of the body and blood of Christ?",
+          "text": "Christ speaks thus not without great cause: namely, not only to teach us thereby that like as bread and wine sustain this temporal life, so also his crucified body and shed blood are the true meat and drink of our souls unto life eternal; but much more, by this visible sign and pledge to assure us that we are as really partakers of his true body and blood, through the working of the Holy Ghost, as we receive by the mouth of the body these holy tokens in remembrance of him; and that all his sufferings and obedience are as certainly our own as if we had ourselves suffered and done all in our own persons.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "John.6.51",
+                "John.6.55"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "1Cor.10.16-1Cor.10.17",
+                "1Cor.11.26"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.6.5-Rom.6.11"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "title": "Lord's Day 30",
+      "items": [
+        {
+          "id": "80",
+          "label": "80",
+          "question": "What difference is there between the Lord's Supper and the Popish Mass?",
+          "text": "The Lord's Supper testifies to us that we have full forgiveness of all our sins by the one sacrifice of Jesus Christ, which he himself has once accomplished on the cross; [and that by the Holy Ghost we are ingrafted into Christ, who with his true body is now in heaven at the right hand of the Father, and is to be there worshiped]. But the Mass teaches that the living and the dead have not forgiveness of sins through the sufferings of Christ unless Christ is still daily offered for them by the priests; [and that Christ is bodily under the form of bread and wine, and is therefore to be worshiped in them]. And thus the Mass at bottom is nothing else than a denial of the one sacrifice and passion of Jesus Christ [and an accursed idolatry].)",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Matt.26.28",
+                "John.19.30",
+                "Heb.7.27",
+                "Heb.9.12",
+                "Heb.9.25-Heb.9.26",
+                "Heb.10.10-Heb.10.18"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "1Cor.6.17",
+                "1Cor.10.16-1Cor.10.17"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "John.20.17",
+                "Acts.7.55-Acts.7.56",
+                "Heb.1.3",
+                "Heb.8.1"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "John.4.21-John.4.24",
+                "Phil.3.20",
+                "Col.3.1",
+                "1Thess.1.10"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "81",
+          "label": "81",
+          "question": "Who are to come unto the table of the Lord?",
+          "text": "Those who are displeased with themselves for their sins, yet trust that these are forgiven them, and that their remaining infirmity is covered by the passion and death of Christ; who also desire more and more to strengthen their faith and amend their life. But the impenitent and hypocrites eat and drink judgment to themselves.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "1Cor.10.19-1Cor.10.22",
+                "1Cor.11.26-1Cor.11.32"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "82",
+          "label": "82",
+          "question": "Are they, then, also to be admitted to this Supper who show themselves to be, by their confession and life, unbelieving and ungodly?",
+          "text": "No; for by this the covenant of God is profaned, and his wrath provoked against the whole congregation; wherefore the Christian Church is bound, according to the order of Christ and his Apostles, by the office of the keys to exclude such person until they amend their life.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Ps.50.16",
+                "Isa.1.11-Isa.1.17",
+                "1Cor.11.17-1Cor.11.34"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "title": "Lord's Day 31",
+      "items": [
+        {
+          "id": "83",
+          "label": "83",
+          "question": "What is the Office of the Keys?",
+          "text": "The preaching of the holy Gospel and Church discipline; by which two things the kingdom of heaven is opened to believers and shut against unbelievers.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Matt.16.19",
+                "John.20.21-John.20.23"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "84",
+          "label": "84",
+          "question": "How is the kingdom of heaven opened and shut by the preaching of the holy Gospel?",
+          "text": "In this way: that, according to the command of Christ, it is proclaimed and openly witnessed to believers, one and all, that as often as they accept with true faith the promise of the Gospel, all their sins are really forgiven them of God for the sake of Christ's merits; and on the contrary, to all unbelievers and hypocrites, that the wrath of God and eternal condemnation abide on them so long as they are not converted: according to which witness of the Gospel will be the judgment of God, both in this life and in that which is to come.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Matt.16.19",
+                "John.3.31-John.3.36",
+                "John.20.21-John.20.23"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "85",
+          "label": "85",
+          "question": "How is the kingdom of heaven shut and opened by Church discipline?",
+          "text": "In this way: that, according to the command of Christ, if any under the Christian name show themselves unsound either in doctrine or life, and after repeated brotherly admonition refuse to turn from their errors or evil ways, they are complained of to the Church or to its proper officers, and, if they neglect to hear them also, are by them excluded from the holy Sacraments and the Christian communion, and by God himself from the kingdom of Christ; and if they promise and show real amendment, they are again received as members of Christ and his Church.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Matt.18.15-Matt.18.20",
+                "1Cor.5.3-1Cor.5.5",
+                "1Cor.5.11-1Cor.5.13",
+                "2Thess.3.14-2Thess.3.15"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Luke.15.20-Luke.15.24",
+                "2Cor.2.6-2Cor.2.11"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "32",
+      "title": "Lord's Day 32",
+      "items": [
+        {
+          "id": "86",
+          "label": "86",
+          "question": "Since, then, we are redeemed from our misery by grace through Christ, without any merit of ours, why must we do good works?",
+          "text": "Because Christ, having redeemed us by his blood, renews us also by his holy Spirit after his own image, that with our whole life we may show ourselves thankful to God for his blessing, and that he may be glorified through us; then, also, that we ourselves may be assured of our faith by the fruits thereof, and by our godly walk may win our neighbors also to Christ.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Rom.6.13",
+                "Rom.12.1-Rom.12.2",
+                "1Pet.2.5-1Pet.2.10"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Matt.5.16",
+                "1Cor.6.19-1Cor.6.20"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Matt.7.17-Matt.7.18",
+                "Gal.5.22-Gal.5.24",
+                "2Pet.1.10-2Pet.1.11"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Matt.5.14-Matt.5.16",
+                "Rom.14.17-Rom.14.19",
+                "1Pet.2.12",
+                "1Pet.3.1-1Pet.3.2"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "87",
+          "label": "87",
+          "question": "Can they, then, not be saved who do not turn to God from their unthankful, impenitent life?",
+          "text": "By no means; for, as the Scripture saith, no unchaste person, idolater, adulterer, thief, covetous man, drunkard, slanderer, robber, or any such like, shall inherit the kingdom of God.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "1Cor.6.9-1Cor.6.10",
+                "Gal.5.19-Gal.5.21",
+                "Eph.5.5-Eph.5.6",
+                "1John.3.14"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "33",
+      "title": "Lord's Day 33",
+      "items": [
+        {
+          "id": "88",
+          "label": "88",
+          "question": "In how many things does true repentance or conversion consist?",
+          "text": "In two things: the dying of the old man, and the quickening of the new.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Rom.6.1-Rom.6.11",
+                "1Cor.5.7",
+                "2Cor.5.17",
+                "Eph.4.22-Eph.4.24",
+                "Col.3.5-Col.3.10"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "89",
+          "label": "89",
+          "question": "What is the dying of the old man?",
+          "text": "Heartfelt sorrow for sin; causing us to hate and turn from it always more and more.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Ps.51.3-Ps.51.4",
+                "Ps.51.17",
+                "Joel.2.12-Joel.2.13",
+                "Rom.8.12-Rom.8.13",
+                "2Cor.7.10"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "90",
+          "label": "90",
+          "question": "What is the quickening of the new man?",
+          "text": "Heartfelt joy in God; causing us to take delight in living according to the will of God in all good works.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Ps.51.8",
+                "Ps.51.12",
+                "Isa.57.15",
+                "Rom.5.1",
+                "Rom.14.17"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.6.10-Rom.6.11",
+                "Gal.2.20"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "91",
+          "label": "91",
+          "question": "But what are good works?",
+          "text": "Those only which are done from true faith, according to the law of God, for his glory; and not such as rest on our own opinion or the commandments of men.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "John.15.5",
+                "Rom.14.23",
+                "Heb.11.6"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Lev.18.4",
+                "1Sam.15.22",
+                "Eph.2.10"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "1Cor.10.31"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Deut.12.32",
+                "Isa.29.13",
+                "Ezek.20.18-Ezek.20.19",
+                "Matt.15.7-Matt.15.9"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "34",
+      "title": "Lord's Day 34",
+      "items": [
+        {
+          "id": "92",
+          "label": "92",
+          "question": "What is the law of God?",
+          "text": "God spake all these words, saying:\n\nFIRST COMMANDMENT.\n\nI am the Lord thy God, which have brought thee out of the land of Egypt, out of the house of bondage. Thou shalt have no other gods before me.\n\nSECOND COMMANDMENT.\n\nThou shalt not make unto thee any graven image, or any likeness of any thing that is in heaven above, or that is in the earth beneath, or that is in the water under the earth; thou shalt not bow down thyself to them, nor serve them. For I the Lord thy God am a jealous God, visiting the iniquity of the fathers upon the children unto the third and fourth generation of them that hate me; and showing mercy unto thousands of them that love me and keep my commandments.\n\nTHIRD COMMANDMENT.\n\nThou shalt not take the name of the Lord thy God in vain; for the Lord will not hold him guiltless that taketh his name in vain.\n\nFOURTH COMMANDMENT.\n\nRemember the Sabbath day to keep it holy. Six days shalt thon labor, and do all thy work: but the seventh day is the Sabbath of the Lord thy God; in it thou shalt not do any work, thou, nor thy son, nor thy daughter, thy man-servant, nor thy maid-servant, nor thy cattle, nor the stranger that is within thy gates. For in six days the Lord made heaven and earth, the sea, and all that in them is, and rested the seventh day; wherefore the Lord blessed the Sabbath day, and hallowed it.\n\nFIFTH COMMANDMENT.\n\nHonor thy father and thy mother; that thy days may be long upon the land which the Lord thy God giveth thee.\n\nSIXTH COMMANDMENT.\n\nThou shalt not kill.\n\nSEVENTH COMMANDMENT.\n\nThou shalt not commit adultery.\n\nEIGHTH COMMANDMENT.\n\nThou shalt not steal.\n\nNINTH COMMANDMENT.\n\nThou shalt not bear false witness against thy neighbor.\n\nTENTH COMMANDMENT.\n\nThou shalt not covet thy neighbor's house; thou shalt not covet thy neighbor's wife, nor his man-servant, nor his maidservant, nor his ox, nor his ass, nor any thing that is thy neighbor's.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Exod.20.1-Exod.20.17",
+                "Deut.5.6-Deut.5.21"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "93",
+          "label": "93",
+          "question": "How are these Commandments divided?",
+          "text": "Into two tables: the first of which teaches us, in four commandments, what duties we owe to God; the second, in six, what duties we owe to our neighbor.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Matt.22.37-Matt.22.40"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "94",
+          "label": "94",
+          "question": "What does God require in the first commandment?",
+          "text": "That, on peril of my soul's salvation, I avoid and flee all idolatry, sorcery, enchantments, invocation of saints or of other creatures; and that I rightly acknowledge the only true God, trust in him alone, with all humility and patience expect all good from him only, and love, fear, and honor him with my whole heart; so as rather to renounce all creatures than do the least thing against his will.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "1Cor.6.9-1Cor.6.10",
+                "1Cor.10.5-1Cor.10.14",
+                "1John.5.21"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Lev.19.31",
+                "Deut.18.9-Deut.18.12"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Matt.4.10",
+                "Rev.19.10",
+                "Rev.22.8-Rev.22.9"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "John.17.3"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Jer.17.5",
+                "Jer.17.7"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "1Pet.5.5-1Pet.5.6"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.5.3-Rom.5.4",
+                "1Cor.10.10",
+                "Phil.2.14",
+                "Col.1.11",
+                "Heb.10.36"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Ps.104.27-Ps.104.28",
+                "Isa.45.7",
+                "Jas.1.17"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Deut.6.5",
+                "Matt.22.37"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Deut.6.2",
+                "Ps.111.10",
+                "Prov.1.7",
+                "Prov.9.10",
+                "Matt.10.28",
+                "1Pet.1.17"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Deut.6.13",
+                "Matt.4.10",
+                "Deut.10.20"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Matt.5.29-Matt.5.30",
+                "Matt.10.37-Matt.10.39",
+                "Acts.5.29"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "95",
+          "label": "95",
+          "question": "What is idolatry?",
+          "text": "It is, instead of the one true God who has revealed himself in his Word, or along with the same, to conceive or have something else on which to place our trust.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "1Chr.16.26",
+                "Gal.4.8-Gal.4.9",
+                "Eph.5.5",
+                "Phil.3.19"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "35",
+      "title": "Lord's Day 35",
+      "items": [
+        {
+          "id": "96",
+          "label": "96",
+          "question": "What does God require in the second commandment?",
+          "text": "That we in nowise make any image of God, nor worship him in any other way than he has commanded in his Word.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Deut.4.15-Deut.4.19",
+                "Isa.40.18-Isa.40.25",
+                "Acts.17.29",
+                "Rom.1.23"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Lev.10.1-Lev.10.7",
+                "Deut.12.30",
+                "1Sam.15.22-1Sam.15.23",
+                "Matt.15.9",
+                "John.4.23-John.4.24"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "97",
+          "label": "97",
+          "question": "Must we, then, not make any image at all?",
+          "text": "God may not and can not be imaged in any way; as for creatures, though they may indeed be imaged, yet God forbids the making or keeping any likeness of them, either to worship them, or by them to serve himself.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Exod.34.13-Exod.34.14",
+                "Exod.34.17",
+                "Num.33.52",
+                "2Kgs.18.4-2Kgs.18.5",
+                "Isa.40.25"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "98",
+          "label": "98",
+          "question": "But may not pictures be tolerated in churches as books for the laity?",
+          "text": "No; for we should not be wiser than God, who will not have his people taught by dumb idols, but by the lively preaching of his Word.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Jer.10.8",
+                "Hab.2.18-Hab.2.20"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.10.14-Rom.10.15",
+                "Rom.10.17",
+                "2Tim.3.16-2Tim.3.17",
+                "2Pet.1.19"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "36",
+      "title": "Lord's Day 36",
+      "items": [
+        {
+          "id": "99",
+          "label": "99",
+          "question": "What is required in the third commandment?",
+          "text": "That we must not by cursing, or by false swearing, nor yet by unnecessary oaths, profane or abuse the name of God; nor even by our silence and connivance be partakers of these horrible sins in others; and in sum, that we use the holy name of God no otherwise than with fear and reverence, so that he may be rightly confessed and worshiped by us, and be glorified in all our words and works.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Lev.24.10-Lev.24.17"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Lev.19.1"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Matt.5.37",
+                "Jas.5.12"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Lev.5.1",
+                "Prov.29.24"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Ps.99.1-Ps.99.5",
+                "Isa.45.23",
+                "Jer.4.2"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Matt.10.32-Matt.10.33",
+                "Rom.10.9-Rom.10.10"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Ps.50.14-Ps.50.15",
+                "1Tim.2.8"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.2.24",
+                "Col.3.17",
+                "1Tim.6.1"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "100",
+          "label": "100",
+          "question": "Is, then, the profaning of God's name, by swearing and cursing, so grievous a sin that his wrath is kindled against those also who seek not, as much as in them lies, to hinder and forbid the same?",
+          "text": "Yes, truly; for no sin is greater or more provoking to God than the profaning of his name. Wherefore he even commanded it to be punished with death.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Lev.5.1"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Lev.24.16"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "37",
+      "title": "Lord's Day 37",
+      "items": [
+        {
+          "id": "101",
+          "label": "101",
+          "question": "But may we not swear by the name of God in a religious manner?",
+          "text": "Yes; when the magistrate requires it, or it may be needful otherwise to maintain arid promote fidelity and truth, to the glory of God and our neighbor's good. For such swearing is grounded in God's Word, and therefore was rightly used by the saints in the Old and New Testament.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Deut.6.13",
+                "Deut.10.20",
+                "Jer.4.1-Jer.4.2",
+                "Heb.6.16"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Gen.21.24",
+                "Gen.31.53",
+                "Josh.9.15",
+                "1Sam.24.22",
+                "1Kgs.1.29-1Kgs.1.30",
+                "Rom.1.9",
+                "2Cor.1.23"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "102",
+          "label": "102",
+          "question": "May we swear by the saints or any other creatures?",
+          "text": "No; for a lawful oath is a calling upon God, as the only searcher of hearts, to bear witness to the truth, and to punish me if I swear falsely; which honor is due to no creature.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Rom.9.1",
+                "2Cor.1.23"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Matt.5.34-Matt.5.37",
+                "Matt.23.16-Matt.23.22",
+                "Jas.5.12"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "38",
+      "title": "Lord's Day 38",
+      "items": [
+        {
+          "id": "103",
+          "label": "103",
+          "question": "What does God require in the fourth commandment?",
+          "text": "In the first place, that the ministry of the Gospel and schools be maintained; and that I, especially on the day. of rest, diligently attend church, to learn the Word of God, to use the holy Sacraments, to call publicly upon the Lord, and to give Christian alms. In the second place, that all the days of my life I rest from my evil works, allow the Lord to work in me by his Spirit, and thus begin in this life the everlasting Sabbath.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Deut.6.4-Deut.6.9",
+                "Deut.6.20-Deut.6.25",
+                "1Cor.9.13-1Cor.9.14",
+                "2Tim.2.2",
+                "2Tim.3.13-2Tim.3.17",
+                "Titus.1.5"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Deut.12.5-Deut.12.12",
+                "Ps.40.9-Ps.40.10",
+                "Ps.68.26",
+                "Acts.2.42-Acts.2.47",
+                "Heb.10.23-Heb.10.25"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.10.14-Rom.10.17",
+                "1Cor.14.26-1Cor.14.33",
+                "1Tim.4.13"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "1Cor.11.23-1Cor.11.24"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Col.3.16",
+                "1Tim.2.1"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Ps.50.14",
+                "1Cor.16.2",
+                "2Cor.8-2Cor.9"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Isa.66.23",
+                "Heb.4.9-Heb.4.11"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "39",
+      "title": "Lord's Day 39",
+      "items": [
+        {
+          "id": "104",
+          "label": "104",
+          "question": "What does God require in the fifth commandment?",
+          "text": "That I show all honor, love, and faithfulness to my father and mother, and to all in authority over me; submit myself with due obedience to all their good instruction and correction, and also bear patiently with their infirmities, since it is God's will to govern us by their hand.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Exod.21.17",
+                "Prov.1.8",
+                "Prov.4.1",
+                "Rom.13.1-Rom.13.2",
+                "Eph.5.21-Eph.5.22",
+                "Eph.6.1-Eph.6.9",
+                "Col.3.18-Col.4.1"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Prov.20.20",
+                "Prov.23.22",
+                "1Pet.2.18"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Matt.22.21",
+                "Rom.13.1-Rom.13.8",
+                "Eph.6.1-Eph.6.9",
+                "Col.3.18-Col.3.21"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "title": "Lord's Day 40",
+      "items": [
+        {
+          "id": "105",
+          "label": "105",
+          "question": "What does God require in the sixth commandment?",
+          "text": "That I neither in thought, nor in word or look, much less in deed, revile, hate, insult, or kill my neighbor, whether by myself or by another; but lay aside all desire of revenge: moreover, that I harm not myself, nor willfully run into any danger. Wherefore, also, to restrain murder, the magistrate is armed with the sword.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Gen.9.6",
+                "Lev.19.17-Lev.19.18",
+                "Matt.5.21-Matt.5.22",
+                "Matt.26.52"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Prov.25.21-Prov.25.22",
+                "Matt.18.35",
+                "Rom.12.19",
+                "Eph.4.26"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Matt.4.7",
+                "Matt.26.52",
+                "Rom.13.11-Rom.13.14"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Gen.9.6",
+                "Exod.21.14",
+                "Rom.13.4"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "106",
+          "label": "106",
+          "question": "But this commandment speaks only of killing.",
+          "text": "In forbidding this, however, God means to teach ns that he abhors the root of murder—namely, envy, hatred, anger, and desire of revenge; and that all these are in his sight hidden murder.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Prov.14.30",
+                "Rom.1.29",
+                "Rom.12.19",
+                "Gal.5.19-Gal.5.21",
+                "Jas.1.20",
+                "1John.2.9-1John.2.11"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "1John.3.15"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "107",
+          "label": "107",
+          "question": "Is it, then, enough that we do not kill our neighbor in any such way?",
+          "text": "No; for in condemning envy, hatred, and anger, God requires us to love our neighbor as ourselves, to show patience, peace, meekness, mercy, and kindness towards him, and, so far as we have power, to prevent his hurt; also, to do good even unto our enemies.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Matt.7.12",
+                "Matt.22.39",
+                "Rom.12.10"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Matt.5.5",
+                "Luke.6.36",
+                "Rom.12.10",
+                "Rom.12.18",
+                "Gal.6.1-Gal.6.2",
+                "Eph.4.2",
+                "Col.3.12",
+                "1Pet.3.8"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Exod.23.4-Exod.23.5",
+                "Matt.5.44-Matt.5.45",
+                "Rom.12.20"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "41",
+      "title": "Lord's Day 41",
+      "items": [
+        {
+          "id": "108",
+          "label": "108",
+          "question": "What does the seventh commandment teach us?",
+          "text": "That all unchastity is accursed of God; and that we should therefore loathe it from the heart, and live chastely and modestly, whether in holy wedlock or single life.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Lev.18.30",
+                "Eph.5.3-Eph.5.5"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Jude.1.22-Jude.1.23"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "1Cor.7.1-1Cor.7.9",
+                "1Thess.4.3-1Thess.4.8",
+                "Heb.13.4"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "109",
+          "label": "109",
+          "question": "Does God in this commandment forbid nothing more than adultery, and such like gross sins?",
+          "text": "Since our body and soul are both temples of the Holy Ghost, it is his will that we keep both pure and holy; for which reason he forbids all unchaste actions, gestures, words, thoughts, desires, and whatever may entice thereto.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Matt.5.27-Matt.5.29",
+                "1Cor.6.18-1Cor.6.20",
+                "Eph.5.3-Eph.5.4"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "1Cor.15.33",
+                "Eph.5.18"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "42",
+      "title": "Lord's Day 42",
+      "items": [
+        {
+          "id": "110",
+          "label": "110",
+          "question": "What does God forbid in the eighth commandment.",
+          "text": "Not only such theft and robbery as are punished by the magistrate, but God views as theft also all wicked tricks and devices whereby we seek to draw to ourselves our neighbor's goods, whether by force or with show of right, such as unjust weights, ells, measures, wares, coins, usury, or any means forbidden of God; so, moreover, all covetousness, and all useless waste of his gifts.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Exod.22.1",
+                "1Cor.5.9-1Cor.5.10",
+                "1Cor.6.9-1Cor.6.10"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Deut.25.13-Deut.25.16",
+                "Ps.15.5",
+                "Prov.11.1",
+                "Prov.12.22",
+                "Ezek.45.9-Ezek.45.12",
+                "Luke.6.35"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Mic.6.9-Mic.6.11",
+                "Luke.3.14",
+                "Jas.5.1-Jas.5.6"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Luke.12.15",
+                "Eph.5.5"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Prov.21.20",
+                "Prov.23.20-Prov.23.21",
+                "Luke.16.10-Luke.16.13"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "111",
+          "label": "111",
+          "question": "But what does God require of thee in this commandment?",
+          "text": "That I further my neighbor's good where I can and may, deal with him as I would have others deal with me, and labor faithfully that I may be able to help the poor in their need.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Isa.58.5-Isa.58.10",
+                "Matt.7.12",
+                "Gal.6.9-Gal.6.10",
+                "Eph.4.28"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "43",
+      "title": "Lord's Day 43",
+      "items": [
+        {
+          "id": "112",
+          "label": "112",
+          "question": "What is required in the ninth commandment?",
+          "text": "That I bear false witness against no one; wrest no one's words; be no backbiter or slanderer; join in condemning no one unheard and rashly: but that I avoid, on pain of God's heavy wrath, all lying and deceit, as being the proper works of the devil; in matters of judgment and justice, and in all other affairs, love, honestly speak and confess the truth; and, so far as I can, defend and promote my neighbor's good name.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Ps.15",
+                "Prov.19.5",
+                "Prov.19.9",
+                "Prov.21.28",
+                "Matt.7.1",
+                "Luke.6.37",
+                "Rom.1.28-Rom.1.32"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Lev.19.11-Lev.19.12",
+                "Prov.12.22",
+                "Prov.13.5",
+                "John.8.44",
+                "Rev.21.8"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "1Cor.13.6",
+                "Eph.4.25"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "1Pet.3.8-1Pet.3.9",
+                "1Pet.4.8"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "44",
+      "title": "Lord's Day 44",
+      "items": [
+        {
+          "id": "113",
+          "label": "113",
+          "question": "What is required in the tenth commandment?",
+          "text": "That not even the least inclination or thought against any of God's commandments ever enter into our heart; but that, with our whole heart, we continually hate all sin, and take pleasure in all righteousness.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Ps.19.7-Ps.19.14",
+                "Ps.139.23-Ps.139.24",
+                "Rom.7.7-Rom.7.8"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "114",
+          "label": "114",
+          "question": "Can those who are converted to God keep these commandments perfectly?",
+          "text": "No; but even the holiest men, while in this life, have only a small beginning of this obedience, yet so that with earnest purpose they begin to live, not only according to some, but according to all the commandments of God.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Eccl.7.20",
+                "Rom.7.14-Rom.7.15",
+                "1Cor.13.9",
+                "1John.1.8"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Ps.1.1-Ps.1.2",
+                "Rom.7.22-Rom.7.25",
+                "Phil.3.12-Phil.3.16"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "115",
+          "label": "115",
+          "question": "Why, then, doth God sp strictly enjoin upon us the ten commandments, since in this life no one can keep them?",
+          "text": "First, that all our life long we may learn more and more to know our sinful nature, and so the more earnestly seek forgiveness of sins and righteousness in Christ; secondly, that we may continually strive and beg from God the grace of the Holy Ghost, so as to become more and more changed into the image of God, till we attain finally to full perfection after this life.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Ps.32.5",
+                "Rom.3.19-Rom.3.26",
+                "Rom.7.7",
+                "Rom.7.24-Rom.7.25",
+                "1John.1.9"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "1Cor.9.24",
+                "Phil.3.12-Phil.3.14",
+                "1John.3.1-1John.3.3"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "45",
+      "title": "Lord's Day 45",
+      "items": [
+        {
+          "id": "116",
+          "label": "116",
+          "question": "Why is prayer necessary for Christians?",
+          "text": "Because it is the chief part of the thankfulness which God requires of us, and because God will give his grace and Holy Spirit only to such as earnestly and without ceasing beg them from him and render thanks unto him for them.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Ps.50.14-Ps.50.15",
+                "Ps.116.12-Ps.116.19",
+                "1Thess.5.16-1Thess.5.18"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Matt.7.7-Matt.7.8",
+                "Luke.11.9-Luke.11.13"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "117",
+          "label": "117",
+          "question": "What belongs to such prayer as God is pleased with and will hear?",
+          "text": "First, that from the heart we call only upon the one true God, who has revealed himself to us in his Word, for all that he has commanded us to ask of him; secondly, that we thoroughly know our need and misery, so as to humble ourselves before the face of his divine majesty; thirdly, that we be firmly assured that, notwithstanding our unworthiness, he will, for the sake of Christ our Lord, certainly hear our prayer, as he has promised us in his Word.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Ps.145.18-Ps.145.20",
+                "John.4.22-John.4.24",
+                "Rom.8.26-Rom.8.27",
+                "Jas.1.5",
+                "1John.5.14-1John.5.15",
+                "Rev.19.10"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "2Chr.7.14",
+                "2Chr.20.12",
+                "Ps.2.11",
+                "Ps.34.18",
+                "Ps.62.8",
+                "Isa.66.2",
+                "Rev.4"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Dan.9.17-Dan.9.19",
+                "Matt.7.8",
+                "John.14.13-John.14.14",
+                "John.16.23",
+                "Rom.10.13",
+                "Jas.1.6"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "118",
+          "label": "118",
+          "question": "What has God commanded us to ask of him?",
+          "text": "All things necessary for soul and body, which Christ our Lord has comprised in the prayer taught us by himself.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Matt.6.33",
+                "Jas.1.17"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "119",
+          "label": "119",
+          "question": "What is the Lord's Prayer?",
+          "text": "Our Father who art in heaven: Hallowed be thy name. Thy kingdom come. Thy will be done in earth, as it is in heaven. Give us this day our daily bread. And forgive us our debts, as we forgive our debtors. And lead us not into temptation, but deliver us from evil: For thine is the kingdom, and the power, and the glory, forever. Amen.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Matt.6.9-Matt.6.13",
+                "Luke.11.2-Luke.11.4"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "46",
+      "title": "Lord's Day 46",
+      "items": [
+        {
+          "id": "120",
+          "label": "120",
+          "question": "Why has Christ commanded us to address God thus: Our Father?",
+          "text": "To awaken in us, at the very beginning of our prayer, that filial reverence and trust toward God which are to be the ground of our prayer; namely, that God has become our Father through Christ, and will much less deny us what we ask of him in faith than our parents refuse us earthly things.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Matt.7.9-Matt.7.11",
+                "Luke.11.11-Luke.11.13"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "121",
+          "label": "121",
+          "question": "Why is it added: Who art in heaven?",
+          "text": "That we may have eo earthly thought of the heavenly majesty of God, and may expect from his almighty power all things necessary for body and soul.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Jer.23.23-Jer.23.24",
+                "Acts.17.24-Acts.17.25"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Matt.6.25-Matt.6.34",
+                "Rom.8.31-Rom.8.32"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "47",
+      "title": "Lord's Day 47",
+      "items": [
+        {
+          "id": "122",
+          "label": "122",
+          "question": "What is the first petition?",
+          "text": "Hallowed be thy name. That is: Enable us rightly to know thee, and to hallow, magnify, and praise thee in all thy works, in which shine forth thy power, wisdom, goodness, justice, mercy, and truth; and likewise so to order our whole life, in thought, word, and work, that thy name may not be blasphemed, but honored and praised on our account.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Jer.9.23-Jer.9.24",
+                "Jer.31.33-Jer.31.34",
+                "Matt.16.17",
+                "John.17.3"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Exod.34.5-Exod.34.8",
+                "Ps.145",
+                "Jer.32.16-Jer.32.20",
+                "Luke.1.46-Luke.1.55",
+                "Luke.1.68-Luke.1.75",
+                "Rom.11.33-Rom.11.36"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Ps.115.1",
+                "Matt.5.16"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "48",
+      "title": "Lord's Day 48",
+      "items": [
+        {
+          "id": "123",
+          "label": "123",
+          "question": "What is the second petition?",
+          "text": "Thy kingdom come. That is: So govern us by thy Word and Spirit that we may submit ourselves unto thee always more and more; preserve and increase thy Church; destroy the works of the devil, every power that exalteth itself against thee, and all wicked devices formed against thy holy Word, until the full coming of thy kingdom, wherein thou shalt be all in all.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Ps.119.5",
+                "Ps.119.105",
+                "Ps.143.10",
+                "Matt.6.33"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Ps.51.18",
+                "Ps.122.6-Ps.122.9",
+                "Matt.16.18",
+                "Acts.2.42-Acts.2.47"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.16.20",
+                "1John.3.8"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.8.22-Rom.8.23",
+                "1Cor.15.28",
+                "Rev.22.17",
+                "Rev.22.20"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "49",
+      "title": "Lord's Day 49",
+      "items": [
+        {
+          "id": "124",
+          "label": "124",
+          "question": "What is the third petition?",
+          "text": "Thy will be done in earth as it is in heaven. That is: Grant that we and all men may renounce our own will, and yield ourselves, without gainsaying, to thy will, which alone is good; that so every one may fulfill his office and calling as willingly and truly as the angels do in heaven.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Matt.7.21",
+                "Matt.16.24-Matt.16.26",
+                "Luke.22.42",
+                "Rom.12.1-Rom.12.2",
+                "Titus.2.11-Titus.2.12"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "1Cor.7.17-1Cor.7.24",
+                "Eph.6.5-Eph.6.9"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Ps.103.20-Ps.103.21"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "50",
+      "title": "Lord's Day 50",
+      "items": [
+        {
+          "id": "125",
+          "label": "125",
+          "question": "What is the fourth petition?",
+          "text": "Give us this day our daily bread. That is: Be pleased to provide for all our bodily need, that we may thereby know that thou art the only fountain of all good, and that without thy blessing neither our care and labor nor thy gifts can profit us, and may therefore withdraw our trust from all creatures, and place it alone in thee.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Ps.104.27-Ps.104.30",
+                "Ps.145.15-Ps.145.16",
+                "Matt.6.25-Matt.6.34"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Acts.14.17",
+                "Acts.17.25",
+                "Jas.1.17"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Deut.8.3",
+                "Ps.37.16",
+                "Ps.127.1-Ps.127.2",
+                "1Cor.15.58"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Ps.55.22",
+                "Ps.62.11",
+                "Ps.146",
+                "Jer.17.5-Jer.17.8",
+                "Heb.13.5-Heb.13.6"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "51",
+      "title": "Lord's Day 51",
+      "items": [
+        {
+          "id": "126",
+          "label": "126",
+          "question": "What is the fifth petition?",
+          "text": "And forgive us our debts as we forgive our debtors. That is: Be pleased, for the sake of Christ's blood, not to impute to us, miserable sinners, our manifold transgressions, nor the evil which still always cleaves to us; as we also find this witness of thy grace in us, that it is our full purpose heartily to forgive our neighbor.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Ps.51.1-Ps.51.7",
+                "Ps.143.2",
+                "Rom.8.1",
+                "1John.2.1-1John.2.2"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Matt.6.14-Matt.6.15",
+                "Matt.18.21-Matt.18.35"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "52",
+      "title": "Lord's Day 52",
+      "items": [
+        {
+          "id": "127",
+          "label": "127",
+          "question": "What is the sixth petition?",
+          "text": "And lead us not into temptation, but deliver us from evil. That is: Since we are so weak in ourselves that we can not stand a moment, while our deadly enemies—the devil, the world, and our own flesh—assail us without ceasing, be pleased to preserve and strengthen us by the power of thy Holy Spirit, that we may make firm stand against them, and not sink in this spiritual war, until we come off at last with complete victory.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Ps.103.14-Ps.103.16",
+                "John.15.1-John.15.5"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "2Cor.11.14",
+                "Eph.6.10-Eph.6.13",
+                "1Pet.5.8"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "John.15.18-John.15.21"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Rom.7.23",
+                "Gal.5.17"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Matt.10.19-Matt.10.20",
+                "Matt.26.41",
+                "Mark.13.33",
+                "Rom.5.3-Rom.5.5"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "1Cor.10.13",
+                "1Thess.3.13",
+                "1Thess.5.23"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "128",
+          "label": "128",
+          "question": "How do you close this Prayer?",
+          "text": "For thine is the kingdom, and the power, and the glory, forever. That is: All this we ask of thee, because as our King, having power over all things, thou art both willing and able to give us all good, and that thereby not we but thy holy name may be glorified forever.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Rom.10.11-Rom.10.13",
+                "2Pet.2.9"
+              ]
+            },
+            {
+              "mark": null,
+              "refs": [
+                "Ps.115.1",
+                "Jer.33.8-Jer.33.9",
+                "John.14.13"
+              ]
+            }
+          ],
+          "revision": null
+        },
+        {
+          "id": "129",
+          "label": "129",
+          "question": "What is the meaning of the word Amen?",
+          "text": "Amen means: So shall it truly and surely be. For my prayer is much more certainly heard of God than I feel in my heart that I desire these things of him.",
+          "proofs": [
+            {
+              "mark": null,
+              "refs": [
+                "Isa.65.24",
+                "2Cor.1.20",
+                "2Tim.2.13"
+              ]
+            }
+          ],
+          "revision": null
+        }
+      ]
+    }
+  ]
+}
