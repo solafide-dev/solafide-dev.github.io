@@ -97,6 +97,29 @@ const source = project
   </div>
   {/* Search. The index is written by Pagefind after the site is built (see package.json),
       so it is loaded from the built site only when someone types. */}
+  <script is:inline>
+    // Every heading can be linked to: choosing a heading, or the # beside it, puts its
+    // anchor in the address (/what-we-confess/#ai-and-the-work-of-the-church), ready to
+    // copy. A heading with no id of its own takes the id of the chapter, article or
+    // question it heads (the creeds and confessions).
+    (() => {
+      for (const h of document.querySelectorAll('main.doc :is(h1, h2, h3, h4)')) {
+        const id = h.id || h.closest('.part[id], .item[id]')?.id;
+        if (!id || h.querySelector('a.hx')) continue;
+        const a = document.createElement('a');
+        a.className = 'hx';
+        a.href = '#' + encodeURIComponent(id);
+        a.textContent = '#';
+        a.setAttribute('aria-label', 'Link to this section: ' + h.textContent.trim());
+        h.classList.add('linked');
+        h.append(' ', a);
+        h.addEventListener('click', (event) => {
+          if (event.target.closest('a') || getSelection()?.toString()) return;
+          location.hash = a.hash;
+        });
+      }
+    })();
+  </script>
   <script is:inline type="module">
     const form = document.querySelector('[data-search]');
     const input = form.querySelector('input');

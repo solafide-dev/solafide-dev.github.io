@@ -56,6 +56,11 @@
 .prose h1, .title { font-family: var(--serif); font-weight: 300; font-size: clamp(2.4rem, 6vw, 3.4rem); line-height: 1.05; color: var(--bone); margin: 0 0 1.5rem; }
 .prose h1::after, .title::after { content: ""; display: block; width: 2.5rem; border-top: 1px solid var(--gold); margin-top: 1.5rem; }
 .prose h2 { font-weight: 600; font-size: 1.35rem; line-height: 1.3; letter-spacing: -0.01em; color: var(--bone); margin: 2.8rem 0 0.8rem; }
+/* A heading's own link: the # shows when the heading is pointed at or reached by keyboard. */
+:is(h1, h2, h3, h4).linked { cursor: pointer; scroll-margin-top: 1.5rem; }
+a.hx { color: var(--gold); text-decoration: none; font-weight: 400; opacity: 0; padding: 0 0.2em; }
+.linked:hover a.hx, a.hx:focus-visible { opacity: 1; }
+@media (hover: none) { a.hx { opacity: 0.55; } }
 .prose h3 { font-weight: 600; font-size: 1.1rem; color: var(--bone); margin: 2rem 0 0.6rem; }
 .prose p, .prose ul, .prose ol { margin: 0 0 1.1rem; }
 .prose li { margin-bottom: 0.35rem; }
