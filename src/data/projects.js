@@ -86,7 +86,7 @@ export const projects = [
     skip: ['design'],
     group: 'congregation',
     icon: 'web/assets/favicon.svg',
-    status: 'early',
+    status: 'available',
     card:
       "An interlinear study site: the Hebrew, Aramaic or Greek behind the English, each word's form and Strong's number, everywhere else it is used, and the verse in three translations. No accounts, no ads, no tracking.",
     links: [{ label: 'Open Study', href: 'https://study.solafide.dev' }],
