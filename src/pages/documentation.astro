@@ -31,8 +31,10 @@ const listed = await Promise.all(
         <p class="actions">
           {start && <a class="link" href={`/${project.slug}/${start.name}/`}>{start.title}</a>}
           <a class="link" href={`/${project.slug}/`}>Overview</a>
-          {guides.length > 1 && <a class="link" href={`/${project.slug}/#the-documentation`}>All {guides.length} guides</a>}
-          {guides.length === 1 && <a class="link" href={`/${project.slug}/${guides[0].name}/`}>{guides[0].title}</a>}
+          {/* A project whose README has tables of guides has many; the others are few enough to name. */}
+          {start
+            ? <a class="link" href={`/${project.slug}/#the-documentation`}>All {guides.length} guides</a>
+            : guides.map((g) => <a class="link" href={`/${project.slug}/${g.name}/`}>{g.title}</a>)}
         </p>
       </li>
     ))}

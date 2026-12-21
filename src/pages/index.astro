@@ -52,13 +52,18 @@ const shown = groups
 
     <section id="projects" aria-label="Projects">
       {shown.map((group) => (
-        <section class="set">
-          <h2 class="label">{group.name}</h2>
+        <section class={`set ${group.name ? '' : 'lead'}`}>
+          {group.name && <h2 class="label">{group.name}</h2>}
           <ul class="cards">
             {group.projects.map((p) => (
               <li class="card">
-                <p class={`status ${p.status}`}>{statuses[p.status]}</p>
-                <h3><a href={`/${p.slug}/`}>{p.name}</a></h3>
+                <div class="head">
+                  {p.icon && <img class="icon" src={`/brand/${p.slug}.svg`} alt="" width="52" height="52">}
+                  <div>
+                    <p class={`status ${p.status}`}>{statuses[p.status]}</p>
+                    <h3><a href={`/${p.slug}/`}>{p.name}</a></h3>
+                  </div>
+                </div>
                 <p class="what">{p.card}</p>
                 <p class="actions">
                   <a class="link" href={`/${p.slug}/`}>About {p.name}</a>

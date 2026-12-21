@@ -5,8 +5,8 @@
 //
 // A project lives at the top of its repository or in a folder of it (`path` in
 // src/data/projects.js), so two projects can come from one repository. Each
-// repository is cloned once. A project with `guides: false`, or with no docs/ folder,
-// has only its README copied. Pictures in docs/ come with it, for the README to show.
+// repository is cloned once. A project with no docs/ folder has only its README copied, and a
+// guide a project names in `skip` is left out. Pictures in docs/ come with it, for the README to show.
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -15,7 +15,7 @@ import { projects } from '../src/data/projects.js';
 
 const clones = new Map();
 try {
-  for (const { slug, repo, path = '', guides = true } of projects) {
+  for (const { slug, repo, path = '', skip = [], icon } of projects) {
     if (!clones.has(repo)) {
       const clone = mkdtempSync(join(tmpdir(), 'docs-'));
       clones.set(repo, clone);
@@ -25,8 +25,15 @@ try {
     const dest = join('projects', slug);
     rmSync(dest, { recursive: true, force: true });
     mkdirSync(dest, { recursive: true });
-    if (guides && existsSync(join(from, 'docs'))) cpSync(join(from, 'docs'), join(dest, 'docs'), { recursive: true });
+    if (existsSync(join(from, 'docs'))) cpSync(join(from, 'docs'), join(dest, 'docs'), { recursive: true });
+    for (const name of skip) rmSync(join(dest, 'docs', `${name}.md`), { force: true });
     if (existsSync(join(from, 'README.md'))) cpSync(join(from, 'README.md'), join(dest, 'README.md'));
+    // The project's own mark, for its card on the welcome page.
+    if (icon) {
+      if (!existsSync(join(from, icon))) throw new Error(`${repo} has no ${icon}`);
+      mkdirSync(join('public', 'brand'), { recursive: true });
+      cpSync(join(from, icon), join('public', 'brand', `${slug}.svg`));
+    }
     console.log(`docs: ${repo}${path ? ' ' + path : ''} -> ${dest}`);
   }
 } finally {

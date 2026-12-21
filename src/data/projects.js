@@ -13,10 +13,14 @@
 // For the welcome page (src/pages/index.astro): `group` is the key of the group in
 // `groups` below that the project's card is shown under, `card` is what the card says,
 // `status` is 'available', 'early' or 'building' (see `statuses`), and `links` are
-// extra links on the card (a download, a live site).
+// extra links on the card (a download, a live site). `icon` is the project's own mark,
+// as a path to an SVG inside the project's folder of its repository;
+// scripts/pull-docs.mjs copies it to public/brand/<slug>.svg, and the card shows it. A
+// project with no mark of its own has no `icon`.
 //
-// `guides: false` means only the README is copied: the project's docs/ folder holds
-// notes for the people building it, not guides for the people using it.
+// `skip` names guides in the project's docs/ that are not copied or shown, because they
+// are notes for the people building it, not guides for the people using it. A link to
+// one goes to the file on GitHub.
 export const projects = [
   {
     slug: 'church-kit',
@@ -24,10 +28,10 @@ export const projects = [
     repo: 'solafide-dev/church-kit',
     path: '',
     start: 'start',
-    group: 'week',
+    group: 'kit',
     status: 'available',
     card:
-      "A kit a church copies and owns. It lets an AI agent, or a person, do the work around each sermon the same way every week: level the recording, transcribe it, summarize it, make a slide and a video, and post it.",
+      "A kit a church copies and owns, made so that an AI agent, or a person, can do a church's recurring work the same way every time. It begins with the sermon: level the recording, transcribe it, summarize it, make a slide and a video, post it, and keep the data that other tools are built from.",
     summary:
       "A free kit that lets an AI agent do the work around a church's ministry the same way every week, beginning with the sermon: level it, transcribe it, summarize it, make a slide and a video, post it, and keep the data a sermon website is built from. Every outside system the work reaches has a described way in. Just as usable by hand. It was called Sermon Kit until version 0.5.",
   },
@@ -37,7 +41,8 @@ export const projects = [
     repo: 'solafide-dev/church-kit',
     path: 'products/sermon-index',
     start: 'beside-what-you-have',
-    group: 'week',
+    group: 'congregation',
+    icon: 'static/mark.svg',
     status: 'available',
     card:
       "A website of every sermon a church has preached: search every word, read along while listening, and browse by book of the Bible, topic and speaker. It ships with ChurchKit and is built from its data.",
@@ -50,6 +55,7 @@ export const projects = [
     repo: 'solafide-dev/vivavox',
     path: '',
     group: 'service',
+    icon: 'branding/icon.svg',
     status: 'early',
     card:
       "A small audio recorder for Windows, macOS and Linux that other software can start and stop. The first slide of the sermon can begin the recording, and the next item can end it.",
@@ -63,6 +69,7 @@ export const projects = [
     repo: 'solafide-dev/exauditu',
     path: '',
     group: 'service',
+    icon: 'branding/icon.svg',
     status: 'building',
     card:
       "Listens to live audio, transcribes it on the church's own computer, and acts on what is spoken, beginning with showing a Bible passage when the preacher names it. The part that recognises Bible references is built; live transcription comes next.",
@@ -76,8 +83,9 @@ export const projects = [
     name: 'Study',
     repo: 'solafide-dev/study',
     path: '',
-    guides: false,
-    group: 'scripture',
+    skip: ['design'],
+    group: 'congregation',
+    icon: 'web/assets/favicon.svg',
     status: 'early',
     card:
       "An interlinear study site: the Hebrew, Aramaic or Greek behind the English, each word's form and Strong's number, everywhere else it is used, and the verse in three translations. No accounts, no ads, no tracking.",
@@ -91,6 +99,7 @@ export const projects = [
     repo: 'solafide-dev/scriptorium',
     path: '',
     group: 'developers',
+    icon: 'branding/icon.svg',
     status: 'building',
     card:
       "A Rust library and command-line tool that reads a Bible file in USFM, USX, OSIS, Zefania or SWORD and gives back the same books, chapters and verses, as JSON or plain text.",
@@ -99,11 +108,13 @@ export const projects = [
   },
 ];
 
-// The groups of cards on the welcome page, in order: what a visitor came for.
+// The groups of cards on the welcome page, in order: what a visitor came for. The
+// first has no name: ChurchKit stands by itself, as one wide card, because it is for
+// many things.
 export const groups = [
-  { key: 'week', name: "For the church's week" },
+  { key: 'kit', name: '' },
+  { key: 'congregation', name: 'For your congregation' },
   { key: 'service', name: 'For the service' },
-  { key: 'scripture', name: 'For studying Scripture' },
   { key: 'developers', name: 'For developers' },
 ];
 

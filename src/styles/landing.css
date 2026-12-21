@@ -33,15 +33,23 @@ html { scroll-behavior: smooth; }
 .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.4rem; }
 .card { display: flex; flex-direction: column; padding: 1.5rem 1.6rem 1.2rem; border: 1px solid var(--line); border-radius: 3px; background: var(--panel); }
 .card:hover, .card:focus-within { border-color: #3a382f; }
-.card h3 { font-weight: 300; font-size: clamp(1.9rem, 5vw, 2.3rem); line-height: 1.1; margin: 0 0 0.7rem; }
+.card .head { display: flex; align-items: center; gap: 1.1rem; margin-bottom: 0.9rem; }
+/* A project's own mark. Each is drawn on its own ground, so it gets a plain frame. */
+.card .icon { flex: none; width: 3.25rem; height: 3.25rem; border-radius: 0.6rem; border: 1px solid var(--line); background: var(--black); padding: 0; object-fit: contain; }
+.card h3 { font-weight: 300; font-size: clamp(1.9rem, 5vw, 2.3rem); line-height: 1.1; margin: 0; }
+/* ChurchKit, by itself above the groups: one wide card. */
+.set.lead .cards { display: block; }
+.set.lead .card { padding: 2rem 2.2rem 1.6rem; border-color: #3a382f; }
+.set.lead .card h3 { font-size: clamp(2.3rem, 6vw, 3rem); }
+.set.lead .card .what { font-size: 1.08rem; max-width: 46rem; }
 .card h3 a { color: var(--bone); text-decoration: none; }
 .card h3 a:hover, .card h3 a:focus-visible { color: var(--gold); }
 .card .what { font-family: var(--body); font-size: 0.98rem; line-height: 1.65; color: var(--text); margin: 0 0 1.1rem; }
 .card .actions { margin-top: auto; }
 /* A lone card does not stretch across the page. */
-.cards > .card:only-child { max-width: 30.3rem; }
+.set:not(.lead) .cards > .card:only-child { max-width: 30.3rem; }
 
-.status { display: flex; align-items: center; gap: 0.5rem; font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.9rem; }
+.status { display: flex; align-items: center; gap: 0.5rem; font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.45rem; }
 .status::before { content: ""; width: 0.45rem; height: 0.45rem; border-radius: 50%; border: 1px solid var(--muted); }
 .status.available { color: var(--bone); }
 .status.available::before { background: var(--gold); border-color: var(--gold); }
