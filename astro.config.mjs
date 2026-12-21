@@ -9,6 +9,8 @@ import { findRefs } from './src/lib/scripture.js';
 //   a link to a guide of any project on the site  ->  that guide's page
 //   a link to a project's README                  ->  that project's front page
 //   a link to anything else in the repository     ->  that file on GitHub
+//   a picture written as HTML (<img src="docs/images/banner.png">)  ->  that file on
+//   GitHub. A picture written as Markdown is found by Astro in the copy in projects/.
 //
 // Two projects can share a repository (the Sermon Indexer ships inside ChurchKit), so a
 // link is first worked out as a path from the top of the repository, and then matched
@@ -51,6 +53,13 @@ function repoLinks() {
         const path = tidy(folder + target);
         const page = pageFor(project.repo, path);
         node.properties.href = page ? page + hash : `https://github.com/${project.repo}/blob/main/${path}${hash}`;
+      }
+      // HTML written in the Markdown is still text here, so its pictures are found in it.
+      if (node.type === 'raw' && typeof node.value === 'string') {
+        node.value = node.value.replace(/(<img\b[^>]*?\ssrc=")([^"]+)(")/gi, (all, before, src, after) =>
+          /^([a-z][a-z0-9+.-]*:|\/)/i.test(src)
+            ? all
+            : `${before}https://raw.githubusercontent.com/${project.repo}/main/${tidy(folder + src)}${after}`);
       }
       node.children?.forEach(walk);
     };

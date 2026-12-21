@@ -100,7 +100,7 @@ a.hx { color: var(--gold); text-decoration: none; font-weight: 400; opacity: 0; 
 .guides em { display: block; font-style: normal; color: var(--muted); font-size: 0.95rem; line-height: 1.5; margin-top: 0.15rem; }
 .guides a:hover b { color: var(--gold); }
 
-/* The welcome page */
+/* The Documentation page */
 .welcome { display: flex; align-items: center; gap: 1.6rem; margin-bottom: 2rem; }
 .welcome .mark { width: clamp(4.5rem, 14vw, 6.5rem); flex: none; }
 .welcome .name { font-family: var(--serif); font-weight: 300; font-size: clamp(1.6rem, 5vw, 2.6rem); line-height: 1; letter-spacing: 0.36em; text-transform: uppercase; color: var(--bone); margin: 0; }
@@ -115,6 +115,9 @@ a.hx { color: var(--gold); text-decoration: none; font-weight: 400; opacity: 0; 
 .cards .actions { display: flex; flex-wrap: wrap; gap: 0.2rem 1.8rem; margin-top: 0.9rem; }
 .cards .actions .link:first-child { color: var(--gold); }
 .cards .actions .link:first-child:hover { color: var(--bone); }
+
+.cards .state { font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.6rem; }
+.prose img { max-width: 100%; height: auto; border-radius: 3px; }
 
 /* Search results, shown in the page's place */
 .results .count { color: var(--muted); margin: 0 0 1.5rem; }

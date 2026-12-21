@@ -1,0 +1,70 @@
+/* The welcome page. Colours, the mark and the name are in site.css. */
+:root {
+  --text: #d6d2c8;
+  --line: #24231f;
+  --panel: #0f0f0e;
+  --body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+html { scroll-behavior: smooth; }
+
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; padding: 1rem 1.5rem; border-bottom: 1px solid var(--line); }
+.bar .brand { display: flex; align-items: center; gap: 0.9rem; color: var(--bone); text-decoration: none; font-weight: 300; font-size: 1.05rem; letter-spacing: 0.36em; text-transform: uppercase; }
+.bar .brand .mark { width: 2.2rem; }
+.bar nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.8rem; }
+.bar nav a { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); text-decoration: none; padding: 0.3rem 0; }
+.bar nav a:hover, .bar nav a:focus-visible { color: var(--gold); }
+
+.land { max-width: 62rem; margin: 0 auto; padding: 0 1.5rem 4rem; }
+.land .hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding: clamp(3rem, 9vh, 5.5rem) 0 clamp(2.5rem, 7vh, 4rem); }
+.land .hero .soon { margin-bottom: 1.4rem; }
+.land .about { max-width: 34rem; margin: 0; font-family: var(--body); font-size: 1.05rem; line-height: 1.7; color: var(--text); }
+
+.label { font-family: var(--mono); font-weight: 400; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin: 0 0 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.2rem 1.8rem; margin: 0; }
+.actions .link:first-child { color: var(--gold); }
+.actions .link:first-child:hover { color: var(--bone); }
+
+.confess { max-width: 40rem; margin: 0 auto; padding: 1.6rem 1.8rem 1.3rem; border: 1px solid var(--line); border-left: 2px solid var(--gold); border-radius: 3px; background: var(--panel); }
+.confess p { font-family: var(--body); font-size: 1rem; line-height: 1.7; color: var(--text); margin: 0 0 0.9rem; }
+.confess .actions { margin: 0; }
+
+.set { margin-top: clamp(3rem, 8vh, 4.5rem); scroll-margin-top: 1.5rem; }
+.set > .label { padding-bottom: 0.9rem; border-bottom: 1px solid var(--line); margin-bottom: 1.4rem; }
+.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.4rem; }
+.card { display: flex; flex-direction: column; padding: 1.5rem 1.6rem 1.2rem; border: 1px solid var(--line); border-radius: 3px; background: var(--panel); }
+.card:hover, .card:focus-within { border-color: #3a382f; }
+.card h3 { font-weight: 300; font-size: clamp(1.9rem, 5vw, 2.3rem); line-height: 1.1; margin: 0 0 0.7rem; }
+.card h3 a { color: var(--bone); text-decoration: none; }
+.card h3 a:hover, .card h3 a:focus-visible { color: var(--gold); }
+.card .what { font-family: var(--body); font-size: 0.98rem; line-height: 1.65; color: var(--text); margin: 0 0 1.1rem; }
+.card .actions { margin-top: auto; }
+/* A lone card does not stretch across the page. */
+.cards > .card:only-child { max-width: 30.3rem; }
+
+.status { display: flex; align-items: center; gap: 0.5rem; font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.9rem; }
+.status::before { content: ""; width: 0.45rem; height: 0.45rem; border-radius: 50%; border: 1px solid var(--muted); }
+.status.available { color: var(--bone); }
+.status.available::before { background: var(--gold); border-color: var(--gold); }
+.status.early::before { border-color: var(--gold); background: linear-gradient(to right, var(--gold) 50%, transparent 50%); }
+
+/* Smaller libraries under "For developers" */
+.also { list-style: none; margin: 1.4rem 0 0; padding: 0; border-top: 1px solid var(--line); font-family: var(--body); font-size: 0.95rem; line-height: 1.6; }
+.also li { display: flex; flex-wrap: wrap; gap: 0.1rem 1.2rem; padding: 0.8rem 0; border-bottom: 1px solid var(--line); color: var(--muted); }
+.also a { flex: none; width: 6rem; font-family: var(--serif); font-size: 1.3rem; line-height: 1.2; color: var(--bone); text-decoration: none; }
+.also a:hover, .also a:focus-visible { color: var(--gold); }
+.also span { flex: 1 1 16rem; }
+
+.end { border-top: 1px solid var(--line); padding: 2.2rem 1.5rem 3rem; display: flex; flex-direction: column; align-items: center; gap: 0.8rem; text-align: center; }
+.end p { margin: 0; font-family: var(--body); font-size: 0.92rem; color: var(--muted); }
+.end .actions { justify-content: center; }
+.end .actions .link:first-child { color: var(--muted); }
+.end .actions .link:first-child:hover { color: var(--gold); }
+
+a:focus-visible { outline: 1px solid var(--gold); outline-offset: 0.3rem; }
+
+@media (max-width: 40rem) {
+  .bar { justify-content: center; }
+  .bar nav { justify-content: center; }
+  .card { padding: 1.3rem 1.2rem 1rem; }
+  .confess { padding: 1.3rem 1.2rem 1.1rem; }
+}

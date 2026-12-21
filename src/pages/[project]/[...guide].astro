@@ -10,7 +10,7 @@ const inRepo = (project, file) => `https://github.com/${project.repo}/blob/main/
 // A project's front page (/church-kit/), which is its README, and one page per guide.
 export async function getStaticPaths() {
   // Addresses the site's own pages and files take, which no project may have as its slug.
-  const RESERVED = ['what-we-confess', 'creeds-and-confessions', 'bible', 'pagefind'];
+  const RESERVED = ['what-we-confess', 'creeds-and-confessions', 'documentation', 'bible', 'pagefind'];
   const paths = [];
   for (const project of projects) {
     if (RESERVED.includes(project.slug)) {

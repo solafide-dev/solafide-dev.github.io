@@ -1,0 +1,49 @@
+---
+import Docs from '../layouts/Docs.astro';
+import { projects, statuses } from '../data/projects.js';
+import { guidesFor } from '../lib/guides.js';
+
+// Every project's documentation, in the frame every guide has: the way in from the
+// welcome page for someone who wants to read rather than look around.
+const listed = await Promise.all(
+  projects.map(async (project) => {
+    const guides = await guidesFor(project);
+    const start = guides.find((g) => g.name === project.start);
+    return { project, guides, start };
+  }),
+);
+---
+<Docs title="Documentation · Sola Fide" description="The guides for every Sola Fide project, written for people and for the AI agents that help them.">
+  <h1 class="title">Documentation</h1>
+  <div class="prose">
+    <p class="lede">
+      Each project's own page says what it is, who it is for and where to begin. Its
+      guides are written for people and for the AI agents that help them.
+    </p>
+  </div>
+
+  <ul class="cards">
+    {listed.map(({ project, guides, start }) => (
+      <li class="project-card">
+        <h3><a href={`/${project.slug}/`}>{project.name}</a></h3>
+        <p class="state">{statuses[project.status]}</p>
+        <p>{project.card}</p>
+        <p class="actions">
+          {start && <a class="link" href={`/${project.slug}/${start.name}/`}>{start.title}</a>}
+          <a class="link" href={`/${project.slug}/`}>Overview</a>
+          {guides.length > 1 && <a class="link" href={`/${project.slug}/#the-documentation`}>All {guides.length} guides</a>}
+          {guides.length === 1 && <a class="link" href={`/${project.slug}/${guides[0].name}/`}>{guides[0].title}</a>}
+        </p>
+      </li>
+    ))}
+  </ul>
+
+  <h2 class="group">Finding your way</h2>
+  <div class="prose">
+    <ul>
+      <li><strong>The list beside this page</strong> holds What We Confess, every project and every guide. Choose a heading to open it.</li>
+      <li><strong>The search box</strong> above the list searches every guide of every project, What We Confess, and the creeds and confessions. Press <code>/</code> to jump to it.</li>
+      <li>The code, and the place to report a problem, is at <a href="https://github.com/solafide-dev">github.com/solafide-dev</a>.</li>
+    </ul>
+  </div>
+</Docs>

@@ -1,71 +1,91 @@
 ---
-import Docs from '../layouts/Docs.astro';
+import Base from '../layouts/Base.astro';
 import Mark from '../components/Mark.astro';
-import { projects } from '../data/projects.js';
-import { guidesFor } from '../lib/guides.js';
+import { projects, groups, statuses, libraries } from '../data/projects.js';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/600.css';
+import '../styles/landing.css';
 
-// The welcome page: what Sola Fide is and what is on this site, in the same frame as
-// every other page, so the list of projects and guides is beside it from the start.
-const listed = await Promise.all(
-  projects.map(async (project) => {
-    const guides = await guidesFor(project);
-    const start = guides.find((g) => g.name === project.start) ?? guides[0];
-    return { project, guides, start };
-  }),
-);
+// The welcome page: who Sola Fide is and what it makes, for someone who is only
+// curious. It has a layout of its own, with no list of guides beside it; the guides are
+// behind "Documentation" (src/pages/documentation.astro). Each project in
+// src/data/projects.js is a card, under the group it names there.
+const shown = groups
+  .map((group) => ({ ...group, projects: projects.filter((p) => p.group === group.key) }))
+  .filter((group) => group.projects.length);
 ---
-<Docs title="Sola Fide · Free software for churches" description="Free, open source software for churches, with plain guides written for people and for the AI agents that help them.">
-  <header class="welcome">
-    <Mark />
-    <div>
-      <h1 class="name">Sola Fide</h1>
-      <p class="soon">Free software for churches.</p>
-    </div>
+<Base title="Sola Fide · Free software for churches" description="Free, open source software for churches: tools for the week's work around a sermon, for the service itself, and for studying Scripture.">
+  <header class="bar">
+    <a class="brand" href="/"><Mark /><span>Sola Fide</span></a>
+    <nav aria-label="This site">
+      <a href="#projects">Projects</a>
+      <a href="/what-we-confess/">What We Confess</a>
+      <a href="/documentation/">Documentation</a>
+      <a href="https://github.com/solafide-dev">GitHub</a>
+    </nav>
   </header>
 
-  <div class="prose">
-    <p class="lede">
-      Open source tools a church can own and run at no cost, each with plain guides
-      written for people and for the AI agents that help them.
-    </p>
-    <p>
-      Everything here is free to use and free to change. A church keeps its own copy,
-      its own data and its own accounts, and nothing depends on a service of ours.
-    </p>
-  </div>
+  <main class="land">
+    <section class="hero">
+      <Mark />
+      <h1 class="name">Sola Fide</h1>
+      <hr class="rule">
+      <p class="soon">Free software for churches.</p>
+      <p class="about">
+        Open source tools a church can own and run at no cost. A church keeps its own
+        copy, its own data and its own accounts, and nothing depends on a service of ours.
+      </p>
+    </section>
 
-  <h2 class="group">What we confess</h2>
-  <div class="prose">
-    <p>
-      What the people who make these tools believe, which churches they are made for, and
-      where AI belongs in the work of a church are set out in <a href="/what-we-confess/">What We Confess</a>.
-      The historic creeds it names can be read under <a href="/creeds-and-confessions/">Creeds and confessions</a>,
-      where each of the confessions it names is introduced, with a link to read it.
+    <section class="confess" aria-labelledby="confess">
+      <h2 class="label" id="confess">What we confess</h2>
+      <p>
+        What the people who make these tools believe, which churches they are made for,
+        and where AI belongs in the work of a church.
+      </p>
+      <p class="actions">
+        <a class="link" href="/what-we-confess/">Read What We Confess</a>
+        <a class="link" href="/creeds-and-confessions/">Creeds and confessions</a>
+      </p>
+    </section>
+
+    <section id="projects" aria-label="Projects">
+      {shown.map((group) => (
+        <section class="set">
+          <h2 class="label">{group.name}</h2>
+          <ul class="cards">
+            {group.projects.map((p) => (
+              <li class="card">
+                <p class={`status ${p.status}`}>{statuses[p.status]}</p>
+                <h3><a href={`/${p.slug}/`}>{p.name}</a></h3>
+                <p class="what">{p.card}</p>
+                <p class="actions">
+                  <a class="link" href={`/${p.slug}/`}>About {p.name}</a>
+                  {(p.links ?? []).map((l) => <a class="link" href={l.href}>{l.label}</a>)}
+                  <a class="link" href={`https://github.com/${p.repo}${p.path ? `/tree/main/${p.path}` : ''}`}>Code</a>
+                </p>
+              </li>
+            ))}
+          </ul>
+          {group.key === 'developers' && (
+            <ul class="also">
+              {libraries.map((l) => (
+                <li><a href={l.href}>{l.name}</a><span>{l.about}</span></li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))}
+    </section>
+  </main>
+
+  <footer class="end">
+    <p>Everything here is free to use and free to change, under the MIT licence.</p>
+    <p class="actions">
+      <a class="link" href="/documentation/">Documentation</a>
+      <a class="link" href="/what-we-confess/">What We Confess</a>
+      <a class="link" href="https://github.com/solafide-dev">GitHub</a>
     </p>
-  </div>
-
-  <h2 class="group">What is here</h2>
-  <ul class="cards">
-    {listed.map(({ project, guides, start }) => (
-      <li class="project-card">
-        <h3><a href={`/${project.slug}/`}>{project.name}</a></h3>
-        <p>{project.summary}</p>
-        <p class="actions">
-          {start && <a class="link" href={`/${project.slug}/${start.name}/`}>{start.title}</a>}
-          <a class="link" href={`/${project.slug}/`}>Overview</a>
-          <a class="link" href={`/${project.slug}/#the-documentation`}>All {guides.length} guides</a>
-        </p>
-      </li>
-    ))}
-  </ul>
-
-  <h2 class="group">Finding your way</h2>
-  <div class="prose">
-    <ul>
-      <li><strong>The list beside this page</strong> holds What We Confess, every project and every guide. Choose a heading to open it.</li>
-      <li><strong>The search box</strong> above the list searches every guide of every project, What We Confess, and the creeds and confessions. Press <code>/</code> to jump to it.</li>
-      <li><strong>Each project's Overview</strong> says who it is for and where to begin.</li>
-      <li>The code, and the place to report a problem, is at <a href="https://github.com/solafide-dev">github.com/solafide-dev</a>.</li>
-    </ul>
-  </div>
-</Docs>
+  </footer>
+</Base>
