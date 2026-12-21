@@ -70,17 +70,18 @@ export const projects = [
       "A free tool that listens to live audio, transcribes it locally, and triggers actions from what is spoken, beginning with Bible references named during a sermon.",
   },
   {
-    slug: 'study',
+    // Not 'study': GitHub gives solafide.dev/study/ to the Study repository's own
+    // site, which sends it on to study.solafide.dev, so a page there is never seen.
+    slug: 'about-study',
     name: 'Study',
     repo: 'solafide-dev/study',
     path: '',
     guides: false,
     group: 'scripture',
-    status: 'building',
+    status: 'early',
     card:
       "An interlinear study site: the Hebrew, Aramaic or Greek behind the English, each word's form and Strong's number, everywhere else it is used, and the verse in three translations. No accounts, no ads, no tracking.",
-    // When study.solafide.dev is live, add:
-    // links: [{ label: 'Open Study', href: 'https://study.solafide.dev' }],
+    links: [{ label: 'Open Study', href: 'https://study.solafide.dev' }],
     summary:
       "A free interlinear study tool for the Bible, built from public-domain and open data: the Hebrew, Aramaic or Greek behind the English, word by word.",
   },
