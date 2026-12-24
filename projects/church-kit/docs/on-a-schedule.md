@@ -5,12 +5,15 @@ by itself:** there is no timer in it, and the workflow that comes with it only p
 the website when something is pushed. What starts the work is the church's choice, and
 this page has the ways we know.
 
-Whatever starts it, it runs the same commands:
+Whatever starts it, it runs the same command:
 
 ```sh
 uv run kit go --start     # look for new sermons, then do every step a program can do
-uv run kit next           # what is left, and for whom
 ```
+
+A schedule with nobody reading what it prints runs that and no more. `uv run kit next` (what
+is left, and for whom) is for whoever will ask the person: it puts a question that has changed
+anew, and counts it as asked.
 
 ## What a timer can and cannot do
 
@@ -175,5 +178,8 @@ the fallback. The first step is then the same either way: take the recording in.
   pause for weeks.
 - **A run is safe to repeat.** A step that is done is not done again, and an import adds
   only what is new.
-- **Two runs at once are not safe.** Do not start a second while the first is working on
-  the same folder.
+- **Two runs at once are safe** in the same folder on one machine: a step that one is doing,
+  the other leaves to it, says so, and goes on with the rest. Two machines do not know of
+  each other: let one of them do the posting.
+- **A question asked by a scheduled run is about what was there then.** If something changes
+  before the answer, `uv run kit next` puts it anew.

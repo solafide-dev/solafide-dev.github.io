@@ -48,6 +48,13 @@ The kit checks what you give and refuses what does not fit, in plain words
 that is more than a word or a line (a list of topics, the sections, the bounds) is
 written as JSON inside single quotes, as in the last line above.
 
+**What was made from it is made again.** On a sermon still going through its flow, a new
+title means a new slide, and a new video after it. The kit says which steps are to be done
+again, and `uv run kit go` does those that are code. If someone had already said yes, they
+are asked again. For a sermon that has finished its flow, the kit says what still shows the
+old words and the command that makes each again, and does nothing by itself
+([Flows](flows.md#when-something-changes)).
+
 Three things a correction does not do:
 
 - **It does not change the sermon's id.** The id is the last part of the sermon's
@@ -55,7 +62,7 @@ Three things a correction does not do:
   the title or the date is corrected. Links to the page keep working.
 - **It does not change what is already posted.** A title corrected here is still the old
   title on YouTube, in the podcast and on Facebook. Correct it there too, by hand or by
-  asking the agent that posts.
+  asking the agent that posts. The kit says which places have the old one.
 - **It does not publish itself.** See "Send the correction" below.
 
 ## Hand a piece back to the tools
@@ -362,9 +369,11 @@ Set it before the recording is cut, and the cut follows it. Once a recording has
 cut, the bounds are gone, because the recording is now the sermon and every time in the
 transcript has moved with it.
 
-To trim a cut recording further, set bounds again, measured on the cut recording, and do
-the cutting step again. That cannot bring back what was cut away. Getting that back needs
-the original recording put through the flow again.
+So bounds set on a cut recording are refused, and the kit says what to do instead. To trim it
+further, set them measured on the cut recording, with `--further`, and do the cutting step
+again. That cannot bring back what was cut away. Getting that back needs the whole recording
+again: the kit lists the commands that take off what was cut and put the whole recording
+through the flow afresh.
 
 ## Topics
 
