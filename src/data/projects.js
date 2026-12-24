@@ -31,9 +31,9 @@ export const projects = [
     group: 'kit',
     status: 'available',
     card:
-      "A kit a church copies and owns, made so that an AI agent, or a person, can do a church's recurring work the same way every time. It begins with the sermon: level the recording, transcribe it, summarize it, make a slide and a video, post it, and keep the data that other tools are built from.",
+      "A kit a church copies and owns, made so that an AI agent, or a person, can do a church's recurring work the same way every time. It begins with the sermon: level the recording, transcribe it, summarize it, make a slide and a video, post it, and keep the data that other tools are built from. From an order of service it makes the bulletin and the slides for the screen.",
     summary:
-      "A free kit that lets an AI agent do the work around a church's ministry the same way every week, beginning with the sermon: level it, transcribe it, summarize it, make a slide and a video, post it, and keep the data a sermon website is built from. Every outside system the work reaches has a described way in. Just as usable by hand. It was called Sermon Kit until version 0.5.",
+      "A free kit that lets an AI agent do the work around a church's ministry the same way every week, beginning with the sermon: level it, transcribe it, summarize it, make a slide and a video, post it, and keep the data a sermon website is built from. It also makes a bulletin and a presentation from an order of service. Every outside system the work reaches has a described way in. Just as usable by hand. It was called Sermon Kit until version 0.5.",
   },
   {
     slug: 'sermon-indexer',
