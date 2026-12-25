@@ -102,10 +102,10 @@ export const projects = [
     icon: 'branding/icon.svg',
     status: 'early',
     card:
-      "A Rust library and command-line tool that reads a Bible file in USFM, USX, OSIS, Zefania or SWORD and gives back the same books, chapters and verses, as JSON or plain text.",
+      "A Rust library and command-line tool that reads a Bible file in USFM, USX, OSIS, Zefania or SWORD and gives back the same books, chapters and verses, as JSON or plain text. The Berean Standard Bible is built in.",
     links: [{ label: 'Download', href: 'https://github.com/solafide-dev/scriptorium/releases' }],
     summary:
-      "A free Rust library and command-line tool that reads Bible files in USFM, USX, OSIS, Zefania and SWORD into one model, as JSON or plain text.",
+      "A free Rust library and command-line tool that reads Bible files in USFM, USX, OSIS, Zefania and SWORD into one model, as JSON or plain text, with the Berean Standard Bible built in.",
   },
 ];
 
