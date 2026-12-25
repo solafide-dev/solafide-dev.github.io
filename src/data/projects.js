@@ -70,9 +70,9 @@ export const projects = [
     path: '',
     group: 'service',
     icon: 'branding/icon.svg',
-    status: 'building',
+    status: 'early',
     card:
-      "Listens to live audio, writes down the words on the church's own computer, and acts on what is spoken: a Bible passage being named, or a phrase you choose, can call a web address or run a program. It has a window, a command line and guides. No release to download yet.",
+      "Listens to live audio, writes down the words on the church's own computer, and acts on what is spoken: a Bible passage being named, or a phrase you choose, can call a web address or run a program. It has a window, a command line and guides. The first pre-release, with installers for Windows, macOS and Linux, is out.",
     summary:
       "A free program that listens to live audio, transcribes it locally, and triggers actions from what is spoken, such as Bible passages named during a sermon and phrases of your own.",
   },
