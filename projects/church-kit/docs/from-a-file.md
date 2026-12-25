@@ -6,7 +6,7 @@ A file is all there is: a sound desk's recording, a phone's, a video someone sen
 has written down its title, who preached it or what it was preached from. The kit works
 those out from the sermon itself. The recording is levelled and transcribed; the reader
 writes a title from what was preached, finds the passage, writes a summary and tags the
-topics; a slide, a video and subtitles are made; the words for each post are written;
+topics; a card, a video and subtitles are made; the words for each post are written;
 someone from the church says yes; and the sermon goes up on YouTube and the podcast, and
 onto the church's sermon website.
 
@@ -21,17 +21,17 @@ speaker more often than not; this one expects nothing but the file.
 
 | Step | What it does | Who |
 | --- | --- | --- |
-| `take-in` | Begins the sermon's record from the file, and keeps a copy of it. | A person hands it over |
+| `take-in` | Begins the sermon with the file, and keeps a copy of it. | A person hands it over |
 | `level` | Brings the sound to a steady, standard loudness. | Code |
 | `transcribe` | Turns the recording into a transcript of timed sentences. | Code |
 | `read` | Reads the transcript: writes a title, finds the passage, writes a summary and tags the topics. | The agent |
-| `slide` | Draws the sermon's picture from its title, passage and date. | Code |
+| `slide` | Makes the sermon's card: the picture that stands for it. | The agent, or code from the church's own design |
 | `subtitles` | Writes a subtitle file from the transcript. | Code |
-| `video` | Makes a video of the slide over the audio. A recording that is already a video is used as it is. | Code |
+| `video` | Makes a video of the card over the audio. A recording that is already a video is used as it is. | Code |
 | `posts` | Writes the title and words for YouTube and the podcast. | The agent |
-| `approve` | **A pause.** Someone from the church looks at the title, the passage, the summary, the slide and the posts. | A person |
+| `approve` | **A pause.** Someone from the church looks at the title, the passage, the summary, the card and the posts. | A person |
 | `youtube`, `spotify` | Posts to each place, and brings back the link. | The agent |
-| `publish` | Sends the sermon's data to the church's repository, which rebuilds the website. | Code |
+| `publish` | Saves the church's work, and the website shows the sermon some minutes later. | Code |
 
 Nothing is posted until the pause has been passed. Every detail the reader worked out is
 shown there, and anything wrong is put right before it goes out.
@@ -49,7 +49,7 @@ shown there, and anything wrong is put right before it goes out.
 ### A sermon with no speaker
 
 A sermon can have no speaker: nobody knows who it was, or the church would rather not
-name one. Then nothing names anyone. The slide shows the title, the passage and the date;
+name one. Then nothing names anyone. The card shows the title, the passage and the date;
 the summary and the posts talk about what was preached, never "by" nobody; the website
 leaves the name out, and shows no Speakers page while no sermon has one.
 
@@ -69,8 +69,7 @@ A name given with `--speaker` is used instead. To put a name right later:
 - **The church's copy of the kit,** set up: [Start here](start.md) with an agent, or
   [Set up by yourself](by-yourself.md).
 - **A machine that does the work,** with `ffmpeg` installed, and room on its disk for a
-  copy of each recording. An hour of preaching takes about a minute to transcribe with a
-  graphics card, and from a quarter of an hour to an hour without one.
+  copy of each recording. A graphics card makes transcribing much quicker, and is not needed.
 - **An agent that can post,** signed in as the church in each place.
   [Posting to places](publishing.md) explains.
 
@@ -78,7 +77,7 @@ A name given with `--speaker` is used instead. To put a name right later:
 
 ```sh
 cp flows/examples/from-a-file.toml flows/from-a-file.toml
-uv sync --extra transcribe        # add --extra gpu on a machine with an NVIDIA card
+uv sync --extra transcribe --extra services      # add --extra gpu on a machine with an NVIDIA card
 ```
 
 **Make the flow fit.** Open `flows/from-a-file.toml`. The flow posts to YouTube and to
@@ -114,7 +113,7 @@ sees ([Posting to places](publishing.md)).
 so that it seems to show something it does not, is AI-generated or altered content, and
 YouTube asks about it at every upload. Say so once for the church, with
 `altered = true` in `config/youtube.toml`, or for one sermon, with
-`uv run kit set SERMON altered true`. The agent then answers YouTube's question and adds
+`uv run kit set SERMON ai_content true`. The agent then answers YouTube's question and adds
 a line to the description. A real recording needs nothing set.
 [Posting to places](publishing.md) has the details.
 
@@ -145,10 +144,10 @@ Then, in order, with `uv run kit go` between them:
 1. **The agent reads the transcript:** `uv run kit do latest read`. It writes the title
    here, and the sermon takes its proper name (its id is made from the date and the
    title).
-2. `uv run kit go` draws the slide and makes the video.
+2. **The agent makes the card:** `uv run kit do latest slide`. Then `uv run kit go` makes the video.
 3. **The agent writes the posts:** `uv run kit do latest posts`.
 4. **The pause.** The agent shows the person the title, the passage, the summary, the
-   slide (`data/pictures/<id>.jpg`) and each post's words; `uv run kit show latest`
+   card (`data/pictures/<id>.jpg`) and each post's words; `uv run kit show latest`
    lists them. A title or passage the person would change is put right with
    `uv run kit set latest title "..."`. When they say yes:
 
@@ -157,20 +156,18 @@ Then, in order, with `uv run kit go` between them:
    ```
 
 5. **The agent posts** to each place: `uv run kit do latest youtube`, then `spotify`.
-6. `uv run kit go` saves the data. A few minutes later the sermon's page is live.
+6. `uv run kit go` saves the work. A few minutes later the sermon's page is live.
 
 ## The first time
 
 Do the first one with the person watching, and post as unlisted first. Look at the
-slide before anything else: it is drawn in the church's colours from `church.toml`, and
-its words are always in a colour that can be read on them, but whether it looks like
+card before anything else: it is in the church's colours, from `design/design.toml`, and the
+kit checks that its words can be read, but whether it looks like
 the church is the church's call.
 
 ## Make it yours
 
-- **A different slide:** a background picture, a font or a logo in
-  `config/slide-plain.toml` ([Settings](settings.md)), or `slide-designed` for artwork
-  of its own each week.
+- **A different card:** the church's own design for it, new each week, or one that code fills every week ([The church's look](design-language.md)).
 - **The recording is a whole service:** set `whole_service = true` on the `read` step
   and add a `cut-recording` step, as in
   [A sermon video out of the live stream](from-a-live-stream.md).

@@ -4,7 +4,7 @@
 
 Someone hands over Sunday's recording. That is the only thing a person has to do, apart
 from saying yes before it goes out. The recording is levelled and transcribed; the
-sermon is summarized and tagged with topics; a slide, a video and subtitles are made;
+sermon is summarized and tagged with topics; a card, a video and subtitles are made;
 the words for each post are written; and the sermon goes up on YouTube, the podcast and
 Facebook, and onto the church's sermon website.
 
@@ -15,17 +15,17 @@ This is the example flow `weekly`. Its page, with a picture of every step, is
 
 | Step | What it does | Who |
 | --- | --- | --- |
-| `take-in` | Begins the sermon's record from the recording. | A person hands it over |
+| `take-in` | Begins the sermon with the recording. | A person hands it over |
 | `level` | Brings the sound to a steady, standard loudness. | Code |
 | `transcribe` | Turns the recording into a transcript of timed sentences. | Code |
 | `read` | Reads the transcript: a summary, topics, the passage, a tidy title. | The agent |
-| `slide` | Draws the sermon's picture from its title, passage, speaker and date. | Code |
+| `slide` | Makes the sermon's card: the picture that stands for it. | The agent, or code from the church's own design |
 | `subtitles` | Writes a subtitle file from the transcript. | Code |
-| `video` | Makes a video of the slide over the audio. A recording that is already a video is used as it is. | Code |
+| `video` | Makes a video of the card over the audio. A recording that is already a video is used as it is. | Code |
 | `posts` | Writes the title and words for each place. | The agent |
-| `approve` | **A pause.** Someone from the church looks at the title, the summary, the slide and the posts. | A person |
-| `youtube`, `podcast`, `facebook` | Posts to each place, and brings back the link. | The agent |
-| `publish` | Sends the sermon's data to GitHub, which rebuilds the website. | Code |
+| `approve` | **A pause.** Someone from the church looks at the title, the summary, the card and the posts. | A person |
+| `youtube`, `spotify`, `facebook` | Posts to each place, and brings back the link. | The agent, or code where the way in is a program |
+| `publish` | Saves the church's work, and the website shows the sermon some minutes later. | Code |
 
 Levelling and transcribing run side by side, and nothing is posted until the pause has
 been passed.
@@ -35,12 +35,9 @@ been passed.
 - **The church's copy of the kit,** set up: [Start here](start.md) with an agent, or
   [Set up by yourself](by-yourself.md).
 - **A machine that does the work,** with `ffmpeg` installed. An agent's own computer, or
-  yours. An hour of preaching takes about a minute to transcribe with a graphics card,
-  and from a quarter of an hour to an hour without one.
-- **An agent that can post,** signed in as the church in each place. Posting is the one
-  part of this that a program in the kit does not do: the agent does it with its own
-  connections or browser. [Posting to places](publishing.md) explains, and has what we
-  found at each site.
+  yours. A graphics card makes transcribing much quicker, and is not needed.
+- **Something that can post:** an agent signed in as the church in each place, or, for Facebook, a program
+  with the church's own token. [Posting to places](publishing.md) explains.
 - **A way for the recording to reach the machine:** a shared folder, a message, a form.
   That is the church's to choose.
 
@@ -48,7 +45,7 @@ been passed.
 
 ```sh
 cp flows/examples/weekly.toml flows/weekly.toml
-uv sync --extra transcribe        # add --extra gpu on a machine with an NVIDIA card
+uv sync --extra transcribe --extra services      # add --extra gpu on a machine with an NVIDIA card
 ```
 
 **Make the flow fit.** Open `flows/weekly.toml`. If the church does not post to one of
@@ -59,7 +56,7 @@ step, and take it out of the list on the `posts` step:
 [steps.posts]
 tool = "write-posts"
 after = ["read"]
-with = { places = ["youtube", "podcast"] }
+with = { places = ["youtube", "spotify"] }
 ```
 
 **Give each tool what only the church can.** One small file for each, in `config/`:
@@ -83,8 +80,8 @@ trial the church sees, and what the agent learns there it writes in the place's 
 [Posting to places](publishing.md) goes through all of it.
 
 Other settings worth a look, all optional: preachers' names as a hint for transcription
-(`config/transcribe.toml`), the slide's background, font and logo
-(`config/slide-plain.toml`), and how the summary refers to the preacher
+(`config/transcribe.toml`), how the sermon's card looks
+([The church's look](design-language.md)), and how the summary refers to the preacher
 (`config/read-transcript.toml`). `uv run kit tool NAME` shows each tool's settings.
 
 **See what is still missing:**
@@ -117,13 +114,14 @@ Then, in order, with `uv run kit go` between them to let the programs run:
    agent writes its answer; the same command again saves it.
    [Working with an AI agent](ai-agents.md) shows this in full. If nobody gave a title,
    the reader writes one here, and the church sees it at the pause.
-2. `uv run kit go` draws the slide and makes the video.
+2. **The agent makes the card:** `uv run kit do latest slide`, with a picture for this sermon. A church that wants the same design
+   every week has code fill it instead ([below](#make-it-yours)). Then `uv run kit go` makes the video.
 3. **The agent writes the posts:** `uv run kit do latest posts`.
-4. **The pause.** The agent shows the person the title, the summary, the slide and each
-   post's words (`uv run kit show latest` lists them; the slide is
+4. **The pause.** The agent shows the person the title, the summary, the card and each
+   post's words (`uv run kit show latest` lists them; the card is
    `data/pictures/<id>.jpg`). A wrong title or speaker is put right with
-   `uv run kit set latest title "..."`; `uv run kit go` then makes the slide and the video
-   again, and you show them the new ones. When they say yes:
+   `uv run kit set latest title "..."`; the card and the video are then to be made
+   again (`uv run kit next`), `uv run kit next` says whether the words of the posts are to be written again too, and you show them the new ones. When they say yes:
 
    ```sh
    uv run kit pass latest approve --by "the pastor" --note "by email"
@@ -131,7 +129,8 @@ Then, in order, with `uv run kit go` between them to let the programs run:
 
 5. **The agent posts** to each place: `uv run kit do latest youtube`, and so on. Each job
    says exactly what to upload and what to hand back.
-6. `uv run kit go` pushes the data. A few minutes later the sermon's page is live.
+6. `uv run kit go` saves the work. A few minutes later the sermon's page is live, which
+   `uv run kit show latest` tells you.
 
 An agent working alone does all of this itself, and comes to a person only at the pause.
 
@@ -149,13 +148,12 @@ What to expect at each place is in [Posting to places](publishing.md).
 
 ## Make it yours
 
-- **A slide with its own artwork each week:** name `slide-designed` in the `slide` step
-  in place of `slide-plain`. It needs an agent that can make pictures, and the church's
-  own look (set-up's first step). It starts from that look, makes two slides for the
-  church to choose between at the pause, and writes down what is said about them, so
-  each week's slide is closer to what the church likes.
+- **A new card each week, or one design for every week:** `uv run kit design way card weekly` or `template`
+  ([The church's look](design-language.md#both-ways-for-every-item)). A new one, which is how it comes, needs an agent that
+  can make or find pictures. It starts from the church's look and writes down what is said about each, so that the next is closer to
+  what the church likes. With one design, code fills it, and nobody has to look at each.
 - **No agent for the thinking steps:** set `answered_by = "gemini"` in
-  `config/read-transcript.toml` and `config/write-posts.toml`, and `go` does them too
+  `config/read-transcript.toml` and `config/write-posts.toml`, and `uv run kit design way card template`, and `go` does them too
   ([Settings](settings.md)).
 - **The recording is the whole service:** add the steps that find and cut out the
   sermon. Set `whole_service = true` on the `read` step, so that it finds where the

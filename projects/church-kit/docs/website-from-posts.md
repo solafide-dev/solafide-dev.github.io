@@ -12,21 +12,20 @@ This is the example flow `website`. Its page, with a picture, is
 
 If you are not the person who posts the sermons, and want the website without
 disturbing how they are posted, read
-[Add it beside what your church already does](../products/sermon-index/docs/beside-what-you-have.md)
+[Add it beside what your church already does](../tools/make-website/docs/beside-what-you-have.md)
 first. It covers the same set-up from that side.
 
 ## What happens, and who does it
 
 | Step | What it does | Who |
 | --- | --- | --- |
-| `import` | Reads the podcast feed (or the YouTube playlist or channel) and begins a record for each sermon it finds: title, date, speaker, passage, picture, and where it plays. | Code |
+| `import` | Reads the podcast feed (or the YouTube playlist or channel) and begins a sermon for each it finds: title, date, speaker, passage, picture, and where it plays. | Code |
 | `fetch` | Downloads the recording into `work/` on the machine doing the work, so it can be transcribed. | Code |
 | `transcribe` | Turns it into a transcript of timed sentences. | Code |
 | `read` | Reads the transcript: a summary, topics, the passage, a tidy title. | The agent, or Gemini |
-| `publish` | Sends the data to GitHub, which rebuilds the website. | Code |
+| `publish` | Saves the church's work, and the website shows it some minutes later. | Code |
 
-The recordings are never put in the repository. The website plays each sermon from your
-podcast host or from YouTube.
+The website plays each sermon from your podcast host or from YouTube.
 
 ## What you need
 
@@ -35,8 +34,8 @@ podcast host or from YouTube.
   sermons.
 - **The church's copy of the kit,** set up: [Start here](start.md) with an agent, or
   [Set up by yourself](by-yourself.md).
-- **A machine to transcribe on.** Any computer works. With a graphics card an hour of
-  preaching takes about a minute; without one, from a quarter of an hour to an hour.
+- **A machine to transcribe on.** Any computer works. With a graphics card it is much
+  quicker. Do two or three sermons first, and see how long they take on yours.
 - **Something to read each transcript:** the agent you already use, or a free Gemini key
   ([Settings](settings.md), "Who answers a thinking step").
 
@@ -81,9 +80,9 @@ import_from = "https://www.youtube.com/playlist?list=..."   # or the channel: ht
 A channel brings in its videos and its past live streams. A playlist of sermons alone
 is better where the channel holds other things too.
 
-**Name the website** in `config/sermon-index.toml`: its `title`, its `url`, and where
+**Name the website** in `config/make-website.toml`: its `title`, its `url`, and where
 people follow your sermons (`listen_label`, `listen_url`). The website is the
-[Sermon Indexer](../products/sermon-index/README.md), which has guides of its own for
+[Sermon Indexer](../tools/make-website/README.md), which has guides of its own for
 making it look like your church and putting it online.
 
 ```sh
@@ -113,11 +112,12 @@ The agent then does each `read` step (`uv run kit do SERMON read`;
 Look at the result before anyone else does:
 
 ```sh
-uv run kit build --no-pagefind
+uv run kit make website --quick
 uv run python -m http.server -d dist 8000      # then open http://localhost:8000
 ```
 
-When it looks right, `uv run kit go` once more pushes it, and GitHub publishes the site.
+When it looks right, give the website its place (`uv run kit setup website`:
+[Putting it online](../tools/make-website/docs/online.md)), and `uv run kit go` once more saves what is done.
 
 ## The rest of the back catalogue
 
@@ -125,7 +125,7 @@ When it looks right, `uv run kit go` once more pushes it, and GitHub publishes t
 uv run kit start website               # every sermon in the feed, playlist or channel
 ```
 
-Every sermon now has a record, and as soon as that is pushed, each has a page with its
+Every sermon is now here, and as soon as that is saved (`uv run kit save "Every sermon"`), each has a page with its
 title, its date and its player. The transcripts and summaries then fill in, as many at a
 time as you like:
 
@@ -177,11 +177,10 @@ you posted it is worth doing as well, so the two agree.
 
 ## Make it yours
 
-- **Pictures for sermons that have none:** add a `slide-plain` step after `read`, as in
+- **Pictures for sermons that have none:** add a `make-card` step after `read`, as in
   [Fill the gaps](fill-the-gaps.md).
 - **Titles like "Sunday Service, June 14":** when the real title is on the video's
   thumbnail, set `title_from = "picture"` in `config/read-transcript.toml`.
-- **You push by hand:** delete the `publish` step, and commit and push the folder
-  yourself.
+- **You save by hand:** delete the `publish` step, and run `uv run kit save "..."` yourself.
 - **Taking over the posting too:** that is [Automate the whole week](automate-the-week.md).
   The sermons already here stay as they are.

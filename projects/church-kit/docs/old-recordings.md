@@ -3,7 +3,7 @@
 > "I have years of old recordings I want online."
 
 A folder of recordings on a disk, never posted anywhere. Each one becomes a sermon with
-a transcript, a summary and topics. It is levelled, gets a slide and a video, and is
+a transcript, a summary and topics. It is levelled, gets a card and a video, and is
 posted, so that the church's sermon website can play it and people can search all of it.
 
 This is the example flow `archive`. Its page, with a picture, is
@@ -16,19 +16,20 @@ If your old sermons are already on a podcast or YouTube, this is not the page: r
 
 | Step | What it does | Who |
 | --- | --- | --- |
-| `import` | Begins a record for each recording in the folder, reading the date, the title, and the speaker and passage where they are there, from each file's name. | Code |
+| `import` | Begins a sermon for each recording in the folder, reading the date, the title, and the speaker and passage where they are there, from each file's name. | Code |
 | `level` | Brings the sound to a steady, standard loudness. | Code |
 | `transcribe` | Turns the recording into a transcript of timed sentences. | Code |
 | `read` | Reads the transcript: a summary, topics, the passage, a tidy title. | The agent, or Gemini |
-| `slide` | Draws the sermon's picture. | Code |
-| `video` | Makes a video of the slide over the audio. | Code |
+| `slide` | Draws the sermon's card, the picture that stands for it. | Code |
+| `video` | Makes a video of the card over the audio. | Code |
 | `posts` | Writes the title and description for where it is posted. | The agent, or Gemini |
 | `post` | Posts it to YouTube and brings back the link. | The agent |
-| `publish` | Sends the data to GitHub, which rebuilds the website. | Code |
+| `publish` | Saves the church's work, and the website shows the sermon some minutes later. | Code |
 
-**Why it is posted somewhere.** The website does not store recordings; it plays each
-sermon from where the church posted it. An old recording that is only transcribed is on
-the website to be read, with no player; posting it gives its page the player. The example posts to YouTube, which is free and has no limit on how
+**Why it is posted somewhere.** The website plays each sermon from where the church posted it. An old recording that
+is only transcribed is on the website to be read; posting it gives its page a player. A church that has its sound
+files on a server of its own can say that instead, and needs to post nothing:
+`uv run kit set SERMON media '{"at": "our-server", "kind": "audio", "file_url": "https://media.example.org/2019-04-21.mp3"}'`. The example posts to YouTube, which is free and has no limit on how
 much a channel holds. Spotify works as well: give the `post` step `place = "spotify"`,
 and write for the place `"spotify"` in the `posts` step.
 
@@ -44,9 +45,9 @@ and write for the place `"spotify"` in the `posts` step.
   from the sound. A file with no date in its name is listed and left alone.
 - **The church's copy of the kit,** set up: [Start here](start.md) with an agent, or
   [Set up by yourself](by-yourself.md).
-- **`ffmpeg`, and time.** Each hour of preaching takes about a minute to transcribe with
-  a graphics card (a quarter of an hour to an hour without one), a few minutes to level,
-  and 10 to 40 minutes to make into a video.
+- **`ffmpeg`, and time.** Each hour of preaching takes a while to transcribe, much less with
+  a graphics card than without one, a few minutes to level, and 10 to 40 minutes to make into a
+  video. Do two or three first, and see how long they take on your machine.
 - **An agent that can post,** signed in as the church.
   [Posting to places](publishing.md) explains.
 
@@ -54,7 +55,7 @@ and write for the place `"spotify"` in the `posts` step.
 
 ```sh
 cp flows/examples/archive.toml flows/archive.toml
-uv sync --extra transcribe        # add --extra gpu on a machine with an NVIDIA card
+uv sync --extra transcribe --extra services      # add --extra gpu on a machine with an NVIDIA card
 ```
 
 **Tell the kit how the files are named.** Write the pattern with the words `{date}`,
@@ -101,14 +102,14 @@ uv run kit next
 
 - **`start`** lists what it took in, and any file it left alone because its name holds
   no date. Folders inside the folder are read too. Run it again for the next ten; a
-  recording that already has a record is not taken in twice.
-- **`go`** levels and transcribes, and after the reading, draws the slides and makes the
+  recording that was taken in before is not taken in twice.
+- **`go`** levels and transcribes, and after the reading, draws the cards and makes the
   videos.
 - **The agent** reads each transcript, writes each post, and posts. With
   `read-transcript` and `write-posts` set to Gemini, only the posting is left to the
   agent.
 
-**Do three first.** Look at the titles, the summaries and the slides with someone from
+**Do three first.** Look at the titles, the summaries and the cards with someone from
 the church before doing the rest. Then time one batch and work out how long the whole
 archive will take.
 

@@ -53,12 +53,12 @@ later needed what it gave, `uv run kit flows` says so.
 
 ### Say what your church insists on
 
-A tool asks for the least it can work with. A slide can be made from a title alone. If
+A tool asks for the least it can work with. A card can be made from a title alone. If
 yours should never go out without the passage, say so on the step:
 
 ```toml
 [steps.slide]
-tool = "slide-plain"
+tool = "make-card"
 needs = ["passage"]
 ```
 
@@ -86,7 +86,7 @@ Two tools can do one task in different ways. Change the name:
 
 ```toml
 [steps.slide]
-tool = "slide-designed"      # was "slide-plain"
+tool = "grab-frame"      # was "make-card"
 ```
 
 `uv run kit tasks` lists each task with the tools that do it, and `uv run kit tool NAME`
@@ -126,7 +126,7 @@ Everything that comes after the pause waits until someone runs
 public will see, at least until the church trusts the result. A flow can have several:
 one to check where a recording was cut, another before posting.
 
-If the title or the slide changes after the yes, the kit asks again. You do not need a
+If the title or the card changes after the yes, the kit asks again. You do not need a
 second pause for that.
 
 ### Leave a note
@@ -152,16 +152,16 @@ uv run kit plan sunday --from take-in --want summary video subtitles youtube web
 | --- | --- |
 | The name | What to call the flow. It is written to `flows/<name>.toml`. |
 | `--from` | How a sermon begins: `take-in`, `import-podcast`, `import-youtube`, `import-archive`, or `existing` for sermons already in the data. |
-| `--want` | What to end with. Pieces (`summary`, `picture`, `video`, `subtitles`, `transcript`), places (`youtube`, `podcast`, `facebook`), a tool's name, or `website`. |
-| `--use` | Where more than one tool can give a piece, the one to use: `--use slide-designed`. |
-| `--approve` | Add a pause for the church before anything is posted or pushed. |
+| `--want` | What to end with. Pieces (`summary`, `picture`, `video`, `subtitles`, `transcript`), places (`youtube`, `spotify`, `facebook`), a tool's name, or `website`. |
+| `--use` | Where more than one tool can give a piece, the one to use: `--use grab-frame`. |
+| `--approve` | Add a pause for the church before anything is posted or saved. |
 | `--print` | Print the draft and write nothing. |
 
 It prints what it chose and why:
 
 ```
-note: For the picture, slide-plain was chosen. It could also come from: grab-frame,
-slide-designed. To use another, add `--use NAME`. `uv run kit tool NAME` says what each
+note: For the picture, make-card was chosen. It could also come from: grab-frame.
+To use another, add `--use NAME`. `uv run kit tool NAME` says what each
 is best for.
 ```
 
@@ -176,7 +176,7 @@ church's own words.
   steps before it. If a step needs a picture and nothing before it gives one, the
   message names the step and lists the tools that could.
 - **Every tool is set up here:** programs installed, the church's settings filled in.
-- **What still has to be vouched for:** a trial post the church has seen, a push that
+- **What still has to be vouched for:** a trial post the church has seen, a save that
   works from this machine.
 
 Then try it on one sermon before trusting it with a year of them. For a flow that posts,
@@ -193,11 +193,12 @@ set the posting tool's `visibility` to `"unlisted"` or `"private"` for the trial
 
 Record the change, and why, in `agent/decisions.md`.
 
-## A sermon can change flows
+## A sermon can be on more than one flow
 
-`uv run kit join FLOW SERMON` moves a sermon to another flow, and what it already has
-comes with it. A church might take recordings in on one flow each week and run its old
-sermons through another.
+`uv run kit join FLOW SERMON` puts a sermon on a flow beside those it is on already, and what one has made the other
+need not. A church might take recordings in on one flow each week, and give old sermons what they lack by another.
+`uv run kit leave FLOW SERMON` takes it off again
+([Flows](flows.md#more-than-one-flow)).
 
 ## Begin a sermon before it is preached
 
@@ -209,7 +210,7 @@ Start the flow with `plan`, which needs only a date, and take the recording with
 tool = "plan"
 
 [steps.slide]
-tool = "slide-plain"
+tool = "make-card"
 
 [steps.recording]
 tool = "hand-over"
@@ -218,20 +219,20 @@ tool = "hand-over"
 tool = "transcribe"
 ```
 
-The slide is made when the title is known, and the transcript when the recording is handed
+The card is made when the title is known, and the transcript when the recording is handed
 over, in whichever order they come. [Early in the week](early-in-the-week.md) goes
 through a whole flow made this way.
 
 ## A flow for something else
 
-A flow need not be about sermons. `on = "service"` works on orders of service, and a church
-can have a type of its own ([Data types](data-types.md)).
+A flow need not be about sermons. `on = "service"` works on orders of service, `on = "song"` on songs, a church can
+have a type of its own ([Data types](data-types.md)), and `on = "church"` works on nothing but the day: a reminder, a rota
+([Flows](flows.md#a-flow-that-runs-for-the-church-as-a-whole)).
 
 ## When no tool does what you need
 
-A step can only name a tool that exists. If the church needs something the kit does not
-do, or needs it done its own way (posting through a particular service, a slide made
-with a particular program), make a tool of the church's own. It is a folder in
+Make it. If the church needs something done that no tool here does, or needs it done its own way (posting through
+a particular service, a card made with a particular program), write a tool of the church's own. It is a folder in
 `custom/tools/` with a small file that says which task it does, and a step names it with
 `custom-` in front. When the job is one the kit has no task for at all (filing the
 recording in the church's archive, emailing the preacher the transcript), the church
@@ -239,6 +240,6 @@ makes the task too. [Make your own](custom.md) shows how.
 
 ## Running it
 
-A flow says what is done, not when. Starting it is up to the church: an agent that
+Starting it is up to the church: an agent that
 checks for a recording, a person who runs one command on Sunday afternoon, or a timer.
 [Running it on a schedule](on-a-schedule.md) has the ways we know.

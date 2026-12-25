@@ -17,7 +17,7 @@ for what should reach a person when nobody is in the chat
 - **A mailbox the agent can send from and read,** its own or a church mailbox connected
   to it.
 - **Who is written to, and whose reply counts,** by role: "the pastor", "the church
-  mailbox". Their addresses go in the agent's own settings, never in the repository.
+  mailbox". Their addresses go in the agent's own settings.
 
 ## What to ask your agent to do
 
@@ -56,8 +56,8 @@ For the agent:
   (`uv run kit requests`).
 - **Silence is not a yes.** With no reply, nothing is posted. One reminder after the time
   agreed at set-up.
-- **Addresses in the repository.** It is public. Roles only, in `config/`, `agent/` and
-  every log.
+- **Addresses in the settings.** Roles only, in `config/`, `agent/` and every log: the kit's check refuses an address
+  there, and the agent keeps them itself.
 - **A verified address with the owner's whole authority.** Some agents' mailboxes give an
   address they trust every power the owner has. Do not verify an elder's address so they
   can ask for small things; write a rule in `config/requests.toml` instead.
@@ -76,6 +76,10 @@ The provider is `email`. Email between the agent and the church's people. It rea
 - **`notify.ask`:** Ask the church something and wait for the answer of the person who may give it. Hands back: What was answered, who answered, and when.
 - **`notify.requests`:** Take what the church's people ask for by email.
 
+**Sending what was made** (`delivery`). Taking something the kit made to where it is needed.
+
+- **`delivery.send`:** Email a file the kit made to those the church named.
+
 ### Ways in
 
 In the order they are preferred. The church chooses one, as `way` in `config/email.toml`, and may list others it has set up and checked as `fallback`.
@@ -89,6 +93,7 @@ In `config/email.toml`, beside `way` and `fallback`:
 
 | Setting | What it is | Unless the church says otherwise |
 | --- | --- | --- |
-| `to` | Who is written to, in words and by role: "the pastor", "the church mailbox". Never an address: the repository is public. | `""` |
+| `to` | Who is written to, in words and by role: "the pastor", "the church mailbox". Never an address: addresses stay in the agent's own settings. | `""` |
 | `answers_from` | Whose reply counts as the church's answer, in words and by role. Never an address. | `""` |
 | `subject` | How the subject line begins, so the church can find these emails. | `"Sermons"` |
+| `made_to` | Who is sent what the kit makes (a bulletin, a presentation), in words and by role: "the church office". Never an address. | `""` |

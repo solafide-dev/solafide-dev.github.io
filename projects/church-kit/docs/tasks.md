@@ -18,40 +18,58 @@ A sermon and an order of service are two [types of data](data-types.md). Each ha
 
 | Piece | Its name | Kept about | What it is | Where it is kept |
 | --- | --- | --- | --- | --- |
-| <a id="altered"></a>Altered or AI-made | `altered` | a sermon | True when the recording is AI-generated or altered: a voice, a face or a scene made or changed so that it seems real. A real sermon, recorded as it was preached, does not have it. Posting answers YouTube's question about altered or synthetic content from it. | In the sermon's record. |
-| <a id="bounds"></a>Where the sermon is | `bounds` | a sermon | Where the sermon starts and stops inside a longer recording, in seconds of the transcript. `of` is written by the kit alone. | In the sermon's record. |
-| <a id="bulletin"></a>Bulletin | `bulletin` | an order of service | The printed order of service, as a PDF ready to print. | On this machine only, in `work/service/`. Never in the repository. |
+| <a id="ai_content"></a>Altered or AI-made | `ai_content` | a sermon | True when the recording is AI-generated or altered: a voice, a face or a scene made or changed so that it seems real. A real sermon, recorded as it was preached, does not have it. Posting answers YouTube's question about altered or synthetic content from it. | In the sermon's record. |
+| <a id="also_at"></a>Also at | `also_at` | a saved order and an order of service | The other times the same order is used on the day, as 24-hour time. | In the sermon's record. |
+| <a id="apart"></a>Not the same song as | `apart` | a song | The songs a person has said are not this one, though they look like it, so that nobody is asked again. | In the sermon's record. |
+| <a id="arrangements"></a>Arrangements | `arrangements` | a song | The ways the church sings the song. With none, its parts are sung once each, as written. | In the sermon's record. |
+| <a id="authors"></a>Authors | `authors` | a song | Who wrote the song, each with what they did. `unknown` where the source names somebody and does not say what for. | In the sermon's record. |
+| <a id="bulletin"></a>Bulletin | `bulletin` | an order of service | The printed order of service, as a PDF ready to print. | On the working machine only, in `work/<sermon>/`. Never in the repository. |
+| <a id="ccli"></a>CCLI number | `ccli` | a song | The song's own CCLI number. The church's licence number is a setting of what prints it. | In the sermon's record. |
+| <a id="copies"></a>Copies | `copies` | a song | Where the song was read from, and its id there. Reading again finds the same song by it, and a tool that sends the song back knows which one it is. | In the sermon's record. |
+| <a id="copyright"></a>Copyright | `copyright` | a song | The copyright line as its owner words it, or "Public domain". | In the sermon's record. |
 | <a id="date"></a>Date | `date` | a sermon and an order of service | The day it was preached or held, in the church's time zone. | In the sermon's record. |
 | <a id="description"></a>Description | `description` | a sermon | The church's own words about the sermon, as it was posted. | In the sermon's record. |
-| <a id="duration"></a>Length | `duration` | a sermon | How long the sermon runs, in seconds. | In the sermon's record. |
-| <a id="filed"></a>Filed | `filed` | a sermon | When the original recording was moved into the folder for recordings that are done, in the church's storage. | In the sermon's record. |
-| <a id="lines"></a>Lines | `lines` | an order of service | The order of service: each line, in order. Only a line's label is required. What is not known is left out, never guessed. | On this machine only, in `work/service/`. Never in the repository. |
-| <a id="loudness"></a>Loudness | `loudness` | a sermon | The measured loudness of the recording, in LUFS. | In the sermon's record. |
-| <a id="name"></a>Name | `name` | an order of service | What a service is called, as the church words it: "Morning worship", "Christmas Eve hymn sing". | On this machine only, in `work/service/`. Never in the repository. |
-| <a id="notes"></a>Notes | `notes` | an order of service | Notes on the service for those who prepare it. Never printed or shown. | On this machine only, in `work/service/`. Never in the repository. |
+| <a id="filed"></a>Filed | `filed` | a sermon | When the original recording was moved into the folder for recordings that are done, in the church's storage. | In the work's file, `data/progress/`, while the work goes on. |
+| <a id="files"></a>Files | `files` | a song | Files that go with the song where it was read from: a chord chart, sheet music. The kit keeps their names, and not the files. | In the sermon's record. |
+| <a id="hymnals"></a>In hymnals | `hymnals` | a song | The hymnals the song is in, with its number in each. | In the sermon's record. |
+| <a id="language"></a>Language | `language` | a song | The language the song is in, as its short code, such as "en". | In the sermon's record. |
+| <a id="lines"></a>Lines | `lines` | a saved order and an order of service | The order of service: each line, in order. Only a line's label is required. What is not known is left out, never guessed. | In the sermon's record. |
+| <a id="links"></a>Links | `links` | a song | Addresses that go with the song: a recording to learn it from. | In the sermon's record. |
+| <a id="loudness"></a>Loudness | `loudness` | a sermon | The measured loudness of the recording, in LUFS. | In the work's file, `data/progress/`, while the work goes on. |
+| <a id="media"></a>Media | `media` | a sermon | Everywhere the recording exists: a livestream, an episode, the original in a folder. Each says how long the whole file is and where the sermon is in it. | In the sermon's record. |
+| <a id="name"></a>Name | `name` | a saved order and an order of service | What a service is called, as the church words it: "Morning worship", "Christmas Eve hymn sing". | In the sermon's record. |
+| <a id="notes"></a>Notes | `notes` | a saved order and an order of service and a song | Notes on the service for those who prepare it. Never printed or shown. | In the sermon's record. |
+| <a id="openlp"></a>File for OpenLP | `openlp` | a song | The song as a file in OpenLyrics, which OpenLP takes in. | On the working machine only, in `work/<sermon>/`. Never in the repository. |
+| <a id="other_titles"></a>Other titles | `other_titles` | a song | Other names the song goes by. | In the sermon's record. |
+| <a id="parts"></a>Parts | `parts` | a song | The words of the song, in parts, each written once. An arrangement says which are sung and in what order. | In the sermon's record. |
 | <a id="passage"></a>Passage | `passage` | a sermon | The Scripture passage the sermon is preached from. | In the sermon's record. |
-| <a id="passage_words"></a>Words of the passages | `passage_words` | an order of service | The words of the service's Scripture passages, by the passage as its line has it. They stand beside the lines, which stay as the church wrote them. | On this machine only, in `work/service/`. Never in the repository. |
+| <a id="passage_words"></a>Words of the passages | `passage_words` | an order of service | The words of the service's Scripture passages, by the passage as its line has it. They stand beside the lines, which stay as the church wrote them. | In the sermon's record. |
+| <a id="performers"></a>Performers | `performers` | a song | Who recorded or performs the song, which is not who wrote it. | In the sermon's record. |
 | <a id="picture"></a>Picture | `picture` | a sermon | The sermon's picture: a slide or a thumbnail. | In a file of its own in `data/`, which the record points to. |
-| <a id="place"></a>Place | `place` | an order of service | Where the service is held, when it is worth saying. | On this machine only, in `work/service/`. Never in the repository. |
-| <a id="places"></a>Places | `places` | a sermon | Where the sermon is posted: one entry for each place. | In the sermon's record. |
-| <a id="plays_at"></a>Somewhere to play it | `plays_at` | a sermon | True when at least one place can be played from: an audio address, or a YouTube id. | Nowhere: it is worked out from other pieces. |
-| <a id="presentation"></a>Presentation | `presentation` | an order of service | The slides shown during the service, as a PowerPoint file. | On this machine only, in `work/service/`. Never in the repository. |
-| <a id="published"></a>Published | `published` | a sermon | When the sermon first went out. | In the sermon's record. |
+| <a id="place"></a>Place | `place` | a saved order and an order of service | Where the service is held, when it is worth saying. | In the sermon's record. |
+| <a id="posts"></a>Posts | `posts` | a sermon | What was put out, and where: one entry for each post. Whether a sermon is posted to a place is read here, so that nothing is posted twice. | In the sermon's record. |
+| <a id="presentation"></a>Presentation | `presentation` | an order of service | The slides shown during the service, as a PowerPoint file. | On the working machine only, in `work/<sermon>/`. Never in the repository. |
 | <a id="recording"></a>Recording | `recording` | a sermon | The audio or video file of the sermon that the runner holds. | On the working machine only, in `work/<sermon>/`. Never in the repository. |
-| <a id="season"></a>Season | `season` | an order of service | The season or day of the church year, in the church's own words, such as "Second Sunday of Advent". | On this machine only, in `work/service/`. Never in the repository. |
+| <a id="scripture"></a>Scripture | `scripture` | a song | The passages the song is drawn from, each as a reference. | In the sermon's record. |
+| <a id="season"></a>Season | `season` | an order of service | The season or day of the church year, in the church's own words, such as "Second Sunday of Advent". | In the sermon's record. |
 | <a id="sections"></a>Sections | `sections` | a sermon | Stretches of the sermon that teach on a topic, with their times. | In the sermon's record. |
-| <a id="song_words"></a>Words of the songs | `song_words` | an order of service | The words of the service's songs and whose they are, by the song's title as its line has it (its label, when it has no title). They stand beside the lines, which stay as the church wrote them. | On this machine only, in `work/service/`. Never in the repository. |
+| <a id="sermon_bounds"></a>Where the sermon is | `sermon_bounds` | a sermon | Where the sermon starts and stops in the recording, in seconds of the transcript. `of` is written by the kit alone. | In the sermon's record. |
+| <a id="serving"></a>Serving | `serving` | an order of service | Who serves at the service, by what they do. | In the sermon's record. |
+| <a id="song_words"></a>Words of the songs | `song_words` | an order of service | The words of the service's songs and whose they are, by the song's title as its line has it (its label, when it has no title). They stand beside the lines, which stay as the church wrote them. | In the sermon's record. |
+| <a id="songs"></a>Songs from the library | `songs` | an order of service | Which song of the church's library each song in the service is, by its title as its line has it (its label, when it has no title), how it is sung that day, and, once the day is past, what was really sung. They stand beside the lines, which stay as the church wrote them. | In the sermon's record. |
 | <a id="speaker"></a>Speaker | `speaker` | a sermon | Who preached. | In the sermon's record. |
 | <a id="subtitles"></a>Subtitles | `subtitles` | a sermon | A subtitle file made from the transcript. | On the working machine only, in `work/<sermon>/`. Never in the repository. |
 | <a id="summary"></a>Summary | `summary` | a sermon | A short general write-up of what the sermon teaches, from the transcript only. | In the sermon's record. |
-| <a id="theme"></a>Theme | `theme` | an order of service | What the service is about, in the church's own words. | On this machine only, in `work/service/`. Never in the repository. |
-| <a id="time"></a>Time | `time` | an order of service | When the service begins, by the clock where the church is, as 24-hour time. | On this machine only, in `work/service/`. Never in the repository. |
-| <a id="title"></a>Title | `title` | a sermon | The sermon's title, as the church words it. | In the sermon's record. |
+| <a id="theme"></a>Theme | `theme` | an order of service | What the service is about, in the church's own words. | In the sermon's record. |
+| <a id="themes"></a>Themes | `themes` | a song | What the song is about. | In the sermon's record. |
+| <a id="time"></a>Time | `time` | a saved order and an order of service | When the service begins, by the clock where the church is, as 24-hour time. | In the sermon's record. |
+| <a id="title"></a>Title | `title` | a sermon and a song | The sermon's title, as the church words it. | In the sermon's record. |
 | <a id="topical"></a>Topical | `topical` | a sermon | True when the sermon draws on several passages and is not preached from one. | In the sermon's record. |
 | <a id="topics"></a>Topics | `topics` | a sermon | What the sermon as a whole is about, from the church's topic list. | In the sermon's record. |
 | <a id="transcript"></a>Transcript | `transcript` | a sermon | What was said, as timed sentences. | In a file of its own in `data/`, which the record points to. |
+| <a id="tune"></a>Tune | `tune` | a song | The tune the song is sung to. | In the sermon's record. |
 | <a id="video"></a>Video | `video` | a sermon | A video of the sermon made for places that only take video: the sermon's picture over its audio. For a sermon recorded on video it is the recording itself. | On the working machine only, in `work/<sermon>/`. Never in the repository. |
-| <a id="wording"></a>Wording | `wording` | a sermon | The title and words to post in each place, written from the transcript. | In the sermon's record. |
+| <a id="wording"></a>Wording | `wording` | a sermon | The title and words to post in each place, written from the transcript. | In the work's file, `data/progress/`, while the work goes on. |
 
 The exact shape of each piece is in `contracts/pieces/<name>.json`, and [the data format](data-format.md) shows a whole record.
 
@@ -83,9 +101,9 @@ The exact shape of each piece is in `contracts/pieces/<name>.json`, and [the dat
 `cut-the-recording`. Trim the recording to the sermon, and move every time that was measured on the longer recording: the transcript, the sections, and the offset of each place that still holds the longer one.
 
 - **Works on:** one sermon at a time.
-- **Needs:** [recording](#recording), [where the sermon is](#bounds).
-- **Uses when the sermon has them:** [transcript](#transcript), [sections](#sections), [places](#places).
-- **Changes:** [recording](#recording), [transcript](#transcript), [where the sermon is](#bounds), [sections](#sections), [places](#places).
+- **Needs:** [recording](#recording), [where the sermon is](#sermon_bounds).
+- **Uses when the sermon has them:** [transcript](#transcript), [sections](#sections).
+- **Changes:** [recording](#recording), [transcript](#transcript), [where the sermon is](#sermon_bounds), [sections](#sections).
 - **Done again when these change:** [recording](#recording) (another one, not the same one levelled or cut).
 - **Tools that do it:** [cut-recording](tools.md#cut-recording).
 
@@ -94,7 +112,7 @@ The exact shape of each piece is in `contracts/pieces/<name>.json`, and [the dat
 `fetch-the-recording`. Download the sermon from where it plays, so the runner holds the file.
 
 - **Works on:** one sermon at a time.
-- **Needs:** [somewhere to play it](#plays_at).
+- **Needs:** [media](#media).
 - **Gives:** [recording](#recording).
 - **Tools that do it:** [fetch-recording](tools.md#fetch-recording).
 
@@ -104,7 +122,7 @@ The exact shape of each piece is in `contracts/pieces/<name>.json`, and [the dat
 
 - **Works on:** one sermon at a time.
 - **Needs:** [recording](#recording).
-- **Uses when the sermon has them:** [title](#title), [places](#places).
+- **Uses when the sermon has them:** [title](#title), [posts](#posts), [media](#media).
 - **Gives:** [filed](#filed).
 - **Tools that do it:** [file-in-storage](tools.md#file-in-storage).
 
@@ -114,9 +132,21 @@ The exact shape of each piece is in `contracts/pieces/<name>.json`, and [the dat
 
 - **Works on:** one sermon at a time.
 - **Needs:** [title](#title).
-- **Uses when the sermon has them:** [wording](#wording), [date](#date), [places](#places).
-- **Gives:** [places](#places).
+- **Uses when the sermon has them:** [wording](#wording), [date](#date), [posts](#posts).
+- **Gives:** [posts](#posts).
+- **The kit writes down with it:** [media](#media).
 - **Tools that do it:** [find-post](tools.md#find-post).
+
+### Find the songs of a service in the library
+
+`find-the-songs`. Say which song of the church's library each song in the order of service is.
+
+- **Works on:** one order of service at a time.
+- **Needs:** [date](#date), [name](#name), [lines](#lines).
+- **Uses when the sermon has them:** [songs from the library](#songs).
+- **Gives when it is there to be found:** [songs from the library](#songs).
+- **Done again when these change:** [lines](#lines).
+- **Tools that do it:** [songs-from-library](tools.md#songs-from-library).
 
 ### Grab a frame
 
@@ -142,9 +172,19 @@ The exact shape of each piece is in `contracts/pieces/<name>.json`, and [the dat
 `import-posted-sermons`. Read a place the church already posts to and start a record for each sermon found there.
 
 - **Works on:** it begins sermons: each thing it finds gets a record.
-- **Gives:** [title](#title), [date](#date), [places](#places).
-- **Gives when it is there to be found:** [speaker](#speaker), [passage](#passage), [description](#description), [length](#duration), [published](#published), [picture](#picture).
+- **Gives:** [title](#title), [date](#date), [media](#media), [posts](#posts).
+- **Gives when it is there to be found:** [speaker](#speaker), [passage](#passage), [description](#description), [picture](#picture).
 - **Tools that do it:** [import-podcast](tools.md#import-podcast), [import-youtube](tools.md#import-youtube).
+
+### Keep what was sung
+
+`keep-what-was-sung`. Once the day is past, write down in the service what was sung: each song's parts in order, and its key.
+
+- **Works on:** one order of service at a time.
+- **Needs:** [date](#date), [lines](#lines).
+- **Uses when the sermon has them:** [songs from the library](#songs).
+- **Changes:** [songs from the library](#songs).
+- **Tools that do it:** [keep-what-was-sung](tools.md#keep-what-was-sung).
 
 ### Level the audio
 
@@ -163,9 +203,9 @@ The exact shape of each piece is in `contracts/pieces/<name>.json`, and [the dat
 
 - **Works on:** one order of service at a time.
 - **Needs:** [date](#date), [name](#name), [lines](#lines).
-- **Uses when the sermon has them:** [time](#time), [place](#place), [season](#season), [theme](#theme), [words of the passages](#passage_words), [words of the songs](#song_words).
+- **Uses when the sermon has them:** [time](#time), [also at](#also_at), [place](#place), [season](#season), [theme](#theme), [serving](#serving), [words of the passages](#passage_words), [songs from the library](#songs), [words of the songs](#song_words).
 - **Gives:** [bulletin](#bulletin).
-- **Done again when these change:** [date](#date), [name](#name), [time](#time), [place](#place), [season](#season), [theme](#theme), [lines](#lines), [words of the passages](#passage_words), [words of the songs](#song_words).
+- **Done again when these change:** [date](#date), [name](#name), [time](#time), [also at](#also_at), [place](#place), [season](#season), [theme](#theme), [serving](#serving), [lines](#lines), [words of the passages](#passage_words), [songs from the library](#songs), [words of the songs](#song_words).
 - **Tools that do it:** [make-bulletin](tools.md#make-bulletin).
 
 ### Make a presentation
@@ -174,9 +214,9 @@ The exact shape of each piece is in `contracts/pieces/<name>.json`, and [the dat
 
 - **Works on:** one order of service at a time.
 - **Needs:** [date](#date), [name](#name), [lines](#lines).
-- **Uses when the sermon has them:** [time](#time), [season](#season), [theme](#theme), [words of the passages](#passage_words), [words of the songs](#song_words).
+- **Uses when the sermon has them:** [time](#time), [also at](#also_at), [season](#season), [theme](#theme), [words of the passages](#passage_words), [songs from the library](#songs), [words of the songs](#song_words).
 - **Gives:** [presentation](#presentation).
-- **Done again when these change:** [date](#date), [name](#name), [time](#time), [season](#season), [theme](#theme), [lines](#lines), [words of the passages](#passage_words), [words of the songs](#song_words).
+- **Done again when these change:** [date](#date), [name](#name), [time](#time), [also at](#also_at), [season](#season), [theme](#theme), [lines](#lines), [words of the passages](#passage_words), [songs from the library](#songs), [words of the songs](#song_words).
 - **Tools that do it:** [make-presentation](tools.md#make-presentation).
 
 ### Make a slide
@@ -188,7 +228,7 @@ The exact shape of each piece is in `contracts/pieces/<name>.json`, and [the dat
 - **Uses when the sermon has them:** [passage](#passage), [speaker](#speaker), [date](#date).
 - **Gives:** [picture](#picture).
 - **Done again when these change:** [title](#title), [passage](#passage), [speaker](#speaker), [date](#date).
-- **Tools that do it:** [slide-designed](tools.md#slide-designed), [slide-plain](tools.md#slide-plain).
+- **Tools that do it:** [make-card](tools.md#make-card).
 
 ### Make a video
 
@@ -200,6 +240,17 @@ The exact shape of each piece is in `contracts/pieces/<name>.json`, and [the dat
 - **Done again when these change:** [recording](#recording), [picture](#picture).
 - **Tools that do it:** [make-video](tools.md#make-video).
 
+### Make a song file for OpenLP
+
+`make-an-openlp-file`. Make a file of a song that OpenLP, and any program that reads OpenLyrics, can take in.
+
+- **Works on:** one song at a time.
+- **Needs:** [title](#title).
+- **Uses when the sermon has them:** [other titles](#other_titles), [authors](#authors), [copyright](#copyright), [ccli number](#ccli), [in hymnals](#hymnals), [themes](#themes), [language](#language), [parts](#parts), [arrangements](#arrangements), [notes](#notes).
+- **Gives:** [file for openlp](#openlp).
+- **Done again when these change:** [title](#title), [other titles](#other_titles), [authors](#authors), [copyright](#copyright), [ccli number](#ccli), [in hymnals](#hymnals), [themes](#themes), [language](#language), [parts](#parts), [arrangements](#arrangements), [notes](#notes).
+- **Tools that do it:** [make-openlp](tools.md#make-openlp).
+
 ### Make subtitles
 
 `make-subtitles`. Write a subtitle file from the transcript.
@@ -209,6 +260,13 @@ The exact shape of each piece is in `contracts/pieces/<name>.json`, and [the dat
 - **Gives:** [subtitles](#subtitles).
 - **Done again when these change:** [transcript](#transcript).
 - **Tools that do it:** [make-subtitles](tools.md#make-subtitles).
+
+### Make the website
+
+`make-the-website`. Make the church's sermon website from its data. It changes none of it.
+
+- **Works on:** every sermon it is run for, at once.
+- **Tools that do it:** [make-website](tools.md#make-website).
 
 ### Plan a sermon
 
@@ -225,8 +283,8 @@ The exact shape of each piece is in `contracts/pieces/<name>.json`, and [the dat
 
 - **Works on:** it begins sermons: each thing it finds gets a record.
 - **Gives:** [date](#date), [name](#name), [lines](#lines).
-- **Gives when it is there to be found:** [time](#time), [place](#place), [season](#season), [theme](#theme), [notes](#notes).
-- **Tools that do it:** [service-from-a-person](tools.md#service-from-a-person), [service-from-planner](tools.md#service-from-planner).
+- **Gives when it is there to be found:** [time](#time), [also at](#also_at), [place](#place), [season](#season), [theme](#theme), [serving](#serving), [notes](#notes).
+- **Tools that do it:** [service-from-a-person](tools.md#service-from-a-person), [service-from-planner](tools.md#service-from-planner), [service-from-saved-order](tools.md#service-from-saved-order).
 
 ### Post to a place
 
@@ -234,18 +292,11 @@ The exact shape of each piece is in `contracts/pieces/<name>.json`, and [the dat
 
 - **Works on:** one sermon at a time.
 - **Needs:** [recording](#recording), [wording](#wording).
-- **Uses when the sermon has them:** [video](#video), [picture](#picture), [subtitles](#subtitles), [title](#title), [date](#date), [altered or ai-made](#altered).
-- **Gives:** [places](#places).
+- **Uses when the sermon has them:** [video](#video), [picture](#picture), [subtitles](#subtitles), [title](#title), [date](#date), [altered or ai-made](#ai_content).
+- **Gives:** [posts](#posts).
+- **The kit writes down with it:** [media](#media).
 - **When these change,** the kit says the post is out of date, and does not post again: [title](#title), [wording](#wording), [picture](#picture), [recording](#recording) (another one, not the same one levelled or cut).
 - **Tools that do it:** [post](tools.md#post).
-
-### Publish the data
-
-`publish-the-data`. Send what has changed in the church's folder to its repository, so the website is rebuilt with it.
-
-- **Works on:** every sermon it is run for, at once.
-- **Uses when the sermon has them:** [title](#title).
-- **Tools that do it:** [send](tools.md#send).
 
 ### Read details from a picture
 
@@ -273,9 +324,9 @@ The exact shape of each piece is in `contracts/pieces/<name>.json`, and [the dat
 
 - **Works on:** one sermon at a time.
 - **Needs:** [transcript](#transcript).
-- **Uses when the sermon has them:** [title](#title), [speaker](#speaker), [passage](#passage), [length](#duration), [picture](#picture).
+- **Uses when the sermon has them:** [title](#title), [speaker](#speaker), [passage](#passage), [picture](#picture).
 - **Gives:** [summary](#summary).
-- **Gives when it is there to be found:** [topics](#topics), [sections](#sections), [passage](#passage), [topical](#topical), [title](#title), [where the sermon is](#bounds).
+- **Gives when it is there to be found:** [topics](#topics), [sections](#sections), [passage](#passage), [topical](#topical), [title](#title), [where the sermon is](#sermon_bounds).
 - **Done again when these change:** [recording](#recording) (another one, not the same one levelled or cut).
 - **Tools that do it:** [read-transcript](tools.md#read-transcript).
 
@@ -293,9 +344,25 @@ The exact shape of each piece is in `contracts/pieces/<name>.json`, and [the dat
 `retire-a-posting`. Hide or take down an earlier posting, such as a live stream replaced by a clean copy.
 
 - **Works on:** one sermon at a time.
-- **Needs:** [places](#places).
-- **Changes:** [places](#places).
+- **Needs:** [media](#media).
+- **Changes:** [media](#media).
 - **Tools that do it:** [hide-stream](tools.md#hide-stream).
+
+### Save the work
+
+`save-the-work`. Send what has changed in the church's folder to its own repository.
+
+- **Works on:** every sermon it is run for, at once.
+- **Uses when the sermon has them:** [title](#title).
+- **Tools that do it:** [save](tools.md#save).
+
+### Send what was made
+
+`send-what-was-made`. Take something the kit made from the church's data to where it is needed: the website to where it is served, a bulletin to a folder.
+
+- **Works on:** every sermon it is run for, at once.
+- **Uses when the sermon has them:** [title](#title).
+- **Tools that do it:** [send](tools.md#send).
 
 ### Take in a recording
 
@@ -305,6 +372,15 @@ The exact shape of each piece is in `contracts/pieces/<name>.json`, and [the dat
 - **Gives:** [recording](#recording).
 - **Gives when it is there to be found:** [date](#date), [title](#title), [speaker](#speaker), [passage](#passage).
 - **Tools that do it:** [take-from-storage](tools.md#take-from-storage), [take-in](tools.md#take-in).
+
+### Take in songs
+
+`take-in-songs`. Songs are read in from where the church keeps them, into its library. One that was read from there before is found again, and what is new there is taken.
+
+- **Works on:** it begins sermons: each thing it finds gets a record.
+- **Gives:** [title](#title).
+- **Gives when it is there to be found:** [other titles](#other_titles), [authors](#authors), [performers](#performers), [copyright](#copyright), [ccli number](#ccli), [in hymnals](#hymnals), [tune](#tune), [themes](#themes), [scripture](#scripture), [language](#language), [parts](#parts), [arrangements](#arrangements), [links](#links), [files](#files), [notes](#notes).
+- **Tools that do it:** [library-from-openlp](tools.md#library-from-openlp), [library-from-planner](tools.md#library-from-planner).
 
 ### Transcribe
 

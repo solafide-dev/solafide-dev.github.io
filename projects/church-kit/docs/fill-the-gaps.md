@@ -17,8 +17,8 @@ This is the example flow `fill-gaps`. Its page, with a picture, is
 | `fetch` | Downloads the recording from where the sermon is posted. | The sermon already has its transcript, so nothing needs the recording. | Code |
 | `transcribe` | Turns the recording into a transcript. | The sermon has a transcript. | Code |
 | `read` | Reads the transcript: a summary, topics, the passage. | The sermon has a summary. | The agent, or Gemini |
-| `slide` | Draws the sermon's picture. | The sermon has a picture. | Code |
-| `publish` | Sends the data to GitHub, which rebuilds the website. | | Code |
+| `slide` | Draws the sermon's card, the picture that stands for it. | The sermon has a picture. | Code |
+| `publish` | Saves the church's work, and the website follows. | | Code |
 
 Unlike the other examples, this flow has no step that begins sermons. It works on
 sermons that exist, and expects each to have a title, a date and somewhere it plays.
@@ -35,7 +35,7 @@ sermons that exist, and expects each to have a title, a date and somewhere it pl
 
 ```sh
 cp flows/examples/fill-gaps.toml flows/fill-gaps.toml
-uv sync --extra transcribe        # only if transcripts are missing
+uv sync --extra services --extra transcribe      # the second only if transcripts are missing
 uv run kit flows write
 uv run kit check
 ```
@@ -70,15 +70,14 @@ uv run kit go --limit 10       # ten sermons at a time, newest first
 
 `go` does every step a program can do. The agent then does each `read` step that is
 waiting, or `go` does those too when `read-transcript` is set to Gemini. A last `go`
-pushes.
+saves.
 
-A sermon that was on another flow leaves it when it joins this one. For a sermon that
-had finished its flow, nothing is lost: everything it has stays in its record.
+A sermon that is still on another flow goes on there as well: this one gives it what it lacks meanwhile. To take
+one off again: `uv run kit leave fill-gaps SERMON`.
 
 ## Doing a piece over
 
-This flow never replaces what a sermon has. To make a summary again because the first
-was poor, that is a different job:
+This flow leaves what a sermon has. To make a summary again because the first was poor:
 
 ```sh
 uv run kit do SERMON read --again
@@ -86,11 +85,14 @@ uv run kit do SERMON read --again
 
 [Fixing things](fixing-things.md) has the rest.
 
+To find what an older version of the kit made, and a newer one makes better:
+`uv run kit find --part transcript --before 0.7.1`.
+
 ## Make it yours
 
 - **Only transcripts and summaries:** delete the `slide` step and take it out of
   `publish`'s `after`.
-- **Pictures with their own artwork:** name `slide-designed` in the `slide` step.
+- **Pictures with their own artwork:** take `with = { way = "template" }` off the `slide` step, and the card is made as the church chose for its weekly one ([The church's look](design-language.md#both-ways-for-every-item)).
 - **Subtitles or videos for old sermons:** add `make-subtitles` or `make-video` steps,
   and a posting step for wherever they go.
 - **Anything else:** [Your own flow](your-own-flow.md).

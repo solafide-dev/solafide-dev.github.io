@@ -5,7 +5,7 @@
 // guides in that README.
 //
 // `path` is the folder of the repository the project lives in: '' for the top, or a
-// folder such as 'products/sermon-index' for a product that ships inside another
+// folder such as 'tools/make-website' for a product that ships inside another
 // project's repository. `start` is the guide the front page sends a newcomer to (leave
 // it out for a project with no guides). `summary` is the page's description for search
 // engines.
@@ -39,7 +39,7 @@ export const projects = [
     slug: 'sermon-indexer',
     name: 'Sermon Indexer',
     repo: 'solafide-dev/church-kit',
-    path: 'products/sermon-index',
+    path: 'tools/make-website',
     start: 'beside-what-you-have',
     group: 'congregation',
     icon: 'static/mark.svg',

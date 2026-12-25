@@ -3,7 +3,7 @@
 > "I have a podcast, and want to start posting video too."
 
 The church already has an audio podcast, and it carries on exactly as it is. Each
-episode gets a slide with its title, passage and speaker, becomes a video with
+episode gets a card with its title, passage and speaker, becomes a video with
 subtitles, and is posted to YouTube. The sermon website then offers each sermon to
 listen to or to watch.
 
@@ -14,18 +14,18 @@ This is the example flow `podcast-to-video`. Its page, with a picture, is
 
 | Step | What it does | Who |
 | --- | --- | --- |
-| `import` | Reads the podcast feed and begins a record for each new episode. | Code |
+| `import` | Reads the podcast feed and begins a sermon for each new episode. | Code |
 | `fetch` | Downloads the episode's audio. | Code |
 | `transcribe` | Turns it into a transcript of timed sentences. | Code |
 | `read` | Reads the transcript: a summary, topics, the passage, a tidy title. | The agent, or Gemini |
-| `slide` | Draws the sermon's picture from its title, passage, speaker and date. | Code |
-| `video` | Makes a video of the slide over the audio. | Code |
+| `slide` | Draws the sermon's card, the picture that stands for it, from its title, passage, speaker and date. | Code |
+| `video` | Makes a video of the card over the audio. | Code |
 | `subtitles` | Writes a subtitle file from the transcript. | Code |
 | `posts` | Writes the title and description for YouTube. | The agent, or Gemini |
 | `post` | Posts the video to YouTube and brings back the link. | The agent |
-| `publish` | Sends the data to GitHub, which rebuilds the website. | Code |
+| `publish` | Saves the church's work, and the website shows both some minutes later. | Code |
 
-The slide is drawn after the reading, so it shows the tidied title and the exact
+The card is drawn after the reading, so it shows the tidied title and the exact
 passage.
 
 ## What you need
@@ -42,7 +42,7 @@ passage.
 
 ```sh
 cp flows/examples/podcast-to-video.toml flows/podcast-to-video.toml
-uv sync --extra transcribe        # add --extra gpu on a machine with an NVIDIA card
+uv sync --extra transcribe --extra services      # add --extra gpu on a machine with an NVIDIA card
 ```
 
 ```toml
@@ -68,27 +68,25 @@ a video for each.
 way = "website"            # or "built-in", where the agent's own connection can upload
 ```
 
-**Make the slide yours.** It works with nothing set, in the church's colours from
-`church.toml`, light or dark; the words are always in a colour that can be read on the
-background. A background picture, a font and a logo go in `resources/slide-plain/`
-and are named in `config/slide-plain.toml`:
+**Make the card yours.** It works with nothing set, in the church's colours from
+`design/design.toml`, light or dark; the words are always in a colour that can be read on the
+background. A card of the church's own, with a picture behind it, its fonts and its logo, is
+designed once and approved by a person ([The church's look](design-language.md)):
 
-```toml
-# config/slide-plain.toml
-background_picture = "sanctuary.jpg"
-logo = "logo.png"
-show = ["passage", "speaker"]
+```sh
+uv run kit design start card      # put the card's template in design/templates/ to change
+uv run kit design show card       # draw it over awkward weeks and the church's own, and say what is wrong
 ```
 
 Try it on one sermon and look at the result in `data/pictures/`:
 
 ```sh
-uv run kit use slide-plain latest
+uv run kit use make-card latest --way template
 ```
 
-**Choose what the website shows first,** in `config/sermon-index.toml`: `player = "audio"`
+**Choose what the website shows first,** in `config/make-website.toml`: `player = "audio"`
 or `"video"`, and `switch = true` to offer a button for the other
-([Listening and watching](../products/sermon-index/docs/players.md)).
+([Listening and watching](../tools/make-website/docs/players.md)).
 
 ```sh
 uv run kit flows
@@ -104,8 +102,8 @@ uv run kit next
 ```
 
 `go --start` finds the new episode, downloads it and transcribes it. The agent does the
-`read` step; `go` then draws the slide and makes the video and the subtitles; the agent
-writes the post and posts it; and a last `go` pushes. With `read-transcript` and
+`read` step; `go` then draws the card and makes the video and the subtitles; the agent
+writes the post and posts it; and a last `go` saves. With `read-transcript` and
 `write-posts` set to Gemini, only the posting is left for the agent.
 
 ## Episodes that are already out
@@ -131,7 +129,7 @@ Do the first one with the person watching, and with `visibility = "unlisted"` in
 - **The church says yes first:** add a pause before `post`, as the weekly example does.
 - **Facebook as well:** add `"facebook"` to the places on the `posts` step, and a
   second `post` step with `place = "facebook"` beside the first.
-- **A slide with its own artwork:** name `slide-designed` in the `slide` step.
+- **A card with its own artwork each week:** take `with = { way = "template" }` off the `slide` step, and choose `uv run kit design way card weekly`.
 - **Uneven sound from week to week:** add a `level-audio` step after `fetch`, and make
   `video` come after it.
 - **Anything else:** [Your own flow](your-own-flow.md).

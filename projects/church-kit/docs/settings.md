@@ -4,49 +4,43 @@ A church's settings are in a few places, each for one kind of thing:
 
 | Where | What it holds |
 | --- | --- |
-| `church.toml` | Who the church is, how its pages and pictures look, and how many steps are done at once. |
-| `config/<tool>.toml` | The church's settings for one tool, or for one product such as the website. One file each. |
+| `church.toml` | Who the church is, and how many steps are done at once. How it looks is in `design/` ([The church's look](design-language.md)). |
+| `config/<tool>.toml` | The church's settings for one tool. One file each. |
 | `config/<tool>.prompt.md` | A prompt of the church's own for a tool an agent does, in place of the tool's. Most churches have none. |
-| `resources/<tool>/` | Files a tool's settings point at: a font, a background, example slides. |
+| `config/<provider>.toml` | How the church gets in to an outside system ([below](#a-providers-settings)). |
+| `config/data.toml` | Where each kind of thing is kept ([below](#where-each-kind-of-thing-is-kept)). |
+| `resources/<tool>/` | Files a tool's settings point at: the words and pictures of the bulletin's blocks, a style guide for posts. |
 
-Keys and passwords are in none of them. See "Keys" at the end.
-
-Everything in these places is public once it is pushed. `uv run kit check` reads
-them for the obvious private details (a key, an email address, a phone number, a link to
-a private file) and reports each as an error.
+All of it is saved in the church's private repository. Keys and passwords are in none of them, since what is
+saved stays in the repository's history for good: see [Keys](#keys). `uv run kit check` looks for the obvious
+ones, and for an email address, a phone number or a link to a private file, and reports each as an error.
 
 ## `church.toml`
 
 The church itself. Every key is explained beside it in the file.
 
 ```toml
-schema = 2
+schema = 3
 
 [church]
 name = "Grace Community Church"        # required
 location = "Springfield, Ohio"
 url = "https://example.org"
 timezone = "America/Chicago"           # required
-
-[branding]
-wordmark_bold = "Grace"
-wordmark_plain = "Community Church"
-theme = "classic"
 ```
 
 - `[church]` is used by nearly every tool: the name goes on slides and in posts, the
   town is a hint for transcription, and the time zone decides a sermon's date.
-- `[branding]` is the look of the website, and the colours a plain slide is drawn in.
-  [Making it look like your church](../products/sermon-index/docs/look.md) goes through
-  it.
+- How things look is not here: the church's colours, fonts and logo, and the design of its card, slides,
+  bulletin and website, are in the folder `design/` ([The church's look](design-language.md)).
 - `[work]` is optional and holds one setting, `at_once`: how many steps `uv run kit go`
   does at the same time, where they are programs that work on this machine only. Left out,
   it is 2 on a machine with four processors or more, and otherwise 1. Set it to 1 on a
   machine that is short of memory or has other work to do.
 - `schema` is the version of the file's layout. Leave it alone.
 
-Nothing about any one tool belongs here. The kit stops with a plain message if it finds
-a section it does not know.
+The settings of one tool go in that tool's own file. The kit stops with a plain message if it finds a section
+here that it does not know.
 
 ## A tool's settings: three layers
 
@@ -61,10 +55,10 @@ winning:
 So `config/` holds only what this church does differently, and a flow holds only what
 one step does differently from the church's usual.
 
-A product's settings work the same way, with the first two layers: the website's
-defaults are in `products/sermon-index/product.toml`, and the church's are in
-`config/sermon-index.toml`
-([Every setting](../products/sermon-index/docs/settings.md)). A tool or a product the
+The website is a tool too: its
+defaults are in `tools/make-website/tool.toml`, and the church's are in
+`config/make-website.toml`
+([Every setting](../tools/make-website/docs/settings.md)). A tool the
 church made for itself is called with `custom-` in front, so its settings are in
 `config/custom-<name>.toml` ([Make your own](custom.md)).
 
@@ -114,7 +108,7 @@ Some settings hold several values, such as the website's `bible`. Write only the
 you want to change; the rest keep their defaults.
 
 ```toml
-# config/sermon-index.toml
+# config/make-website.toml
 [bible]
 display = "kjv"
 display_name = "King James Version"
@@ -128,7 +122,7 @@ with the settings given:
 
 ```sh
 uv run kit use transcribe latest --device cpu
-uv run kit use slide-plain latest --background "#1d3557"
+uv run kit use make-card latest --way template
 ```
 
 ### Mistakes are caught
@@ -200,7 +194,7 @@ lightest that does what you need.
 
 | | What you write | Where | Use it when |
 | --- | --- | --- | --- |
-| 1 | **A setting the prompt has a blank for.** | `config/<tool>.toml` | The tool already has a setting for it: the voice of the church's posts, how it posts to YouTube, its design language for slides. |
+| 1 | **A setting the prompt has a blank for.** | `config/<tool>.toml` | The tool already has a setting for it: the voice of the church's posts, how it posts to YouTube. |
 | 2 | **More instructions,** added after the tool's prompt. | `instructions = "..."` in `config/<tool>.toml` | The church wants something the settings cannot say: "never name a child", "always end with the service times". |
 | 3 | **A prompt of the church's own,** in place of the tool's. | `config/<tool>.prompt.md` | The church wants the job itself described differently, and the first two cannot get there. |
 
@@ -310,36 +304,54 @@ Two more files hold how the church is told and asked things, and who may ask its
 for what: `config/notify.toml` and `config/requests.toml`. Both are explained with
 providers.
 
+<a id="where-each-kind-of-thing-is-kept"></a>
+## Where each kind of thing is kept
+
+Sermons, orders of service, songs and the church's own types are saved in the repository with the rest, so
+that every machine has them. A church that would sooner keep one kind on one machine alone says so:
+
+```toml
+# config/data.toml
+[kept]
+service = "machine"          # or "repository", which is what it is without this line
+custom-visit = "machine"
+```
+
+Then run `uv run kit migrate`, which moves the ones there are. Kept on the machine, they are in `work/`, are
+never sent, and are lost with the machine unless you keep a copy. What was saved before stays in the
+repository's history. Sermons are always in the repository, since the website is made there.
+
 ## `resources/`
 
 Files a tool's settings point at, one folder a tool. A setting names the file, and the
 tool looks for it in its own folder:
 
 ```toml
-# config/slide-plain.toml
-background_picture = "sanctuary.jpg"      # resources/slide-plain/sanctuary.jpg
-font_bold = "Montserrat-Bold.ttf"         # resources/slide-plain/Montserrat-Bold.ttf
+# config/make-bulletin.toml
+[[blocks]]
+block = "cover"
+picture = "harbor.jpg"                    # resources/make-bulletin/harbor.jpg
 ```
 
 Keep pictures small, a few hundred kilobytes each: they travel with the repository, so
-another machine or another agent has the same files to work from. Recordings never go
-here.
+another machine or another agent has the same files to work from. A recording is too large for
+this: it goes in the church's storage.
 
 ## Keys
 
-A key belongs to a provider's way in, and only a way that is a program needs one. Where
-the church's way in is the website or the agent's own connection, the kit holds no key
-at all. Each key the kit can read, and the way it is for:
+A key belongs to a provider's way in, and only a way that is a program needs one. The ones the kit's own
+providers read:
 
 | Key | Provider and way in | What it is |
 | --- | --- | --- |
 | `GEMINI_API_KEY` | `gemini`, `key` | A free key from [Google AI Studio](https://aistudio.google.com/apikey), for answering the thinking steps. |
 | `GITHUB_TOKEN` | `github`, `token` | A token for the church's repository alone ([Saving the church's work](saving.md)). |
+| `WEBSITE_TOKEN` | `github-pages`, `token` | A token for the website's repository, where the church's own machine sends the website. |
 | `FACEBOOK_PAGE_TOKEN` | `facebook`, `token` | A token for the church's Page ([Posting to places](publishing.md)). |
 | `DRIVE_SCRIPT_URL` | `drive`, `apps-script` | The address of the church's own Drive script ([The week from a Drive folder](from-drive.md)). |
 
 - **On your own machine,** put it in a file named `.env` at the top of the church's
-  folder: `GEMINI_API_KEY=...`. That file is ignored by git and is never pushed.
+  folder: `GEMINI_API_KEY=...`. That file is ignored by git and is never saved.
   `.env.example` shows the form.
 - **On GitHub,** make it a repository secret: Settings, Secrets and variables, Actions,
   New repository secret.
@@ -349,7 +361,8 @@ at all. Each key the kit can read, and the way it is for:
   on each request itself, and the kit never sees it.
 - **Anywhere else,** set it in the machine's environment.
 
-Never write a key in `church.toml`, `config/`, a flow, or `agent/`. How each key was made,
+Never write a key in `church.toml`, `config/`, a flow or `agent/`. A provider of the church's own names the keys
+it needs in the same way ([Make your own](custom.md#one-with-a-program)). How each key was made,
 so it can be made again, is written in `agent/setup.md` ([agent/README.md](../agent/README.md)).
 
 ## Trying another church's folder
