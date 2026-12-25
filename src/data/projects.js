@@ -72,9 +72,9 @@ export const projects = [
     icon: 'branding/icon.svg',
     status: 'building',
     card:
-      "Listens to live audio, transcribes it on the church's own computer, and acts on what is spoken, beginning with showing a Bible passage when the preacher names it. The part that recognises Bible references is built; live transcription comes next.",
+      "Listens to live audio, writes down the words on the church's own computer, and acts on what is spoken: a Bible passage being named, or a phrase you choose, can call a web address or run a program. It has a window, a command line and guides. No release to download yet.",
     summary:
-      "A free tool that listens to live audio, transcribes it locally, and triggers actions from what is spoken, beginning with Bible references named during a sermon.",
+      "A free program that listens to live audio, transcribes it locally, and triggers actions from what is spoken, such as Bible passages named during a sermon and phrases of your own.",
   },
   {
     // Not 'study': GitHub gives solafide.dev/study/ to the Study repository's own
