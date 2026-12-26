@@ -94,6 +94,21 @@ export const projects = [
       "A free interlinear study tool for the Bible, built from public-domain and open data: the Hebrew, Aramaic or Greek behind the English, word by word.",
   },
   {
+    slug: 'lectern',
+    name: 'Lectern',
+    repo: 'solafide-dev/lectern',
+    path: '',
+    skip: ['design'],
+    group: 'congregation',
+    icon: 'branding/icon.svg',
+    status: 'available',
+    card:
+      "A Bible reader for Android, made to run as smoothly as possible on old and slow tablets. It can be the tablet's Home screen, so an inexpensive tablet simply opens to the Bible. The Berean Standard Bible and the King James Version are built in. No internet, no accounts, no ads.",
+    links: [{ label: 'Download', href: 'https://github.com/solafide-dev/lectern/releases' }],
+    summary:
+      "A free Bible reader for Android, made to run as smoothly as possible on old and slow tablets, with the Berean Standard Bible and the King James Version built in. It can be the tablet's Home screen.",
+  },
+  {
     slug: 'scriptorium',
     name: 'Scriptorium',
     repo: 'solafide-dev/scriptorium',
