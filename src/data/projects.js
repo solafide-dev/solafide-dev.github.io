@@ -103,10 +103,10 @@ export const projects = [
     icon: 'branding/icon.svg',
     status: 'available',
     card:
-      "A Bible reader for Android, made to run as smoothly as possible on old and slow tablets. It can be the tablet's Home screen, so an inexpensive tablet simply opens to the Bible. The Berean Standard Bible and the King James Version are built in. No internet, no accounts, no ads.",
+      "A Bible reader for Android, made to be smooth on older hardware, and great on any. It can be a tablet's Home screen, so that an inexpensive tablet simply opens to the Bible. The Berean Standard Bible and the King James Version are built in. No internet, no accounts, no ads.",
     links: [{ label: 'Download', href: 'https://github.com/solafide-dev/lectern/releases' }],
     summary:
-      "A free Bible reader for Android, made to run as smoothly as possible on old and slow tablets, with the Berean Standard Bible and the King James Version built in. It can be the tablet's Home screen.",
+      "A free Bible reader for Android, made to be smooth on older hardware and great on any, with the Berean Standard Bible and the King James Version built in. It can be the tablet's Home screen.",
   },
   {
     slug: 'scriptorium',

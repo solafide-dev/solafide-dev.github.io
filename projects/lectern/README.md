@@ -1,15 +1,15 @@
 <p align="center">
-  <img src="docs/images/banner.png" alt="Lectern: a free Bible reader for old tablets" width="800">
+  <img src="docs/images/banner.png" alt="Lectern: a free Bible reader for older hardware" width="800">
 </p>
 
 # Lectern
 
-Lectern is a free Bible reader for Android, from [Sola Fide](https://solafide.dev), made to run as smoothly as possible on old and slow hardware. An inexpensive or forgotten tablet can become a good Bible: it opens quickly, scrolls smoothly, and does nothing else.
+Lectern is a free Bible reader for Android, from [Sola Fide](https://solafide.dev), made to run as smoothly as possible on older hardware, and great on any. On a new device it is simply fast. On an inexpensive or forgotten tablet it still opens quickly and scrolls smoothly, which makes that tablet a good Bible.
 
 ![Reading John 1, the list of books, the settings, and the night page](docs/images/screens.png)
 
 - **It is quick.** On an inexpensive 2 GB tablet it opens in about a second, and the text scrolls without stutter. There are no animations to wait for.
-- **It is quiet.** No internet permission, no accounts, no ads, no notifications.
+- **It is quiet.** No internet permission, no accounts, no ads, no notifications. Android's own buttons stay out of the way while you read; swipe up from the foot of the screen to see them.
 - **Two Bibles are built in:** the Berean Standard Bible and the King James Version.
 - **Add your own Bibles** from OSIS, SWORD, USFM and MySword files.
 - **Set it how you like to read:** a Printed or a Modern text style, nine text sizes, and Paper, Lamplight and Night pages.
