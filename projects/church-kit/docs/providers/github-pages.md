@@ -17,8 +17,12 @@ uv run kit setup website
 ```
 
 It says what it will do, and does nothing until it is run again with `--yes`, because it makes
-something public. Every step may be done again safely. Where a step cannot be done by a
+something public. Each step looks whether it is done already. Where a step cannot be done by a
 command, it says what to press.
+
+**Run again for a website that is up, with `--yes` or `--new-key --yes`, it makes the website from the folder it is run in, and sends it.** So first
+`uv run kit pull`, in a folder with nothing unsaved (`git status --short` prints nothing). An older copy would put an older website up, and a
+change that is not saved yet would be public.
 
 **Where the agent's own machine has only a token,** the owner's computer can run the command
 ([how](../updating.md#step-4-on-the-owners-computer)). `uv run kit setup website --by-hand` prints every step for a browser, and
@@ -37,7 +41,8 @@ for `main` first and stops, so that nothing of the church's gets there. If somet
 
 - **`key`** is for the GitHub Action, which makes and sends the website each time something it is
   made from is saved. Nothing has to be chosen for it: the Action always goes this way, with a key
-  that opens the website's repository and no other.
+  that opens the website's repository and no other. To send it from a machine once all the same:
+  `uv run kit send website --way git-push`, or `--way token`.
 - **`token`** or **`git-push`** are for a church whose agent, or a person's computer, sends the
   website. Write `made_by = "agent"` in `config/make-website.toml`, so that only one does it.
 
@@ -70,12 +75,16 @@ repositories**, the website's alone, with **Contents: Read and write**. Keep it 
 
 ## Traps
 
-- **The Action says GitHub did not take the key.** `uv run kit setup website --new-key --yes` makes a new
+- **The Action says GitHub did not take the key.** First `uv run kit pull`, in a folder with nothing unsaved. Then `uv run kit setup website --new-key --yes` makes a new
   one, in place of the old, and keeps it as the secret.
 - **Deploy keys turned off.** GitHub turns them off in new organisations. `uv run kit setup
-  website` turns them on, when an owner is signed in, and says so before it does.
+  website` turns them on, when an owner is signed in, and says so before it does. **Every older key works again by that,**
+  in every repository there: it names those that may write, and one that nothing needs is deleted in that repository's **Settings**, **Deploy keys**.
 - **The address is in use by the old repository.** GitHub serves an address from one repository at
-  a time. It is taken off the old one and put on the new one, and for a few minutes nothing answers.
+  a time. The command takes it off the old one and puts it on the new one, one after the other, and the website goes on answering.
+- **A link to the old repository's issues.** The website's repository has its issues off, unless it takes the name of one that had them on. Turn them on in its
+  **Settings**, **Features**, where the church asks people to write there.
+- **The church's own repository served pages before.** GitHub stops that when it turns private, and nothing has to be turned off.
 - **"The website to be sent has 2 sermons, and the one that is there has 40".** It was not sent, since something is
   probably missing. If it is meant to be so: `uv run kit send website --fewer`, or on GitHub the Action's **Run workflow**, with
   the box ticked.
