@@ -50,6 +50,19 @@ export const projects = [
       "A free website of every sermon a church has preached: search every word, read along while listening, and browse by book of the Bible, topic and speaker. It ships with ChurchKit, and requires the data ChurchKit builds.",
   },
   {
+    slug: 'rafters',
+    name: 'Rafters',
+    repo: 'solafide-dev/rafters',
+    path: '',
+    group: 'congregation',
+    status: 'early',
+    card:
+      "A website kit for churches. Tell an AI agent about your church, and it designs and builds your website, beginning from a finished design or an empty page. Your sermons can be part of it, with search and transcripts. What comes out is plain files that belong to you.",
+    links: [{ label: 'See one', href: 'https://faithalone.dev' }],
+    summary:
+      "A free website kit for churches: an AI agent designs and builds a church's website with it, from a finished design or an empty page, with the church's sermons built in. The finished website is plain files that can be put online anywhere.",
+  },
+  {
     slug: 'vivavox',
     name: 'VivaVox',
     repo: 'solafide-dev/vivavox',
