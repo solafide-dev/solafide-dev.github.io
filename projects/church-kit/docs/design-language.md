@@ -395,7 +395,7 @@ week fits, show it over that very week (`uv run kit design show slides --week SE
 ask for a new yes. Until it is given, `show --week` saves that week twice: as it goes out now, and in the
 church's design that waits for its yes.
 
-**When the step stops, and says that the program that draws (or prints the bulletin) stopped twice,** the machine was too busy to draw. That says nothing of the
+**When the step stops, and says that the program that draws (or prints the bulletin) stopped twice, or could not begin,** the machine was too busy to draw. Where it had no thread to spare, the kit says how many are in use, if it can tell: other programs have them, and the kit asks for one. That says nothing of the
 week or the design, so no plain one is made in its place. Wait until the machine has less to do, and run `uv run kit go` again. Change nothing in
 the design, and ask nobody for a new yes. If it goes on, see what else is running on the machine, or tell the person.
 
@@ -405,6 +405,7 @@ the design, and ask nobody for a new yes. If it goes on, see what else is runnin
 the best thing you will ever be given. The same day:
 
 1. **Write it down, in their words:** `uv run kit design remark "The title is too small." --by "the pastor" --about card`. It goes to the top of "What the church said" in `language.md`, which every week's job has in it.
+   Keep only what they mean to stand. What was said on the way to one card ("a little to the left", "try it darker") is for that card alone. Your own words, or those of somebody who passed it on, are never the church's. Where you are not sure, ask: "Shall I keep this for the next ones?" The same holds for `--note` with a yes: it is kept with the design as what they said.
 2. **Act on it.** For what is made new each week, that is all: the next card is made with those words before you. When the remark is against a card of the collection ("never like that one again"), take that one out. For what code fills, change the design, show it, and ask for its yes again; until then the plain one is used, so do this before the week's work and not during it.
 3. **Look at the other items.** If the title is too small on the card, look at the slides.
 

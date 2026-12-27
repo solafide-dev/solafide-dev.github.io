@@ -125,6 +125,8 @@ The same guides are published at [solafide.dev/church-kit](https://solafide.dev/
 | [The church's look](docs/design-language.md) | One folder for how the sermon's card, the slides, the bulletin and the website look: worked out with the church, checked by the kit, approved by a person. |
 | [Make a bulletin](docs/bulletin.md) | From settings alone to templates of your own, on any paper, flat, folded or cut. |
 | [Songs](docs/songs.md) | The church's library of songs, to and from OpenLP, and what was sung when. |
+| [Clips](docs/clips.md) | Short upright pieces of a sermon, from its sound or its video, with the words lit as they are said: found, made, posted or sent to a phone. |
+| [How a clip looks](docs/clips-look.md) | Designing a clip that moves with the voice: the parts there are, seeing it before it is drawn, and what the kit checks. |
 
 ### Everything else you do with it
 
@@ -160,6 +162,7 @@ Each has a page: which way in to choose, what to have ready, what to ask your ag
 | [The providers](docs/providers.md) | All of them, grouped by what they give. |
 | [GitHub](docs/providers/github.md) | The church's own repository: a token for it, and the routes that do not work for an agent. |
 | [GitHub Pages](docs/providers/github-pages.md) | The website's public repository, set up by one command. |
+| [The church's own website](docs/providers/church-website.md) | Having it built again when the sermon pages inside it are new. |
 | [YouTube](docs/providers/youtube.md) | Posting to the church's channel, and bringing in what is there. |
 | [Spotify](docs/providers/spotify.md) | Episodes at Spotify for Creators, and the show's feed. |
 | [Facebook](docs/providers/facebook.md) | Posting to the church's Page with a token that belongs to the church and does not run out, click by click. |

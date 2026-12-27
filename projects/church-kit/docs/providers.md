@@ -10,13 +10,13 @@ Each provider offers one or more **services**, and a service is the same thing w
 
 ### Publishing
 
-`posting`. Putting a sermon up where people watch or listen, or finding one put up already, and bringing back its link. Its actions: `find`, `post`.
+`posting`. Putting a sermon up where people watch or listen, or finding one put up already, and bringing back its link. Its actions: `clip`, `find`, `find-clip`, `label`, `post`.
 
 | Provider | What it is | Its actions here |
 | --- | --- | --- |
-| [Facebook](providers/facebook.md) | The church's Facebook Page, where a sermon's video is put up as a post. | `posting.post`, `posting.find` |
+| [Facebook](providers/facebook.md) | The church's Facebook Page, where a sermon's video is put up as a post, and a clip of one as a Reel. | `posting.post`, `posting.find`, `posting.clip`, `posting.find-clip`, `posting.label` |
 | [Spotify](providers/spotify.md) | Spotify for Creators, where the church's podcast is hosted and each sermon is put up as an episode. Spotify also publishes the podcast's feed, which other podcast apps read. | `posting.post`, `posting.find` |
-| [YouTube](providers/youtube.md) | The church's YouTube channel, where a sermon's video is put up. | `posting.post`, `posting.find` |
+| [YouTube](providers/youtube.md) | The church's YouTube channel, where a sermon's video is put up, and a clip of one as a Short. | `posting.post`, `posting.find`, `posting.clip`, `posting.find-clip` |
 
 ### Importing
 
@@ -25,7 +25,7 @@ Each provider offers one or more **services**, and a service is the same thing w
 | Provider | What it is | Its actions here |
 | --- | --- | --- |
 | [A podcast's feed](providers/podcast.md) | Any podcast, read through its feed: the public address every podcast host publishes, which lists each episode with its audio file. It is how sermons that are already posted to a podcast are brought in, whichever host the church uses. Nothing can be posted through a feed; posting is the host's own provider (Spotify has one). | `importing.list`, `importing.fetch` |
-| [YouTube](providers/youtube.md) | The church's YouTube channel, where a sermon's video is put up. | `importing.list`, `importing.fetch` |
+| [YouTube](providers/youtube.md) | The church's YouTube channel, where a sermon's video is put up, and a clip of one as a Short. | `importing.list`, `importing.fetch` |
 
 ### Storage
 
@@ -53,6 +53,14 @@ Each provider offers one or more **services**, and a service is the same thing w
 | [Email](providers/email.md) | Email between the agent and the church's people. It reaches a person wherever they are, and the thread is a record of what was asked and what was answered. An email's sender can be faked, so who may ask for what is the church's rule, not the email's word. | `delivery.send` |
 | [A folder](providers/folder.md) | A folder this machine can reach: one on the church's own computer, on its network, or one that a program keeps level with a shared drive. | `delivery.send` |
 | [GitHub Pages](providers/github-pages.md) | The church's website, served free by GitHub from a public repository of its own. That repository holds the finished pages and nothing else, and only the kit writes to it. | `delivery.send` |
+
+### Having a website built
+
+`building`. Starting a build of a website that is made somewhere else than here. Its actions: `start`.
+
+| Provider | What it is | Its actions here |
+| --- | --- | --- |
+| [The church's own website](providers/church-website.md) | The church's main website, where the sermon pages are inside it. It takes them in when it is built, so after they are sent it has to be built again. The kit starts that build, and changes nothing there. | `building.start` |
 
 ### Notifying
 

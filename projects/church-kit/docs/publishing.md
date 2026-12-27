@@ -113,6 +113,11 @@ Show the person a draft for each place the first time, and put what they say int
 `voice`. The church's voice on Facebook is often not its YouTube description; say so
 under `[per_place.facebook]` if it matters ([Settings](settings.md)).
 
+## Clips
+
+A short upright piece of a sermon is posted by a tool of its own, `post-clip`, as a Reel on Facebook and a Short on YouTube, with a
+trial of its own: `trial_clip`. [Clips](clips.md#posting) has it, and how a person posts one from a phone where the kit posts nothing.
+
 ## AI-generated or altered recordings
 
 YouTube asks of every upload whether it is altered or synthetic content: a voice, a
@@ -133,6 +138,8 @@ For one sermon alone, leave `altered` false and mark that sermon:
 ```sh
 uv run kit set SERMON ai_content true
 ```
+
+Facebook's own label goes by that mark too ([A recording made by AI](providers/facebook.md#a-recording-made-by-ai)).
 
 ## Spotify, and the podcast's feed
 

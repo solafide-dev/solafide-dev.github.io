@@ -72,7 +72,8 @@ uv run kit save "Take a sermon down"
 ```
 
 Its page is off the website some minutes later, and nobody is asked to work on it. Nothing is deleted:
-`public true` puts it back. Where it is posted, it stays until you take it down there.
+`public true` puts it back. Where it is posted, it stays until you take it down there, and so does each
+[clip](clips.md) of it: `uv run kit clips SERMON` says where they are. No new clip of it is made or posted.
 
 GitHub may show the old copy for a time to somebody who has its exact address. When something must vanish, see
 [Taking a sermon down](../tools/make-website/docs/online.md#taking-a-sermon-down).
@@ -255,6 +256,13 @@ short), transcribes it again on its own, and puts the words in their place. It s
 so as it goes, and the transcript notes what it filled (`filled`) and anything that
 still has no words (`unheard`: music, noise, or speech that cannot be made out). Nothing
 is left for you to do. Listen at those times if it matters.
+
+**Where two hearings meet,** a sentence can break. Whisper hears half a minute at a time, and where that ends inside a sentence it sometimes guesses how it goes on;
+the next half minute then begins with what was said: "a woman saw the sheep. searched for the coin". It gives such a guess no time, and by that the kit finds it, as it finds
+a few words that are written twice when the one took no time to say, and a short sound with no words. It hears the
+few seconds around it in one, and does the same at both ends of a stretch that was filled. What it hears so is taken only between words that both hearings have, so
+where they do not meet, nothing is changed. A transcript made by 0.8.0 to 0.8.4 did not have this: `uv run kit check` names each one, with the command that transcribes it again.
+Its text does not show where it is wrong, since most of such sentences read like any other.
 
 **What is said between songs** is easily missed: before it transcribes, a filter looks for speech, and near singing or over music
 it often finds none. So a stretch of 20 seconds or more that still has no words is heard once more without that filter, and what comes at the
