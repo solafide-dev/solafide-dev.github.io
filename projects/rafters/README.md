@@ -60,6 +60,10 @@ Each is a whole website to begin from and to change as much as you like.
 
 [<img src="examples/press/sheet-desktop.png" alt="Every page of press">](examples/press/sheet-desktop.png)
 
+**[plan](examples/plan/ABOUT.md).** The church walked place by place: a plan of the building, with a number for the door, the pews, the pulpit, the table, the font and the hall, and what happens at each.
+
+[<img src="examples/plan/sheet-desktop.png" alt="Every page of plan">](examples/plan/sheet-desktop.png)
+
 **[harvest](examples/harvest/ABOUT.md).** Wheat and thanksgiving, with an old painting of a harvest. A church can put its own photographs in its place, or let the website draw the wheat.
 
 [<img src="examples/harvest/sheet-desktop.png" alt="Every page of harvest">](examples/harvest/sheet-desktop.png)
