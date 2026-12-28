@@ -1,146 +1,113 @@
 # Clips
 
-> "Take the best minute of Sunday's sermon and put it where people will come across it."
+> "We ought to be posting clips, but nobody has time to make them."
 
-A **clip** is one short piece of a sermon, made to be put out by itself: upright, for a phone, with the
-preacher's own words lit as he says them. The kit has the tools for each part of the work. A church's agent
-puts the ones it wants into a flow of the church's own.
+Clips are short vertical videos of a sermon's best moments, with captions that light up as they're spoken. Your agent finds the moments,
+makes the clips, shows them to you, and posts them on the days you pick.
 
-A clip can be made from the sermon's **sound** alone, as a picture that moves with the voice, or cut from its
-**video**, around the person who is preaching.
+**You don't need video.** If all you have is audio, your agent makes graphics that move with the preacher's voice. If you have video, it
+crops in on the preacher.
 
-## A clip is a thing of its own
+## What to say to your agent
 
-One sermon may have several, so each clip has a record of its own, in `data/clips/`, of the type `clip`. A
-flow can work on clips, as it can on services and songs ([Data types](data-types.md)); its steps, its pauses,
-its history and what waits for whom are then the same as for a sermon. It is called `clip/` and its id:
+> Find three good clips in Sunday's sermon, and show them to me before anything goes out. Then post them to Facebook
+> and YouTube: one on Monday, one on Wednesday and one on Friday.
 
-```sh
-uv run kit clips                  # every clip: where it is in its sermon, and where it was posted
-uv run kit clips SERMON           # those of one sermon
-uv run kit show clip/latest       # everything one of them has
+The first time, it will ask you a few things:
+
+- **What makes a good clip for you?** "Something that would speak to a neighbor who's never been to church. Nothing about our
+  own programs."
+- **Video or audio?** A camera that's close to the pulpit makes a good clip. If your camera is at the back of the room, the
+  preacher will look small and blurry, and audio works better.
+- **Where should they go?** It can post Facebook Reels and stories, and YouTube Shorts. For Instagram or anywhere
+  else, it [sends the clip and caption to your phone](#from-a-phone-instagram-or-anywhere-else), and you post it.
+- **What should it look like?** Your colors and fonts, and as much more as you'd like ([How a clip looks](clips-look.md)).
+
+## What you do
+
+Watch each clip and say yes or no. Watch it all the way through with the sound on, and then once with the sound off, since that's how a
+lot of people will see it. The agent will tell you:
+
+- why it picked this part, and what someone who didn't hear the sermon might take the wrong way;
+- any word it wasn't sure of;
+- in a clip from video, any point where the preacher's face leaves the frame.
+
+One yes can cover all of them. You can also say "not that one," or "start it a sentence later." If you say something like "never one where we're
+laughing at somebody," it's written down for next time.
+
+**Watch for two things no program will catch:** kids, or people who didn't come to be filmed, next to the preacher; and music,
+which can get a clip muted or blocked.
+
+---
+
+The rest of this page is for your agent, or for you at a command line.
+
+## Set it up
+
+The kit has a tool for each part of the work. It doesn't come with a ready-made flow for clips, because every church wants them a little
+different. Here is a complete one, for clips from audio:
+
+```toml
+# flows/clips.toml
+title = "Clips of the sermon"
+on = "clip"
+
+[steps.find]
+tool = "find-clips"
+
+[steps.time]
+tool = "time-words"
+
+[steps.lines]
+tool = "words-in-lines"
+
+[steps.draw]
+tool = "make-clip"
+
+[steps.words]
+tool = "write-clip-posts"
+
+[steps.approve]
+pause = "Can this clip go out as it is? Please watch it to the end with the sound on, and read the words of the posts. If something isn't right, what should be different?"
+after = ["draw", "words"]
+
+[steps.facebook]
+tool = "post-clip"
+with = { place = "facebook" }
+after = ["approve"]
+
+[steps.youtube]
+tool = "post-clip"
+with = { place = "youtube" }
+after = ["approve"]
 ```
 
-What it keeps: its sermon; the stretch, where it begins and ends; why it was chosen; what could be misheard;
-its words with a time for each; who is preaching in it, when it is cut from video; and where it was posted. Its
-sound, its video and its cover stay in `work/`, on the machine that made them.
+**For clips from video,** replace the `draw` step with these two, and change `draw` to `cut` in `after`:
 
-## The tools
+```toml
+[steps.who]
+tool = "who-is-preaching"
+after = ["time"]
 
-| Tool | Who does it | What it does |
-| --- | --- | --- |
-| `find-clips` | The agent, or a person who names the piece | Begins a clip for each good piece of a sermon. |
-| `time-words` | A program | Cuts the piece out of the sound, evens its loudness, and hears it again by itself, so that each word has its own time. |
-| `words-in-lines` | The agent | Settles which words were said, and breaks them into what is seen at one time. |
-| `make-clip` | The agent, or code | From sound: draws the clip in the church's look ([How a clip looks](clips-look.md)). |
-| `who-is-preaching` | The agent, or a person it asks | From video: says who is preaching, from one picture of each shot. |
-| `clip-from-video` | A program | From video: cuts it upright around the preacher, with the words over it. |
-| `write-clip-posts` | The agent | Writes the title and the few words for each place. |
-| `post-clip` | The place's provider | Puts it up as a Reel on Facebook or a Short on YouTube. |
-| `post-story` | The place's provider | Puts it up as a story of the church's Facebook Page, beside the Reel or without one. |
-| `send` | The place's provider | Takes the finished clip, its cover and its words to a folder, a Drive or a mailbox. |
-
-[The tools](tools.md) has the settings and the set-up of each. Making the words needs the transcriber
-(`uv sync --extra transcribe`), and drawing them needs the extra `services`. No graphics card is needed.
-
-**In a flow** they mostly come in this order. For a clip from sound: `find-clips`, `time-words`, `words-in-lines`, `make-clip`. For one from video:
-`find-clips`, `time-words`, `words-in-lines`, `who-is-preaching`, `clip-from-video`. After either, `write-clip-posts`, then `post-clip` for each place, `post-story`, or `send`. Whether a pause for a person
-stands before those last ones is the church's to say. [Your own flow](your-own-flow.md) says how a flow is written.
-
-**To go on with one clip alone,** name it: `uv run kit go clip/...`. Without a name, `uv run kit go` does whatever is ready on every flow of the church, the sermon's own included.
-
-## Finding them
-
-A flow that begins with `find-clips` is started with the sermon:
-
-```sh
-uv run kit start FLOW --sermon latest
+[steps.cut]
+tool = "clip-from-video"
 ```
 
-That writes the agent's job, with the whole transcript in it. The agent hands back at most `how_many` pieces, each one
-stretch with nothing left out, with **why** it is good and **what could be misheard** by somebody who did not
-hear the sermon. Say what your church looks for, in your own words:
+Then:
+
+```sh
+uv sync --extra transcribe --extra services     # with any other extra this machine uses; from YouTube's video, --extra youtube too
+uv run kit flows                                # what is still to be set up
+uv run kit flows write
+```
+
+Write down what you're looking for, and where your clips go:
 
 ```toml
 # config/find-clips.toml
-look_for = "Something that would speak to a neighbour who has never been to church. Nothing about our own programs."
+look_for = "Something that would speak to a neighbor who has never been to church. Nothing about our own programs."
 how_many = 3
-shortest = 20
-longest = 60
 ```
-
-When you know the piece already, name its two times, and nothing is read:
-
-```sh
-uv run kit start FLOW --sermon latest --start 7:27 --end 8:02 --title "Empty hands"
-```
-
-**A piece that is a clip already is not begun again,** also when it comes back under another name, or after its sermon was cut and every time
-in it moved. One piece is the same words, or nearly all of the same stretch; a short piece inside a longer one is a clip of its own when somebody asks for it. A clip that nobody
-wants is taken off the flow: `uv run kit leave FLOW clip/...`.
-
-**To move an end:** `uv run kit set clip/... stretch 7:25-8:02`. What was made of it is then made again.
-
-### What the person who says yes is told
-
-At a pause, `uv run kit next` prints what could be misheard, every place where the hearing and the transcript differ, whether he runs
-straight on where the clip ends, and whether the sermon itself still waits for its own yes. Give the person the clip itself, with its sound: how it ends, and
-whether the words are on time, is heard and not read.
-
-## The words
-
-`time-words` moves the two ends into the breath beside the first and the last word. Then it hears each stretch of
-speech between two pauses by itself, since a transcriber otherwise puts a word into the pause before it, and a word that lights
-in a silence is the first thing anybody sees.
-
-`words-in-lines` shows the agent what was heard beside what the transcript has. The agent writes the words, a line of text
-for each phrase and ` / ` where a line of the screen ends:
-
-```
-Imagine a man / who is handed / a priceless gift,
-wrapped and ready.
-```
-
-The kit puts the times to them. Where the hearing and the transcript agree, it takes those words and no others: a clip is what was
-said, and all of it. Where they differ, the agent chooses one of the two, and the person who is asked about the clip is told of each such
-place, and which was chosen. A word that both have wrong, a name perhaps, is put right in [the sermon's transcript](fixing-things.md) first.
-
-## From video
-
-The sermon's video has to be on this machine, or on YouTube, from where it is fetched (`uv sync --extra youtube`).
-
-1. `who-is-preaching` finds where one camera gives way to another, and makes one picture of each shot with a number on
-   everybody in it. The agent looks, and says which number is preaching. An agent that cannot see pictures sends
-   them to a person, who answers with the number.
-2. `clip-from-video` keeps to that person. The frame stands still, and goes gently after a preacher who walks.
-   `camera = "still"` in `config/clip-from-video.toml` has it never move.
-
-**An upright picture uses a third of a wide one,** and makes it larger. From a camera that is framed on the pulpit
-that is good. From one at the back of the room the preacher is small and soft: the kit measures the face, says so to
-the person who is asked, and a clip from the sound is then the better one. `closer = 1.5` comes half as close again.
-
-The two programs that find people come from their own projects, once, the first time they are needed:
-[YOLOX-tiny](https://github.com/Megvii-BaseDetection/YOLOX) (Apache 2.0) and [YuNet](https://github.com/opencv/opencv_zoo) (MIT; it
-was trained on pictures whose own license is for non-commercial use). The kit checks that each is the file it knows. They
-run on your machine, and no picture leaves it.
-
-## When the sermon changes
-
-A clip keeps the words that were there when it was chosen, and looks at its sermon each time.
-
-- **The recording was cut, and every time moved:** the same words are found again, and the clip moves there when its words
-  are timed again.
-- **The transcript was put right inside the clip,** or the sermon has another title or passage: what shows it is made again, and a
-  yes is asked for again.
-- **Other words are there now:** the clip stops, and says so.
-- **The sermon was taken down:** nothing more is done with its clips; none is made, posted or sent. A clip that is out already is taken down by hand, in the
-  place itself.
-
-`uv run kit clips` and `uv run kit check` say which clips this is true of.
-
-## Posting
-
-Write the places in `config/write-clip-posts.toml`, and how the church sounds:
 
 ```toml
 # config/write-clip-posts.toml
@@ -148,82 +115,117 @@ places = ["facebook", "youtube", "instagram"]
 whole_sermon = "The whole sermon is on our YouTube channel."
 ```
 
-A link under a YouTube Short, or on Instagram, does not open, so where the whole sermon is belongs in words.
+Links under YouTube Shorts and on Instagram don't work, so tell people in words where to find the whole sermon.
 
-`post-clip` puts a clip up in one place, by the way in the church chose there. **Look at a trial clip first:** a sermon
-that was posted says nothing of a clip. When the church has seen one, write `trial_clip = true` under `[setup]` in the place's
-settings; until then `uv run kit go` posts none by itself. A clip is never posted twice to a place, and nor is another that is
-the same piece.
+## Each week
 
-- **Facebook:** a Reel, 3 to 90 seconds by the way `token` ([Facebook](providers/facebook.md#clips)).
-- **Facebook, as a story:** `post-story`, a step of its own, of 60 seconds at the most ([A story](providers/facebook.md#a-story)). It is gone after a day, has no words, and needs
-  a trial of its own, `trial_story = true`.
-- **YouTube:** an upright video of three minutes or less is a Short by itself ([YouTube](providers/youtube.md#clips)).
+The sermon needs its transcript. Then:
+
+```sh
+uv run kit start clips --sermon latest     # the agent's job: choose the pieces
+uv run kit go
+uv run kit next                            # what is the agent's, and the question for the person
+uv run kit clips                           # every clip: its sermon, its day, and where it was posted
+```
+
+If you already know which part you want, give its start and end times. The agent doesn't have to read anything:
+
+```sh
+uv run kit start clips --sermon latest --start 7:27 --end 8:02 --title "Empty hands"
+```
+
+To drop a clip you don't want, use `uv run kit leave clips clip/...`. To change where it starts or ends, use
+`uv run kit set clip/... stretch 7:25-8:02`. To work on just one clip, use `uv run kit go clip/...`. [Clips in detail](clips-in-detail.md) covers fixing a wrong word, what happens if the sermon
+changes, and everything else.
+
+## Posting
+
+`post-clip` posts a clip in one place. **Look at a test clip first,** even if you've already tested a whole sermon.
+When you're happy with it, write `trial_clip = true` under `[setup]` in that place's
+settings. Until then, `uv run kit go` won't post any clips by itself. ChurchKit never posts the same clip twice, or another clip of the
+same part of a sermon.
+
+- **Facebook:** a Reel, 3 to 90 seconds long if you use the way `token` ([Facebook](providers/facebook.md#clips)).
+- **A Facebook story:** `post-story` is its own step, up to 60 seconds ([A story](providers/facebook.md#a-story)). It disappears after a day, has no caption, and needs
+  its own test, `trial_story = true`.
+- **YouTube:** YouTube turns a vertical video of three minutes or less into a Short ([YouTube](providers/youtube.md#clips)).
 
 ### On its day
 
-Three clips that are ready on Sunday, with one yes for all of them, need not go out at once. Give each its day:
+You can approve three clips on Sunday and still post them on different days. Give each one a day:
 
 ```sh
 uv run kit set clip/... goes_out monday                 # the next Monday after today
-uv run kit set clip/... goes_out "2026-12-30 18:00"     # a date, and from which hour on
-uv run kit unset clip/... goes_out                      # no day: it goes as soon as it may
+uv run kit set clip/... goes_out "2026-12-30 18:00"     # a date, and the earliest time
+uv run kit unset clip/... goes_out                      # no day: it goes out as soon as it can
 ```
 
-The steps that post it, to every place, wait for that day by the church's own clock (`timezone` in `church.toml`), whatever the clock of the machine says. `uv run kit clips` and `uv run kit next` say what goes
-out when, and whoever is asked for the yes hears it. A yes holds when the day is moved. On the day, `uv run kit go` posts what is due, so something has to run it then: [Something that goes out on a day](on-a-schedule.md#something-that-goes-out-on-a-day).
+ChurchKit uses your church's time zone (`timezone` in `church.toml`), no matter what the computer's clock says. The day applies to every place the clip goes. `uv run kit clips` and `uv run kit next` show the
+schedule, and the person who approves the clip sees it too. You can move the day without asking for approval again.
 
-**A day that went by is told, and nothing is posted late.** When the machine slept from Sunday to Friday, Friday's clip goes out, and `kit go` says of the other two that they did not. Give each another day; `today` is one.
-So it is with a post that broke off at its last request: on another day the kit asks Facebook after it and notes it if it is there, but does not put it out.
-A clip that reached one place on its day and not another waits, for that other place, in the same way.
+Something has to run `uv run kit go` on that day to post it. See [Something that goes out on a day](on-a-schedule.md#something-that-goes-out-on-a-day).
 
-One day holds for every place a clip goes to. It holds the steps that do one of the kit's own tasks for posting, also by a tool of the church's own. A step with a task of the church's own, or a tool that somebody runs by itself (`uv run kit use`), does not wait.
+**ChurchKit doesn't post late.** If the computer was off from Sunday to Friday, Friday's clip goes out, and `kit go` tells you that the other two didn't. Give them a new day, which can be `today`.
+If a post gets interrupted at the last step, ChurchKit checks Facebook for it later and saves the link if it's there. It doesn't post it on a different day.
+If a clip went out in one place but not another, it waits for a new day for the other place.
 
-A sermon can have a day too: `uv run kit set SERMON goes_out ...`. Its posts wait for it, and its page on the website does not.
+This works for any step that uses one of ChurchKit's own posting tasks, even with a tool you built. It doesn't apply to a task you made up yourself, or to a tool someone runs by hand (`uv run kit use`).
+
+You can schedule a sermon too: `uv run kit set SERMON goes_out ...`. Its posts wait for that day, but its web page doesn't.
 
 ### Where it goes
 
-A clip goes to every place that its flow has a step for. When one is to go elsewhere, its record says so, and the steps for the other places are settled without doing anything:
+A clip goes to every place in its flow. To send one somewhere else, set it on the clip:
 
 ```sh
 uv run kit set clip/... goes_to "not facebook-story"    # everywhere but there
 uv run kit set clip/... goes_to "also facebook-story"   # there as well
-uv run kit set clip/... goes_to "facebook, youtube"     # these and no others
+uv run kit set clip/... goes_to "facebook, youtube"     # only these
 ```
 
-- **A step that is for some clips only** says `only_when_named = true` in the flow. It is done for a clip whose `goes_to` names its place, and is settled for the rest. Whoever is asked for the yes is asked about it too.
-- **A step that is new in a flow does not reach back,** nor one that was for some clips only and is for all of them now. A clip that had its yes before the step was there, or was posted already where nobody is asked, does not go to the new place. `uv run kit next` says so while the clip is on its flow, with
-  the line that sends it there after all.
-- For a clip that has finished its flow: `uv run kit do clip/... STEP --again`.
-- Adding a place is the church's word, as the yes is. Taking one away, or moving the day, asks nobody again.
+- **To use a step only for certain clips,** write `only_when_named = true` on it. ChurchKit then only does that step for clips whose `goes_to` names the place. The person who approves the clip sees where it's going.
+- **New places don't apply to old clips.** If you add a posting step to your flow, clips that were already approved or posted don't go there. The same is true if you take `only_when_named` off a step. While a clip is still on its flow, `uv run kit next` shows you
+  how to send it there anyway.
+- If the clip is already finished, use `uv run kit do clip/... STEP --again`.
+- Only add a place if the church says so. You can remove a place or change the day without asking again.
 
-A sermon has `goes_to` in the same way.
+You can use `goes_to` on a sermon in the same way.
+
+### Not before its sermon
+
+A clip points people to the full sermon, so it doesn't go out until the sermon is approved. That's true even if the clip has its own approval and its day has come. `uv run kit next` and `uv run kit clips` show which sermon a clip is waiting for. If its day passes while it waits, give it a new one.
+
+If the sermon was taken off its flow before it was approved, the clip still waits until someone lets the sermon out. Running the posting tool by itself (`uv run kit use post-clip`) doesn't get around this.
+
+If the sermon was never on a flow, its flow has no pause, or it's already on the website, the clip doesn't have to wait. If you want clips to go out first, maybe to invite people to church on Sunday, write this at the top of the clips flow:
+
+```toml
+on = "clip"
+ahead = true
+```
 
 ### From a phone: Instagram, or anywhere else
 
-The kit does not post to Instagram. It sends the finished clip to where a phone finds it, and a person posts it:
+ChurchKit doesn't post to Instagram. It sends the finished clip somewhere you can get it on your phone, and you post it:
 
 ```sh
 uv run kit send video clip/... --to drive
 ```
 
-Three files arrive under the clip's own name: the video, its cover, and a text with the title and the words for each place it has not been posted to. `folder`,
-`drive` and `email` take them. On the phone:
+You get three files with the clip's name: the video, its cover, and a text file with the title and caption for each place it hasn't been posted yet. You can send them to a `folder`,
+to `drive` or by `email`. On your phone:
 
-1. Save the video and the cover to the phone's photographs, and copy the words.
-2. In Instagram: **+**, **Reel**, choose the video, **Next**. Add no text and no music: its words are on it.
-3. Paste the words, choose the cover, and **Share**.
+1. Save the video and the cover to your photos, and copy the caption.
+2. In Instagram, tap **+**, **Reel**, choose the video, and tap **Next**. Don't add text or music. The captions are already on it.
+3. Paste the caption, choose the cover, and tap **Share**.
 
-Then tell the kit, so that the clip's record has it and nobody posts it again:
+Then tell ChurchKit, so nobody posts it again:
 
 ```sh
 uv run kit set clip/... posts '[{"at": "instagram", "url": "https://www.instagram.com/reel/..."}]'
 ```
 
-## Songs, faces and voices
+## AI voices
 
-- **Music in a clip** can have it silenced or blocked. Choose a piece with speech alone.
-- **Children, and people who did not come to be filmed,** may be beside the preacher. Look at the whole clip before you say yes.
-- **A sermon read by a made-up voice** is said to be that where the place asks, for its clips too, once its record has it:
-  `uv run kit set SERMON ai_content true`. Where a recording says of itself, near its beginning or its end, that it is made by AI, and the record says nothing
-  of it, the kit says so at the pause, or before it posts. Cutting and lettering a real sermon is not that.
+If the sermon was read by an AI voice, mark it with `uv run kit set SERMON ai_content true`. ChurchKit then says so wherever the site asks, for its clips too. If a recording says near its beginning or end that it was made with AI, and you haven't marked it,
+ChurchKit tells you when you're asked to approve it. If your flow has no pause, it only prints a note and then posts, so mark the sermon first. Trimming a real sermon and adding captions doesn't count as AI content.

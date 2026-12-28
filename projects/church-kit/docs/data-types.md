@@ -1,29 +1,57 @@
-# Data types
+# Keeping track of anything else
 
-> "We hold a retreat every spring. I want the kit to see that through as well."
+> "We have a retreat every spring. Can it keep up with that too?"
 
-What the kit keeps, it keeps as records: one small file for each sermon, each order of service, each
-song. A church can have records of anything else that it does the same work for each time: a retreat,
-a class, a baptism, a visit. Each kind is a **type**, and everything works the same for all of them:
-flows, pauses, what to ask people for, the history, the picture for a phone.
+Yes. ChurchKit can keep track of anything your church does more than once, like retreats, weddings, events, membership classes and building
+maintenance. It remembers the details, follows your checklist, asks people for what's missing, and tells you what's left to do.
 
-| Type | What it is | How one is told from another |
+## What to say to your agent
+
+> We have a retreat every spring. Help me keep track of it: the speaker, the location, the packing list, and
+> what's still up in the air.
+
+> Here's what we do for every wedding: ... Turn it into steps, and tell me each week what's left for the next one.
+
+> Keep track of our events. Put the next three weeks in the bulletin.
+
+Your agent will want to know:
+
+- **What makes one different from the next?** For a wedding, it's the names and the date.
+- **What do you want to keep about each one?** Start with a few things. You can add more later.
+- **What happens each time, and who does it?** Your agent can do some of the steps. For the rest, it asks someone whether they're
+  done.
+- **Who should see something before other people do?**
+- **Is any of it private?** You can keep visitors' names on one computer, for example, instead of saving them online.
+
+Once it's set up, ask "What's left for the retreat?" any time you like. The agent can also send you
+[a picture of where things stand](flows.md#the-flows-page-and-its-picture).
+
+**Do you just need a reminder?** That's simpler. See
+[jobs for the whole church](flows.md#a-flow-that-runs-for-the-church-as-a-whole).
+
+---
+
+The rest of this page is for your agent, or for you at a command line.
+
+## What a type is
+
+Everything ChurchKit keeps track of is a **record**, one small file for each thing. Each kind of record is a **type**, and they all
+work the same way. They can have flows, pauses, details to ask for, a history, and a picture of where things stand.
+
+| Type | What it is | What makes each one different |
 | --- | --- | --- |
 | `sermon` | A sermon ([the data format](data-format.md)). | Its date and title. |
 | `service` | An order of service ([Orders of service](orders-of-service.md)). | Its date and name. |
 | `song` | A song the church sings ([Songs](songs.md)). | Where it was read from, and its title. |
-| `clip` | One short piece of a sermon, to be put out by itself ([Clips](clips.md)). | Its sermon and its title; and two that are the same piece are one. |
+| `clip` | One short piece of a sermon, to be put out by itself ([Clips](clips.md)). | Its sermon and its title. Two clips of the same part count as one. |
 | `saved-order` | An order that services begin from ([Orders of service](orders-of-service.md#the-same-order-every-week)). | Its name. |
-| `person` | Somebody of the church: their titles, and how they are reached ([People](people.md)). | Their name. |
+| `person` | Someone in the church: their titles, and how to reach them ([People](people.md)). | Their name. |
 | `custom-...` | One of the church's own. | What you say. |
-
-For a job that keeps nothing, such as a reminder, a flow for the church as a whole is lighter
-([Flows](flows.md#a-flow-that-runs-for-the-church-as-a-whole)).
 
 ## Naming one
 
-A sermon is called by its id, or any part of it that no other shares. Everything else is called by its
-type and its id with a stroke between them:
+For a sermon, use its id, or any part of it that no other sermon has. For everything else, write its
+type, a slash, and its id:
 
 ```sh
 uv run kit show service/2026-12-27-morning-worship
@@ -33,7 +61,7 @@ uv run kit show custom-retreat/latest
 
 ## Making one of your own
 
-Say the church holds retreats, and someone writes a packing list for each.
+Say your church has a retreat each year, and somebody writes a packing list for each one. Here is the whole thing, from start to finish.
 
 **1. The type,** `custom/types/retreat.json`:
 
@@ -49,14 +77,14 @@ Say the church holds retreats, and someone writes a packing list for each.
 | Key | What it holds |
 | --- | --- |
 | `title`, `about` | What it is, in words. |
-| `told_by` | The pieces that tell one from another. All must be given when one is begun, and the same ones again mean the same record. |
-| `pieces` | Everything kept about each one: the kit's pieces by their own names (`uv run kit pieces`), the church's with `custom-` in front. |
-| `kept` | Where its records are kept. Left out, they are saved in the repository, in `data/custom-retreat/`. `"machine"` keeps them in `work/`, on this machine alone. |
+| `told_by` | The details that make each one different. You have to give all of them when you start one. If you use the same ones again, you get the same record. |
+| `pieces` | Everything you keep about each one. Use ChurchKit's own pieces by name (`uv run kit pieces`), and put `custom-` in front of yours. |
+| `kept` | Where to keep the records. Normally, they're saved with your other files, in `data/custom-retreat/`. `"machine"` keeps them only on this computer, in `work/`. |
 
-It is `custom-retreat` from then on. A recording, a transcript and what is worked out from them go with
-a sermon: for a talk at the retreat, begin a sermon as well.
+From now on, its name is `custom-retreat`. Recordings and transcripts only go with
+sermons, so if you record a talk at the retreat, start a sermon for it too.
 
-**2. A piece of its own,** where the kit has none that fits, `custom/pieces/packing.json`:
+**2. A piece of its own,** if ChurchKit doesn't have one that fits, `custom/pieces/packing.json`:
 
 ```json
 {
@@ -106,8 +134,9 @@ ask = ["date", "speaker"]
 tool = "custom-packing-list"
 
 [steps.approve]
-pause = "Whoever runs the retreat reads the list, and says it can go out."
+pause = "Can this packing list go out? If something isn't right, what should be different?"
 after = ["packing"]
+note = "For the agent: ask whoever runs the retreat."
 
 [steps.keep]
 tool = "save"
@@ -122,17 +151,46 @@ uv run kit start retreats --title "Spring Retreat"
 uv run kit next
 uv run kit set custom-retreat/spring-retreat date 2027-05-01
 uv run kit do custom-retreat/spring-retreat packing
-uv run kit pass custom-retreat/spring-retreat approve --by "the organiser"
+uv run kit pass custom-retreat/spring-retreat approve --by "the organizer"
 ```
 
-`kit start` takes the pieces a person gives, by name. A flow on a type of your own needs no step that
-begins it. What a bulletin or the website shows of such records is a setting of theirs
-([Make a bulletin](bulletin.md)).
+`kit start` takes the pieces a person gives, by name. You don't need a step that begins the record. The first step does have to
+be a tool, though: a flow on a type of your own can't open with a pause, since a pause holds back what comes after something. To show these records in the bulletin, use its settings ([Make a bulletin](bulletin.md#3-blocks)).
+
+## Another example: events in the bulletin
+
+A record doesn't need much of a flow to be useful. Say `custom/types/event.json` keeps a title, a date, a time and
+two pieces of the church's own, where it is and what to know about it:
+
+```json
+{
+  "title": "Event",
+  "about": "Something coming up at the church.",
+  "told_by": ["title", "date"],
+  "pieces": ["title", "date", "time", "custom-where", "custom-news"]
+}
+```
+
+These lines in `config/make-bulletin.toml` then print the next three weeks, and drop each event once it's over:
+
+```toml
+[[blocks]]
+title = "Coming up"
+type = "custom-event"
+label = "{title}"
+detail = "{date}, {time}, {custom-where}"
+words = "{custom-news}"
+days = 21
+many = 5
+```
+
+[Make a bulletin](bulletin.md#3-blocks) has the rest. The [sermon website](../tools/make-website/README.md) shows sermons, not
+events. For your church's main website, the agent needs a way in to it: [a provider of your own](custom.md#a-provider).
 
 ## Reading them from another system
 
-A type can have a tool that begins its records, as sermons have imports. Its task has the scope
-`"start"`, and says which type it begins:
+You can build a tool that starts records from another system, the way ChurchKit imports sermons. Its task has the scope
+`"start"`, and says which type it starts:
 
 ```json
 {
@@ -144,10 +202,10 @@ A type can have a tool that begins its records, as sermons have imports. Its tas
 }
 ```
 
-The tool can be a program, a job for the agent, or work through a provider
-([Make your own](custom.md#a-tool-that-begins-records)). Read again, it finds the same record, takes
-what changed there, and what was made from it is made again. What a person changed here stays, and
-you are told where the two differ.
+The tool can be a program, a job for your agent, or a connection through a provider
+([Build your own](custom.md#a-tool-that-begins-records)). When you run it again, it recognizes the same record, takes
+the changes, and redoes whatever used the old details. If you've changed something in ChurchKit, your version stays, and
+you're told where the two differ.
 
-A tool for one type can look at another's by its day, as `details-from-service` does:
+A tool for one type can look up another type by date, the way `details-from-service` does:
 `records.on_date("service", "2026-12-27")`.

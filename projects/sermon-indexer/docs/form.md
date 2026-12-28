@@ -1,10 +1,10 @@
 # The pages without a frame
 
-For whoever builds the church's own website, a person or an agent: what ChurchKit hands over when the sermon pages are to be
-inside it, and what to do with it. What the church does is in [Inside the church's own website](inside.md).
+This page is for the developer or agent who builds the church's main website. It explains what ChurchKit gives you when the sermon pages go
+inside that website, and what to do with it. The church's side is in [Inside the church's own website](inside.md).
 
-ChurchKit makes what is inside each page. Your website puts its header, menu and footer around it, and gives it its colours and
-fonts. Everything is in one folder, `inside/`, and is replaced whole each time. Never edit what is in it.
+ChurchKit makes the content of each page. Your website adds its own header, menu, footer, colors and
+fonts. Everything is in one folder, `inside/`, and ChurchKit replaces the whole folder each time, so never edit anything in it.
 
 ## What is in the folder
 
@@ -31,7 +31,7 @@ fonts. Everything is in one folder, `inside/`, and is replaced whole each time. 
 5. **Show each line of `must_show` on every sermon page.** Under the pages is a good place.
 6. **Link the `sections`** somewhere on the sermon pages: search, Scripture, topics, all sermons.
 
-Then say your colours and fonts, below. That is all of it, in a few lines of Python:
+Then say your colors and fonts, below. That is all of it, in a few lines of Python:
 
 ```python
 import json, shutil
@@ -107,7 +107,7 @@ theirs reaches yours. The stylesheet has no rule for a bare `body`, `h1` or `a`.
 **Your headings, paragraphs and links are theirs.** `h1`, `h2`, `h3`, running text and plain links follow your own rules. ChurchKit's own parts (a
 player, a row in a list, a card) do not.
 
-**Colours and fonts are variables.** Say them on `.ck`, or on `:root`:
+**Colors and fonts are variables.** Say them on `.ck`, or on `:root`:
 
 ```css
 .ck {
@@ -130,7 +130,7 @@ One that is not said follows the text around it, so the pages can be read before
 together:** what floats over the page has a light or a dark ground by the browser's choice until you do. For a dark look, give the variables other values;
 nothing in the pages asks the browser about it by itself.
 
-`top.html` is in `<div class="ck ck-top">` and `main.html` in `<div class="ck ck-main">`. Both also say which page they are, in `data-ck-page`: leave that, since ChurchKit tells by it whether a page is still up. A heading on a coloured ground has its own values:
+`top.html` is in `<div class="ck ck-top">` and `main.html` in `<div class="ck ck-main">`. Both also say which page they are, in `data-ck-page`: leave that, since ChurchKit tells by it whether a page is still up. A heading on a colored ground has its own values:
 `.ck-top { --ck-text: #fff; --ck-muted: #cdd; }`.
 
 **To change one part,** begin the rule with `body .ck`: `body .ck .ck-player { border: 0; }`.

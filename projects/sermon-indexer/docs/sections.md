@@ -1,12 +1,19 @@
 # Sections of your own
 
-A sermon's page has a player, the passage, a summary with topics, and the transcript.
-A church can add sections of its own to every sermon's page, each showing one thing the
-church keeps about its sermons: questions for small groups, a link to the printed
-handout, the songs sung that morning, the words the church posted with the recording.
+Every sermon's page has a player, the passage, a summary, topics and the transcript.
+You can add your own sections, like small group questions, a link to the
+handout, or a summary in Spanish.
 
-A section is called a **block**. It is a few lines of settings. There is no code to
-write and no page template to replace.
+## What to say to your agent
+
+> After each sermon, write five questions for our small groups, and put them on the sermon's page under the summary.
+
+> Add a link to our printed handout on each sermon's page.
+
+The rest of this page is for your agent, or for you at a command line.
+
+A section is called a **block**. It only takes a few lines of settings. You don't have to write any
+code or change a page template.
 
 ## A block shows one piece of sermon data
 
@@ -51,8 +58,7 @@ Text is always shown as plain text. A block cannot put HTML or a script on the p
 
 ## Showing something ChurchKit does not keep
 
-A block can show any piece. Most of what a church wants here is its own, though: nothing
-in the kit is called "small group questions". A church adds a piece of its own to its
+A block can show any piece. ChurchKit doesn't have a piece called "small group questions", though. A church adds a piece of its own to its
 sermon data, and a block shows it.
 
 1. **Make the piece.** One small file says what it is and what shape it has:
@@ -68,7 +74,7 @@ sermon data, and a block shows it.
    Saved as `custom/pieces/questions.json`, it is the piece `custom-questions`. Everything
    a church makes for itself is called with `custom-` in front, so it can never be
    confused with something that comes with the kit
-   ([Make your own](../../../docs/custom.md#a-piece-of-sermon-data)).
+   ([Build your own](../../../docs/custom.md#a-piece-of-sermon-data)).
 
 2. **Show it,** with the block at the top of this page.
 
@@ -80,10 +86,9 @@ sermon data, and a block shows it.
 
    Or a tool of the church's own can write them each week as a step of its flow, with
    the church's agent doing the writing
-   ([Make your own](../../../docs/custom.md#a-tool)).
+   ([Build your own](../../../docs/custom.md#a-tool)).
 
-`uv run kit check` holds every sermon's questions to the shape the piece gives, exactly
-as it does the kit's own pieces, so a page is never built from something malformed.
+`uv run kit check` makes sure every sermon's questions are in the right format, the same way it checks everything else.
 
 ## Checking your work
 

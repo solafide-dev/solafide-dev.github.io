@@ -1,31 +1,48 @@
 # Early in the week
 
-> "We know on Tuesday who is preaching and on what. Why wait for the recording?"
+> "We know on Tuesday who's preaching. Why wait until Sunday?"
 
-A sermon can begin at its date, days before it is preached. Each job is then done as soon
-as what it needs is there. The card can be up on Sunday morning because the title came on
-Thursday. The recording is levelled and transcribed when it is handed over, whether or not
-anyone has sent the title yet.
+You can start on a sermon before anyone preaches it. Give your agent the date, and it asks for the rest: the title,
+the passage, the preacher. When the title comes in on Thursday, it makes the artwork, and you can have it on the screen Sunday
+morning. When the recording comes in, it does everything else.
+
+## What to say to your agent
+
+> Start next Sunday's sermon now. Ask the preacher for the title and passage, and show me the artwork when it's ready.
+
+> Every Saturday, find out who's preaching and ask them for the title and passage. If you don't hear back in three hours, ask
+> whoever is running media that day.
+
+> Pastor John changed the title to Grace Alone.
+
+Your agent can ask each person by email or in a chat ([People](people.md)). If your order of service already lists the title and the
+passage, it can [get them from there](orders-of-service.md#the-sermons-details-from-the-service) and not ask anyone.
+
+**If something changes,** your agent redoes the artwork and the video, and asks you to approve them again.
+
+**Want to see where things stand?** Ask for a picture. This one is waiting for the passage and the recording:
 
 ![The flow for one Sunday, part-way through the week: the sermon is planned, the card waits for the passage, the recording step waits for the recording, and the rest come later](pictures/sermon.png)
 
-The kit says what is still missing, and what waits for it, on whatever day you ask.
+---
+
+The rest of this page is for your agent, or for you at a command line.
 
 ## What happens, and who does it
 
-This is the example flow `sunday`.
+This uses the example flow `sunday`.
 
-| When this is known or handed over | This can be done | Who |
+| When you have | ChurchKit can do | Who does it |
 | --- | --- | --- |
-| The date | The sermon is begun: `plan`. | Whoever knows it |
+| The date | `plan`: start the sermon | Anyone who knows the date |
 | Its title, passage and speaker | `slide`: the sermon's card | The agent, or code from the church's own design |
 | The recording | `level`, `transcribe`, then `subtitles` | Code |
 | The transcript | `read`: the summary, topics and sections. Then `posts`: the words for each place. | The agent |
-| The card and the levelled recording | `video` | Code |
-| Everything above | `approve`: someone looks and says yes, once. | A person |
-| The yes | It goes up everywhere the church posts: `youtube`, `spotify`, `facebook`. Then `publish`, onto the website. | The agent, or code |
+| The card and the leveled recording | `video` | Code |
+| Everything above | `approve`: someone approves it all at once | A person |
+| Approval | Post it everywhere: `youtube`, `spotify`, `facebook`. Then `publish` it on the website. | The agent, or code |
 
-Things may come in any order.
+These can come in any order.
 
 ## Doing it
 
@@ -36,7 +53,7 @@ cp flows/examples/sunday.toml flows/sunday.toml
 uv run kit flows write
 ```
 
-**Begin the Sunday** as soon as there is one to begin. The date is enough:
+**Start the sermon** as soon as you know the date:
 
 ```sh
 uv run kit start sunday --date 2027-01-03
@@ -53,11 +70,11 @@ uv run kit next
   ask     For the sermon on Sunday 3 January, please send the title, the passage, the speaker and the recording.
 ```
 
-That line can be sent as it is. `uv run kit ask --missing 2027-01-03` puts it in the way
-the church chose to be asked. Under it, `next` lists each thing with the jobs that wait for
-it and the command that puts the answer in.
+You can send that sentence as it is. `uv run kit ask --missing 2027-01-03` tells the agent who to ask and
+how. Below it, `next` lists what's waiting for each detail, and
+the command to enter the answer.
 
-**Put in what comes, when it comes:**
+**Enter each detail when you get it:**
 
 ```sh
 uv run kit set 2027-01-03 title "Saved by Grace"
@@ -65,20 +82,18 @@ uv run kit set 2027-01-03 speaker "John Smith"
 uv run kit do 2027-01-03 recording --file "C:\Recordings\sunday.mp3"
 ```
 
-**After each, do what can now be done:**
+**Then do whatever is ready:**
 
 ```sh
 uv run kit go
 ```
 
-Nothing of it is on the website until the church has said yes at `approve`, whatever has
-been made by then ([Flows](flows.md#pauses)).
+Nothing shows up on the website until someone approves it at `approve` ([Flows](flows.md#pauses)).
 
-**A recording that comes with no date** in its name, and none given, never joins a sermon by
-a guess. When any sermon is begun and waiting for its recording, on whatever day, the kit asks
-which sermon it is, and `--for SERMON` says so.
+**If a recording has no date,** in its name or from you, ChurchKit doesn't guess. If any sermon is waiting for its recording, it asks
+which one this is. Answer with `--for SERMON`.
 
-**Show the church where things stand** at any time, with a picture made for a phone:
+**To see where things stand,** make a picture for your phone:
 
 ```sh
 uv run kit map 2027-01-03
@@ -86,66 +101,56 @@ uv run kit map 2027-01-03
 
 ## When something changes
 
-The preacher sends another title on Saturday, after the card was made. Put it in:
+If the preacher changes the title on Saturday, after the card is done, enter the new one:
 
 ```sh
 uv run kit set 2027-01-03 title "Grace Alone"
 ```
 
-The kit says what is to be done again because of it, and the card is made
-again, and the video if there was one. If the church had already said yes, it is asked
-again, because what it said yes to has changed. The same holds when the title changes while
-the church is still looking: ask afresh, with the new card. Nothing already posted is touched: the kit
-says which place still has the old title ([Flows](flows.md#when-something-changes)).
+ChurchKit tells you what it has to redo. It makes the card again, and the video if there is one. If someone already approved
+the sermon, or is still looking at it, they're asked again with the new card. It doesn't change anything that's already posted, but it
+tells you which place still has the old title ([Flows](flows.md#when-something-changes)).
 
 ## Ways to use it early
 
-**The preacher says on Thursday.** Someone messages the agent: "Sunday is Ephesians 2, Saved
-by Grace." The agent begins the sermon, or fills in the one begun, and sends back the
-card the same hour.
+**Send the details in one message.** Tell your agent, "Sunday is Ephesians 2, Saved
+by Grace." It starts the sermon, or fills in the one you've started, and sends you the
+card.
 
-**The card on the screen.** The card is made as soon as its pieces are there, so it can
-be on the wall during the service, and the video later shows the same one.
+**Show the artwork during the service.** The card is ready as soon as the details are, so you can put it on the
+screen on Sunday. The video uses the same one.
 
-**A month at once.** Begin each Sunday of a series on the day the series is planned, with
-the passages. `uv run kit next` then lists what every one of them still lacks.
+**Plan a whole series.** Start every Sunday of the series at once, with
+the passages. `uv run kit next` then lists what each one still needs.
 
-**A guest preacher.** Begin the sermon with the date, and
-`uv run kit ask --missing SERMON` says what to ask the guest for.
+**Have a guest preacher?** Start the sermon with the date.
+`uv run kit ask --missing SERMON` tells the agent what to ask the guest for.
 
-**Two sermons on a day.** Begin the second with `--another`. When one recording comes in and
-both are waiting for one, the kit asks which it is.
+**Two sermons on the same day?** Start the second one with `--another`. If both are still waiting for a recording when one comes in, ChurchKit
+asks which sermon it belongs to.
 
-**The details from the order of service.** A church whose order of service names the
-preacher, the title and the passage need ask nobody: the step `details-from-service` takes
-them from it ([Orders of service](orders-of-service.md#the-sermons-details-from-the-service)).
+**Use your order of service.** If it lists the
+preacher, the title and the passage, you don't have to ask anyone. Add the step `details-from-service`
+([Orders of service](orders-of-service.md#the-sermons-details-from-the-service)).
 
-**A recording that arrives by itself.** Keep the flow that takes recordings in, from a
-Drive folder or by hand. A recording for a day that has a sermon begun joins that sermon,
-and goes on in the flow that took it in.
+**Pick up recordings automatically.** You can keep the flow that takes in recordings, from Google Drive
+or by hand. If you've already started a sermon for that day, the recording goes with that sermon, and it continues in the flow that
+took in the recording.
 
 ## Make it yours
 
-- **What must be there before the card is made:** `needs` on the `slide` step. The example
-  waits for the passage and the speaker. Take the speaker out if your sermons name no one.
-- **What people are asked for:** `ask` at the top of the flow. Leave out what nobody should
-  be asked.
-- **Where it is posted:** a step for each place, and the same places in the `posts` step.
+- **What the card needs:** change `needs` on the `slide` step. The example
+  waits for the passage and the speaker. If your sermons don't name a speaker, take that out.
+- **What to ask people for:** change `ask` at the top of the flow.
+- **Where to post:** add or remove a step for each place, and change the list in the `posts` step.
 - **Anything else:** [Your own flow](your-own-flow.md).
-
-## What to ask your agent to do
-
-> Set up our week so that a sermon begins at its date, as the kit's guide says
-> (https://solafide.dev/church-kit/early-in-the-week/). Ask me what we want on every card,
-> who tells you the title and the passage, and how you should ask for them. Begin this
-> Sunday, and send me the picture of it.
 
 ## Traps
 
-- **Two flows that begin the same Sunday.** A recording joins the sermon already begun for
-  its day. A sermon imported from a podcast or from YouTube does not: it begins a record of
-  its own. Do not import what this flow posts.
-- **A recording with no date.** The kit joins a recording to a sermon by its day. When the
-  file's name holds none, give `--date`.
-- **Work on two machines.** The card may have been made on one and the recording handed to
-  another. See [A sermon's files on another machine](fixing-things.md#a-sermons-files-on-another-machine).
+- **Two flows that start the same Sunday.** A recording goes with the sermon you've already started for
+  that day. A sermon you import from a podcast or YouTube doesn't. It becomes a second record, so don't import what this flow
+  posts.
+- **A recording with no date.** ChurchKit matches recordings to sermons by date. If the
+  file name doesn't have one, use `--date`.
+- **Two computers.** The card may be on one and the recording on
+  the other. See [A sermon's files on another machine](fixing-things.md#a-sermons-files-on-another-machine).

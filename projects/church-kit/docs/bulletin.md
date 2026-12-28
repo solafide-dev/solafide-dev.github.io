@@ -1,27 +1,96 @@
 # Make a bulletin
 
-> "Print this Sunday's order of service. I want it to look like us."
+> "The bulletin takes up my whole Friday."
 
-The tool `make-bulletin` makes a PDF to print from an [order of service](orders-of-service.md).
-Its look is part of the church's one look, in the folder `design/` ([The church's look](design-language.md)):
-the church's colours, fonts and logo are said there once, and the bulletin draws on them.
-A church changes as much of the rest as it wants, one step at a time:
+Send your agent the order of service, and ChurchKit makes a bulletin you can print, in your church's colors and fonts. You approve it. If a
+hymn changes after that, it makes a new one and checks with you again.
 
-1. pick a design to begin from, or a [starting point](design-language.md#the-first-talk) that has a bulletin of its own;
-2. change its colours, fonts, style and looks;
-3. list the blocks it wants, and show any piece of its data in one, with no code;
+![Two pages of a folded bulletin: one with a call to worship for leader and people, two songs with all their words and a psalm, and one with the news, what is coming up, and lines for notes](pictures/bulletin-week.png)
+
+It can include:
+
+- the order of service, with who leads and when to stand;
+- **responsive readings,** creeds and prayers, with what everyone says in bold;
+- **songs** by title, by hymnal number, or with **all the words,** if you don't use a screen;
+- Scripture readings, printed out or just the reference;
+- **this week's announcements** and **upcoming events;**
+- who's serving, a QR code for giving, a picture, and room for sermon notes.
+
+Print it on letter, legal or whatever you use: flat, folded into a booklet, folded in three, or two to a sheet and cut.
+
+## What to say to your agent
+
+> Make our bulletin for Sunday. Here's a photo of the order of service, and here's an old bulletin we like. Show me pictures
+> after each change.
+
+It will ask what paper you print on, whether it folds, and what you want in it. After that, a normal week sounds like this:
+
+> Here's Sunday's order of service. For announcements: the roof is finished, and thank you to everyone who gave.
+
+**Upcoming events** can fill themselves in. Ask your agent to [keep track of your events](data-types.md#another-example-events-in-the-bulletin), and the
+next few weeks are in the bulletin without anyone typing them again.
+
+**Before you print:** songs still under copyright need a license if you print the lyrics. And have the agent check the order of service one last time, in case
+something changed.
+
+---
+
+The rest of this page is for your agent, or for you at a command line.
+
+## How it works
+
+The tool `make-bulletin` makes a PDF from an [order of service](orders-of-service.md). It uses the colors, fonts and logo you've set for everything
+([Your church's look](design-language.md)). You can change as much of the rest as you like, one step at a time:
+
+1. pick a design, or a [starting point](design-language.md#the-first-talk) that includes a bulletin;
+2. change its colors, fonts and style;
+3. choose what goes in it, using blocks;
 4. choose the paper and the fold;
 5. add a stylesheet;
-6. replace a template, and keep the rest;
-7. make blocks of its own.
+6. replace one of the templates;
+7. make your own blocks.
 
-Stop at the first step that gives what the church wants. An update of the kit keeps all of it.
+Stop as soon as you like what you see. Updates keep all of your changes.
 
 | What | Where it is |
 | --- | --- |
 | How it looks (steps 1, 2, 5 and 6) | `design/bulletin.toml`, and the folder `design/bulletin/` |
 | What is on it and on what paper (steps 3 and 4) | `config/make-bulletin.toml`, with the files its blocks name in `resources/make-bulletin/` |
-| Blocks of the church's own (step 7) | `custom/blocks/` |
+| Your own blocks (step 7) | `custom/blocks/` |
+
+The bulletin in the picture above is this, in `config/make-bulletin.toml`:
+
+```toml
+# config/make-bulletin.toml
+songs = "words"
+layout = "folded"
+
+[[blocks]]
+block = "cover"
+size = "page"
+
+[[blocks]]
+block = "order"
+
+[[blocks]]
+block = "text"
+title = "News"
+page = "new"
+text = "The roof is finished. Thank you to everybody who gave."
+
+[[blocks]]
+title = "Coming up"
+type = "custom-event"
+label = "{title}"
+detail = "{date}, {time}, {custom-where}"
+words = "{custom-news}"
+days = 21
+many = 5
+
+[[blocks]]
+block = "notes"
+lines = 9
+```
 
 ![The two designs that come with the kit, Classic and Modern, with the same service](pictures/bulletin.png)
 
@@ -39,38 +108,37 @@ uv run kit make bulletin service/2027-01-03-morning-worship    # a real one
 uv run kit check                            # what is wrong, and where
 ```
 
-`show` draws the bulletin over a plain service, a full one and an awkward one, and over services the church has
-had, saves a picture of every side of the paper in `work/design/bulletin/`, and says what a program can find
-wrong: a line of the order that is not printed, words too near the edge for a printer, words too small or too
-faint to read, what everyone says together cut between two pages. Look at every picture after each change.
-A piece the church has not kept yet is made up in the example, so that its block can be seen.
+`show` tries your bulletin on a plain service, a full one and a tricky one, and on services you've already
+had. It saves a picture of every page in `work/design/bulletin/` and tells you about any problems it finds:
+a line that isn't printed, text too close to the edge for a printer, text that's too small or too
+faint, or a responsive reading split between two pages. Look at every picture after each change.
+If you don't have some information yet, the example makes it up so you can see that part.
 
-## The design's own yes
+## Approving a design
 
-A bulletin in the kit's design, with the church's colours and fonts, needs no yes for its design. One the church
-has made its own (anything in `design/bulletin.toml` or `design/bulletin/`) is used once a person has seen it and said yes:
+If you use one of ChurchKit's designs with your own colors and fonts, you don't have to approve the design. If you've
+changed it (anything in `design/bulletin.toml` or `design/bulletin/`), someone has to approve it before it's used:
 
 ```sh
 uv run kit design approve bulletin --by "the pastor"
 ```
 
-Until then, and whenever the design is changed afterwards, the kit's own is printed in its place and
-`uv run kit next` says so. The same happens for a week whose words do not fit the church's design: that week
-the kit's is printed, and the church is told which it has ([The church's look](design-language.md#when-a-week-does-not-fit)). When the
-machine is only too busy to draw, the step stops instead, and is run again.
+Until then, ChurchKit prints its own plain design instead, and
+`uv run kit next` tells you. The same thing happens if you change the design later, or if one week's text doesn't fit it. You're
+always told which design you got ([Your church's look](design-language.md#when-a-week-does-not-fit)). If the
+computer is just too busy, the step stops, and you run it again.
 
-## A yes is for what was seen
+## Approving a bulletin
 
-Once somebody has said yes to a bulletin, anything that changes what is printed makes it out of date: a line of the
-service, the words of a song, an event or the sermon in a block, the church's own words, a setting, the design, a stylesheet, a template.
-`uv run kit go` then makes it again, and the yes is asked for again, also when the service had finished its flow.
+An approval only covers the bulletin that person saw. If anything on it changes afterward, like a line of the
+service, a lyric, an event, an announcement or the design, `uv run kit go` makes a new one and asks for approval again.
 
-The same holds for whatever else is made from the service: the slides, or what [a tool of the church's own](custom.md#done-again-when-something-changes)
-makes, when its task says what `shows` in it. Where a step of the flow sends it on after the yes, to the office's folder say, the new
-one is sent once it has its own yes.
+The same goes for the slides, and for anything [a tool you've built](custom.md#done-again-when-something-changes)
+makes from the service, if its task says what it `shows`. If your flow sends the bulletin somewhere, like the office's folder, it sends the new
+one after it's approved.
 
-That ends with the day of the service. After it nothing is made again by itself, and the kit says so, with the command that
-makes it again all the same. An update of the kit makes nothing again that was approved.
+After the day of the service, ChurchKit doesn't make it again by itself. It tells you so, and shows the command to do it
+anyway. Updating ChurchKit never changes a bulletin that's been approved.
 
 ## 1. A design
 
@@ -81,8 +149,8 @@ like = "classic"
 
 | Design | Look |
 | --- | --- |
-| `classic` | A book's letters, headings in spaced capitals between two fine lines, a row of dots from each item to what it is. All in black. |
-| `modern` | Clean letters set from the left, each item's name in a column of its own, headings in the church's colour. |
+| `classic` | Type like a book's, headings in spaced capitals between two thin lines, and a row of dots from each item to its details. All in black. |
+| `modern` | Clean, left-aligned type, with item names in their own column and headings in your church's color. |
 
 Everything else in that file is laid over the design it is `like`. A
 [starting point](design-language.md#the-first-talk) (`uv run kit design starts`) brings a bulletin that goes with its
@@ -111,15 +179,15 @@ margin = "0.6in"
 section = { size = 1.3, bold = false }
 ```
 
-**`[colors]`** has the names every item of the church's look has. A colour is `"#2f5d50"`, or `"church"` for the
-one of that name in `design/design.toml`. Paper is not a screen: a design says which of the church's colours
+**`[colors]`** has the names every item of the church's look has. A color is `"#2f5d50"`, or `"church"` for the
+one of that name in `design/design.toml`. Paper is not a screen: a design says which of the church's colors
 it prints, so that a church with a dark website does not get a black page.
 
-| Colour | Where |
+| Color | Where |
 | --- | --- |
 | `bg` | The page. Anything but white is printed to the edges. |
 | `text`, `muted` | The words, and the quieter ones. |
-| `accent` | The church's colour, for headings and names. |
+| `accent` | The church's color, for headings and names. |
 | `accent-soft` | The tint of a box. |
 | `line`, `faint` | The lines, and the ones to write on. |
 | `band`, `band-text` | A side panel, or the panel on a cover's picture, and the words on it. |
@@ -168,7 +236,7 @@ kit says which.
 
 ## 3. Blocks
 
-A bulletin is blocks, printed in the order they are listed:
+A bulletin is made of blocks, printed in the order you list them:
 
 ```toml
 [[blocks]]
@@ -208,6 +276,20 @@ Files (`file`, `picture`) are in `resources/make-bulletin/`; a picture of the ch
 | `columns` | How many columns its page has. Another number than the block before it begins a page. |
 | `across` | On a page with columns, it stands over all of them, at the top. |
 | `box` | A tinted box round it. |
+
+### This week's announcements
+
+Keep your weekly announcements in a file instead of in the settings:
+
+```toml
+[[blocks]]
+block = "text"
+title = "Announcements"
+file = "news.txt"
+```
+
+Put the text in `resources/make-bulletin/news.txt`. When you change it, ChurchKit makes a new bulletin and asks for approval. If your church has
+[an admin](people.md#a-change-takes-a-word), changes in `config/` need the admin's approval every time. Changes in this file don't.
 
 ### Any piece of the data, with no code
 
@@ -253,45 +335,43 @@ paper = "legal"
 | `layout` | What comes out |
 | --- | --- |
 | `flat` | Full pages. |
-| `folded` | A booklet, two pages to a side. |
-| `threefold` | One sheet with three panels to a side. The first block is the front, `page = "back"` the back. When the words take more than six panels, the kit says what to do. |
-| `half` | The same small page twice on each sheet, to be cut in two. |
+| `folded` | A booklet, with two pages on each side of the paper. |
+| `threefold` | One sheet folded in thirds, with three panels on each side. The first block is the front, and `page = "back"` is the back. If the text needs more than six panels, ChurchKit tells you what to do. |
+| `half` | The same small page twice on each sheet, to cut in two. |
 
-Print all but `flat` on both sides, flipped on the short edge. `paper` is `letter`, `legal`, `tabloid`,
-`half-letter`, `a3`, `a4`, `a5`, or two sides: `"8.5in x 14in"`. Most office printers leave about a
-quarter of an inch white at the edges, whatever is printed there.
+Except for `flat`, print on both sides and flip on the short edge. `paper` is `letter`, `legal`, `tabloid`,
+`half-letter`, `a3`, `a4`, `a5`, or two sides: `"8.5in x 14in"`. Most office printers can't print on the outer
+quarter inch of the page.
 
 ### When pages come out empty
 
-A folded sheet has four pages, a booklet a multiple of four, and a short service does not fill them. The kit prints what
-there is and says which pages are empty, or hold nothing but lines to write on (`uv run kit design show bulletin`
-notes it for each sample and for the church's own weeks). It is no fault, and it is not what a church wants to hand
-out. Settle it when the bulletin is designed, by looking at the church's own shortest week, in this order:
+A folded sheet has four pages, and a booklet has a multiple of four. A short service may not fill them. ChurchKit
+tells you which pages are empty, or have nothing but lines for notes (`uv run kit design show bulletin`
+shows this for the samples and for your own services). It isn't an error, but you probably don't want to hand out a bulletin with blank
+pages. Fix it when you design the bulletin. Look at your shortest week, and try these in order:
 
-1. **A smaller sheet.** `layout = "half"` is one small page, front and back, cut from each sheet: most services with no
-   songs' words fit it. `layout = "flat"` is one full page. Ask whether the fold matters to the church before choosing.
-2. **More of what the people want anyway.** The words of what is said together (`readings = "words"`, a creed, a
-   prayer), the songs' first lines or words (`songs`), who serves (`serving`).
-3. **Something of the week's.** A `text` block for the announcements, a `records` block for the events of the
-   coming week, the sermon's questions in a `piece` block: each is there only in a week that has it.
-4. **The notes, on one page.** The `notes` block fills the page it is on with lines, and every page a fold would
-   leave empty. One page of lines is a kindness; two are a sign that the sheet is too large. `lines = 12` gives it a
-   fixed number and leaves the rest to something else.
-5. **A page of the church's own:** what it believes, when it meets, how to give, in a `text` block with
-   `page = "back"`. It is the same every week, and it is read by the visitor the bulletin is for.
+1. **Use a smaller sheet.** `layout = "half"` is one small page, front and back, two to a sheet. Most services fit on it if you don't print the
+   lyrics. `layout = "flat"` is one full page. Ask first whether your church cares about the fold.
+2. **Print more of the service.** Add the full readings (`readings = "words"`), a creed or a
+   prayer, the lyrics or first lines (`songs`), or who's serving (`serving`).
+3. **Add something from the week.** Use a `text` block for announcements, a list of upcoming
+   events, or questions about the sermon. Each one only shows up in weeks that have it.
+4. **Leave one page for notes.** The `notes` block fills its page with lines, along with any page that would otherwise
+   be empty. One page of lines is helpful. Two mean the sheet is too big. `lines = 12` sets a
+   fixed number of lines.
+5. **Add a page about your church:** what you believe, when you meet, how to give. Use a `text` block with
+   `page = "back"`. It stays the same every week, and visitors read it.
 
-What the order says is in the other settings: `songs`, `hymnal`, `readings`, `leaders`, `posture`, `postures`,
-and `ccli_licence`. `uv run kit tool make-bulletin` explains each. The logo is the church's, from `design/design.toml`.
+Other settings change how the service is printed: `songs`, `hymnal`, `readings`, `leaders`, `posture`, `postures`,
+and `ccli_licence`. `uv run kit tool make-bulletin` explains each one. The logo comes from `design/design.toml`.
 
-A song is printed in one of four ways (`songs`): its `title`; its title with its `number` in the hymnal and its tune;
-its `first-line`, as a hymn board has it, for a church whose people hold a hymn book: the number in that book (name the
-book in `hymnal`) and the song's first line, taken from its own words; or all its `words`.
+You can print songs four ways (`songs`): the `title`; the title with its `number` in the hymnal and its tune;
+the hymnal number and the `first-line`, if people use a hymnal (name it in `hymnal`; the song's lyrics have to be in your library); or the full `words`.
 
 ## 5. A stylesheet
 
-For what the settings do not reach. It is `design/bulletin/style.typ`, written in [Typst](https://typst.app/docs), the
-language that prints the bulletin, and is laid over the design as a website's stylesheet is over a theme. Every look
-is a label:
+Use a stylesheet for anything the settings can't do. It's `design/bulletin/style.typ`, written in [Typst](https://typst.app/docs), and it works like a
+website's stylesheet. Every look is a label:
 
 ```typst
 #show <section>: set text(fill: colors.accent, tracking: 0.05em)
@@ -357,9 +437,9 @@ is known.
 | `picture(path, width:, height:, align:)`, `scan(path, words:, width:)` | A picture, and a code to scan. |
 | `shown(part)` | What a block without code shows. |
 | `writing-lines(count:)` | Lines to write on. |
-| `together(body)`, `on-band(body)`, `page-wide(body, height:)` | Kept on one page; in the colour for a band; over the whole page, past its margins. |
+| `together(body)`, `on-band(body)`, `page-wide(body, height:)` | Kept on one page; in the color for a band; over the whole page, past its margins. |
 | `records(type)` | The records the block `reads`. |
-| `colors`, `style`, `size`, `church`, `page-width`, `page-height`, `page-margin` | The colours by name, the style, the size of the type, the church, the page. |
+| `colors`, `style`, `size`, `church`, `page-width`, `page-height`, `page-margin` | The colors by name, the style, the size of the type, the church, the page. |
 
 These names stay from one version of the kit to the next.
 
@@ -370,17 +450,11 @@ stylesheet in `bulletin/`. To give it to another church, give them those.
 
 A church can have a bulletin made new by its agent for a service that is unlike the others (Christmas Eve, a
 wedding): `uv run kit design week bulletin SERVICE` puts a copy of the church's design in that service's
-working folder to change, and it goes through the same checks and that service's own yes. A church that wants
-every week's made so chooses it with `uv run kit design way bulletin weekly`
-([The church's look](design-language.md#which-way-for-each-item)).
-
-## What to ask your agent to do
-
-> Make our bulletin look like us, as the kit's guide says (https://solafide.dev/church-kit/bulletin/). Here is
-> one we like. Show me pictures after each change, and stay with settings unless they cannot do it.
+working folder to change, and it goes through the same checks. You approve it for that service. To have every week's bulletin made this way, use `uv run kit design way bulletin weekly`
+([Your church's look](design-language.md#which-way-for-each-item)).
 
 ## Traps
 
-- **A code to scan that nobody tried.** Scan the printed page with a phone.
+- **A QR code nobody tested.** Scan the printed page with a phone.
 - **A page printed on the long edge** comes out upside down on one side. Choose the short edge.
-- **Songs in copyright.** `songs = "words"` needs a licence.
+- **Songs in copyright.** `songs = "words"` needs a license.
