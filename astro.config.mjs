@@ -156,6 +156,8 @@ const moved = {
   '/sermon-kit/your-own-flow': '/church-kit/your-own-flow/',
   // Version 0.6.2: the notes for one agent each were removed. What an agent needs is where
   // the kit shows it, and what is true of a kind of agent is in Working with an AI agent.
+  // Version 0.10.1: a recording with nothing else known is a part of the whole week's guide.
+  '/church-kit/from-a-file': '/church-kit/automate-the-week/',
   '/church-kit/with-grokbot': '/church-kit/ai-agents/',
   '/church-kit/with-muse': '/church-kit/ai-agents/',
 };
