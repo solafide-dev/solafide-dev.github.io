@@ -13,16 +13,16 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { projects } from '../src/data/projects.js';
 
-// DOCS_LOCAL="owner/repo=/a/folder" takes one repository from a folder instead of GitHub: the beta site's drafts.
+// DOCS_LOCAL="owner/repo=/a/folder" takes one repository from a folder, and leaves the rest as they stand here: the beta site's drafts.
 const [localRepo, localFolder] = (process.env.DOCS_LOCAL ?? '').split('=');
 const clones = new Map();
 try {
   for (const { slug, repo, path = '', skip = [], icon } of projects) {
+    if (localRepo && repo !== localRepo) continue;
     if (!clones.has(repo)) {
       const clone = mkdtempSync(join(tmpdir(), 'docs-'));
       clones.set(repo, clone);
-      const from = repo === localRepo ? localFolder : `https://github.com/${repo}.git`;
-      execFileSync('git', ['clone', '--quiet', '--depth', '1', repo === localRepo ? `file://${from}` : from, clone], { stdio: 'inherit' });
+      execFileSync('git', ['clone', '--quiet', '--depth', '1', repo === localRepo ? `file://${localFolder}` : `https://github.com/${repo}.git`, clone], { stdio: 'inherit' });
     }
     const from = join(clones.get(repo), path);
     const dest = join('projects', slug);
