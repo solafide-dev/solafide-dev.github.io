@@ -96,6 +96,25 @@ const source = project
       </div>
     </main>
   </div>
+  {/* Drawings written in the Markdown as ```mermaid. The program that draws them is large, so
+      it is fetched only on a page that has one. */}
+  <script>
+    const blocks = document.querySelectorAll<HTMLElement>('main.doc code.language-mermaid');
+    if (blocks.length) {
+      const { default: mermaid } = await import('mermaid');
+      mermaid.initialize({ startOnLoad: false, theme: 'dark', fontFamily: 'Inter, sans-serif', flowchart: { useMaxWidth: true } });
+      let n = 0;
+      for (const block of blocks) {
+        try {
+          const { svg } = await mermaid.render(`drawing-${++n}`, block.textContent ?? '');
+          const figure = document.createElement('figure');
+          figure.className = 'drawing';
+          figure.innerHTML = svg;
+          block.closest('pre')?.replaceWith(figure);
+        } catch { /* the source stays */ }
+      }
+    }
+  </script>
   {/* Search. The index is written by Pagefind after the site is built (see package.json),
       so it is loaded from the built site only when someone types. */}
   <script is:inline>

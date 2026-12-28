@@ -46,3 +46,6 @@ body { margin: 0; background: var(--black); color: var(--bone); font-family: var
 .project-card .actions .link:first-child:hover { color: var(--bone); }
 
 .foot { margin-top: auto; padding-top: 3rem; }
+
+.beta { margin: 0; padding: .4rem 1rem; background: #7a4a12; color: #fff; font: 600 .85rem/1.4 system-ui, sans-serif; text-align: center; }
+.beta a { color: inherit; }

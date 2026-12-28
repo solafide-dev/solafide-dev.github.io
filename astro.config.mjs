@@ -52,7 +52,7 @@ function repoLinks() {
         const [target, hash = ''] = href.split(/(?=#)/);
         const path = tidy(folder + target);
         const page = pageFor(project.repo, path);
-        node.properties.href = page ? page + hash : `https://github.com/${project.repo}/blob/main/${path}${hash}`;
+        node.properties.href = page ? page + hash : `https://github.com/${project.repo}/blob/${(project.repo === 'solafide-dev/church-kit' && process.env.BETA) || 'main'}/${path}${hash}`;
       }
       // HTML written in the Markdown is still text here, so its pictures are found in it.
       if (node.type === 'raw' && typeof node.value === 'string') {
@@ -163,7 +163,8 @@ const moved = {
 };
 
 export default defineConfig({
-  site: 'https://solafide.dev',
+  // The beta site (scripts/beta.sh) is the same site with drafts in it, at its own address.
+  site: process.env.BETA ? 'https://beta.solafide.dev' : 'https://solafide.dev',
   trailingSlash: 'always',
   redirects: moved,
   markdown: {

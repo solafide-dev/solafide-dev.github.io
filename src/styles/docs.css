@@ -213,3 +213,7 @@ sup { line-height: 0; }
 .confession .modern h2 { margin-top: 1.6rem; }
 .confession.tabbed .modern > h2, .confession.tabbed .historic > h2 { display: none; }
 .confession.tabbed .historic .provenance { margin-top: 0.4rem; }
+
+/* A drawing written as mermaid in the Markdown. */
+.drawing { margin: 1.5rem 0; text-align: center; overflow-x: auto; }
+.drawing svg { max-width: 100%; height: auto; }

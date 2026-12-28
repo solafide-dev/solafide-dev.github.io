@@ -27,7 +27,10 @@ export async function guidesFor(project) {
   }
   for (const [name, entry] of [...byName].sort()) {
     const heading = entry.body?.match(/^#\s+(.+)$/m);
-    guides.push({ name, title: heading ? heading[1] : name, about: '', group: 'More', entry });
+    // How the kit works inside, page by page: a group of its own, with a page for each command and provider.
+    const hood = name.match(/^under-the-hood\/(?:(commands|providers)\/)?/);
+    const group = hood ? `Under the hood${hood[1] ? `: ${hood[1]}` : ''}` : 'More';
+    guides.push({ name, title: heading ? heading[1].replace(/`/g, '') : name, about: '', group, entry });
   }
   return guides;
 }

@@ -6,6 +6,7 @@ import '../styles/site.css';
 
 const { title = 'Sola Fide', description = 'Free software for churches.' } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
+const beta = Boolean(process.env.BETA);
 ---
 <!doctype html>
 <html lang="en">
@@ -17,6 +18,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <meta name="theme-color" content="#070707">
     <meta name="color-scheme" content="dark">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    {beta && <meta name="robots" content="noindex, nofollow">}
     <link rel="canonical" href={url}>
     <meta property="og:title" content={title}>
     <meta property="og:description" content={description}>
@@ -24,6 +26,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:type" content="website">
   </head>
   <body>
+    {beta && <p class="beta">Draft. The real site is <a href="https://solafide.dev">solafide.dev</a>.</p>}
     <slot />
   </body>
 </html>
