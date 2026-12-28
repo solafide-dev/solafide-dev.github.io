@@ -31,10 +31,10 @@ export const projects = [
     group: 'kit',
     status: 'available',
     card:
-      "Hand an AI agent the work that comes round every week. It makes the bulletin and the slides from your order of service. It takes Sunday's recording and puts it online, with a summary, a picture and short clips. It keeps your songs in one library, asks your elders before anything goes out, and reminds whoever serves on Sunday. And it can learn whatever else your church does, the same way every time. The kit is a copy that your church owns.",
+      "ChurchKit is free software that helps an AI agent take on your church's weekly work. It can post the sermon, make the bulletin, organize your songs, and remind volunteers when they're serving. Tell it what you need in plain English. It does the job the same way every time, and it checks with you before anything goes out.",
     links: [{ label: 'What you could do with it', href: '/church-kit/ideas/' }],
     summary:
-      "A free kit that lets an AI agent do a church's recurring work the same way every time: the bulletin and the slides, the sermon online with a summary, a video and short clips, one library of songs, a website of every sermon, asking the right people before anything goes out, and whatever else the church does week after week. Just as usable by hand. It was called Sermon Kit until version 0.5.",
+      "Free software that helps an AI agent take on a church's weekly work: posting sermons and clips, making bulletins and slides, organizing songs, getting approvals, and keeping up with events, retreats and building maintenance.",
   },
   {
     slug: 'sermon-indexer',
