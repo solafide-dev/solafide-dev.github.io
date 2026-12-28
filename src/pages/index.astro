@@ -14,8 +14,20 @@ import '../styles/landing.css';
 const shown = groups
   .map((group) => ({ ...group, projects: projects.filter((p) => p.group === group.key) }))
   .filter((group) => group.projects.length);
+
+// For a visitor who wonders whether any of this is for them: a few things said as a church
+// would say them. Each leads to that idea in ChurchKit's guide of ideas.
+const ideas = '/church-kit/ideas/';
+const wishes = [
+  ['The bulletin takes up my whole Friday.', 'the-bulletin'],
+  ['Our sermons are recorded, and then nobody hears them again.', 'hand-over-the-recording-and-be-done'],
+  ['We ought to have clips on Facebook, and nobody has the time.', 'short-clips-for-reels-and-shorts'],
+  ['I never know who is preaching until Sunday.', 'find-out-on-saturday-who-preaches-and-on-what'],
+  ['Our songs are in two places, and the words differ.', 'one-library-of-songs'],
+  ['Every wedding, we forget one thing.', 'a-wedding-a-funeral-a-baptism'],
+];
 ---
-<Base title="Sola Fide · Free software for churches" description="Free, open source software for churches: tools for the week's work around a sermon, for the service itself, and for studying Scripture.">
+<Base title="Sola Fide · Free software for churches" description="Free, open source software for churches: help with the work that comes round every week, tools for the service itself, and for studying Scripture.">
   <header class="bar">
     <a class="brand" href="/"><Mark /><span>Sola Fide</span></a>
     <nav aria-label="This site">
@@ -73,6 +85,22 @@ const shown = groups
               </li>
             ))}
           </ul>
+          {group.key === 'kit' && (
+            <div class="wishes">
+              <h2 class="label">Could it help our church?</h2>
+              <ul>
+                {wishes.map(([wish, at]) => <li><a href={`${ideas}#${at}`}>{wish}</a></li>)}
+              </ul>
+              <p>
+                If you have said one of these, probably. If yours is not here, tell the agent
+                what takes up your week, and it says what it could take over.
+              </p>
+              <p class="actions">
+                <a class="link" href={ideas}>More of what it could do</a>
+                <a class="link" href="/church-kit/start/">How to begin</a>
+              </p>
+            </div>
+          )}
           {group.key === 'developers' && (
             <ul class="also">
               {libraries.map((l) => (

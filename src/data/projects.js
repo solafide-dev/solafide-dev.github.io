@@ -31,9 +31,10 @@ export const projects = [
     group: 'kit',
     status: 'available',
     card:
-      "A kit a church copies and owns, made so that an AI agent, or a person, can do a church's recurring work the same way every time. It begins with the sermon: level the recording, transcribe it, summarize it, make a slide, a video and short clips for Reels and Shorts, post them, and keep the data that other tools are built from. From an order of service it makes the bulletin and the slides for the screen.",
+      "Hand an AI agent the work that comes round every week. It makes the bulletin and the slides from your order of service. It takes Sunday's recording and puts it online, with a summary, a picture and short clips. It keeps your songs in one library, asks your elders before anything goes out, and reminds whoever serves on Sunday. And it can learn whatever else your church does, the same way every time. The kit is a copy that your church owns.",
+    links: [{ label: 'What you could do with it', href: '/church-kit/ideas/' }],
     summary:
-      "A free kit that lets an AI agent do the work around a church's ministry the same way every week, beginning with the sermon: level it, transcribe it, summarize it, make a slide, a video and short clips, post them, and keep the data a sermon website is built from. It also makes a bulletin and a presentation from an order of service, and knows whom to ask before anything goes out. Every outside system the work reaches has a described way in. Just as usable by hand. It was called Sermon Kit until version 0.5.",
+      "A free kit that lets an AI agent do a church's recurring work the same way every time: the bulletin and the slides, the sermon online with a summary, a video and short clips, one library of songs, a website of every sermon, asking the right people before anything goes out, and whatever else the church does week after week. Just as usable by hand. It was called Sermon Kit until version 0.5.",
   },
   {
     slug: 'sermon-indexer',

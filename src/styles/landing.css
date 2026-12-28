@@ -55,6 +55,17 @@ html { scroll-behavior: smooth; }
 .status.available::before { background: var(--gold); border-color: var(--gold); }
 .status.early::before { border-color: var(--gold); background: linear-gradient(to right, var(--gold) 50%, transparent 50%); }
 
+/* "Could it help our church?", under ChurchKit's card. */
+.wishes { margin-top: 1.4rem; padding: 1.6rem 2.2rem 1.4rem; border: 1px solid var(--line); border-radius: 3px; }
+.wishes ul { list-style: none; margin: 0 0 1.2rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 0 2rem; }
+.wishes li { border-bottom: 1px solid var(--line); }
+.wishes li a { display: block; padding: 0.75rem 0; font-family: var(--serif); font-size: 1.3rem; line-height: 1.3; color: var(--bone); text-decoration: none; }
+.wishes li a::before { content: "\201C"; }
+.wishes li a::after { content: "\201D"; }
+.wishes li a:hover, .wishes li a:focus-visible { color: var(--gold); }
+.wishes > p { font-family: var(--body); font-size: 0.98rem; line-height: 1.65; color: var(--text); margin: 0 0 0.9rem; max-width: 46rem; }
+.wishes > .actions { margin: 0; }
+
 /* Smaller libraries under "For developers" */
 .also { list-style: none; margin: 1.4rem 0 0; padding: 0; border-top: 1px solid var(--line); font-family: var(--body); font-size: 0.95rem; line-height: 1.6; }
 .also li { display: flex; flex-wrap: wrap; gap: 0.1rem 1.2rem; padding: 0.8rem 0; border-bottom: 1px solid var(--line); color: var(--muted); }
@@ -73,6 +84,7 @@ a:focus-visible { outline: 1px solid var(--gold); outline-offset: 0.3rem; }
 @media (max-width: 40rem) {
   .bar { justify-content: center; }
   .bar nav { justify-content: center; }
-  .card { padding: 1.3rem 1.2rem 1rem; }
+  .card, .set.lead .card { padding: 1.3rem 1.2rem 1rem; }
+  .wishes { padding: 1.3rem 1.2rem 1.1rem; }
   .confess { padding: 1.3rem 1.2rem 1.1rem; }
 }

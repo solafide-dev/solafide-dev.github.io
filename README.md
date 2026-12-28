@@ -18,7 +18,7 @@ Needs Node 22.
 
 Each project keeps its guides in its own repository, as Markdown files in `docs/`
 beside its README. A project is the top of a repository, or a folder of one: the Sermon
-Indexer is `products/sermon-index/` in ChurchKit's repository, and is a project of its
+Indexer is `tools/make-website/` in ChurchKit's repository, and is a project of its
 own here (`path` in `src/data/projects.js`). `npm run docs` copies each project's `docs/`
 and README into `projects/<slug>/`.
 
@@ -101,7 +101,7 @@ The site has pages of its own beside the projects' guides, written in this repos
   They are made from the Sermon Indexer's copy of the BSB, with the King James Version
   filling the few verses the BSB leaves out of its text, and committed:
 
-      node scripts/bible.mjs <church-kit>/products/sermon-index/bible/bsb.json <church-kit>/products/sermon-index/bible/kjv.json
+      node scripts/bible.mjs <church-kit>/tools/make-website/bible/bsb.json <church-kit>/tools/make-website/bible/kjv.json
 
   Show no other translation, and never the ESV.
 - No project may take the slug `what-we-confess`, `creeds-and-confessions`, `bible` or
