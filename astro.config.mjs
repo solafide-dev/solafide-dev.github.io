@@ -36,7 +36,7 @@ function repoLinks() {
       const rest = path.slice(inside(project).length);
       if (rest === 'README.md') return `/${project.slug}/`;
       const guide = rest.match(/^docs\/([\w/-]+)\.md$/);
-      if (guide && !(project.skip ?? []).includes(guide[1])) return `/${project.slug}/${guide[1]}/`;
+      if (guide && !(project.skip ?? []).includes(guide[1])) return `/${project.slug}/${guide[1].toLowerCase()}/`; // Astro's addresses are lower case (docs/README.md)
     }
   };
   return (tree, file) => {
