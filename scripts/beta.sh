@@ -13,7 +13,7 @@ git clone -q https://github.com/solafide-dev/church-kit.git "$work/kit"
 cd "$work/kit"
 git config user.name beta; git config user.email beta@solafide.dev
 git checkout -q -b beta "origin/$1"
-for branch in "${@:2}"; do git merge -q --no-edit "origin/$branch"; done
+for branch in "${@:2}"; do git merge -q --no-edit -X ours "origin/$branch"; done
 git clone -q "$here" "$work/site"
 cd "$work/site"
 ln -s "$here/node_modules" node_modules
