@@ -2,7 +2,7 @@
 
 The church's Facebook Page, where each sermon's video goes up as a post with its title,
 its words, its picture as the cover and its subtitles as captions, and a [clip](../clips.md) of one as a
-Reel. The kit looks on the Page first, so nothing is posted twice.
+Reel, as a story, or as both. The kit looks on the Page first, so nothing is posted twice.
 
 This page is for the church and for its agent. The church can hand the agent the
 section "What to ask your agent to do" as it stands.
@@ -244,6 +244,30 @@ no other permission, and nothing in the app changes.
   `trial_clip = true` under `[setup]` in `config/facebook.toml`. The trial of a sermon says nothing of a clip.
 - By `website`, **Create reel** is the right button for a clip, and the wrong one for a whole sermon.
 
+## A story
+
+A sermon goes to the Page as a video, a clip as a Reel, and a clip as **a story** as well, or only as that. Each is a step of its own in
+the church's flow, so one clip may have both. The Reel's step is `post-clip` with `facebook` as its place, and the story's is `post-story`, which needs nothing said.
+
+Where only some clips are to be stories, write `only_when_named = true` on the story's step. Then a clip is a story only when its record says so: `uv run kit set clip/... goes_to "also facebook-story"`. Without that line, every clip on the flow is one
+([Where it goes](../clips.md#where-it-goes)).
+
+- **A story has no words with it, and is gone after a day.** So the Page cannot be asked later whether a clip was one. The clip's record keeps it, as a post at `facebook-story`,
+  and that is what the kit goes by: a clip is a story once. To have it there again on purpose, `uv run kit unset clip/... posts.facebook-story`, and do the step again.
+- **It lasts 3 to 60 seconds.** A clip of a minute that is longer by its closing card alone ends inside that card, and whoever is asked for the yes is told so. One in which more than
+  a minute is said cannot be a story. A Reel may take 90 seconds.
+- Facebook takes no file for a story that was in a post before, so the kit sends the file again.
+- **A trial of its own:** one clip with `uv run kit do clip/... STEP`. Look at it on the same day, signed in to Facebook: to somebody signed out Facebook shows no story. Then write `trial_story = true` under `[setup]` in `config/facebook.toml`.
+- For a clip made by AI, Facebook's own label goes with a story's last request.
+
+By the way `token`, a story needs nothing that a sermon does not: the same token, the same permissions.
+
+**By hand:** on the Page, or in Meta Business Suite, **Create story**, choose the clip's video, add nothing, **Share**. Then tell the kit, so that nobody does it again:
+
+```sh
+uv run kit set clip/... posts '[{"at": "facebook-story"}]'
+```
+
 ## A recording made by AI
 
 Where a sermon's record says `ai_content`, its post and the posts of its clips get Facebook's own label for that. By the way `token`:
@@ -379,7 +403,7 @@ Run `uv run kit provider facebook --check` again the next day: a token made with
 
 This part is written from `providers/facebook/provider.toml` by `uv run kit reference`. `uv run kit provider facebook` prints the same, with the way in this church chose and what is still to set up.
 
-The provider is `facebook`. The church's Facebook Page, where a sermon's video is put up as a post, and a clip of one as a Reel.
+The provider is `facebook`. The church's Facebook Page, where a sermon's video is put up as a post, and a clip of one as a Reel, as a story, or as both.
 
 ### What it gives
 
@@ -389,6 +413,7 @@ The provider is `facebook`. The church's Facebook Page, where a sermon's video i
 - **`posting.find`:** Look in the place for this sermon's post, made by hand or by an earlier try, and bring back its link. Nothing is put up. Hands back: The post that was found: `at` (the place), `id_there`, `url` and `when`, or nothing when it is not there.
 - **`posting.clip`:** Put a clip of a sermon, a short upright video, up on the church's Page as a Reel, with its title and words. Hands back: The post: `at` (the place), `id_there` (the Reel's id), `url` (its address) and `when` it went up, with its zone.
 - **`posting.find-clip`:** Look in the place for this clip, put up by hand or by an earlier try, and bring back its link. Nothing is put up. Hands back: The post that was found: `at` (the place), `id_there`, `url` and `when`, or nothing when it is not there.
+- **`posting.story`:** Put a clip of a sermon, an upright video of a minute at the most, up as a story of the church's Page. A story has no words with it, and is gone after a day. Hands back: The post: `at` (the place), `when` it went up, with its zone, and `id_there` and `url` where Facebook gives them.
 - **`posting.label`:** Put the place's own label for what AI made on a post that is up already, a sermon's or a clip's. Nothing is posted. Hands back: `labelled`: whether the place took it.
 
 ### Ways in
@@ -398,13 +423,16 @@ In the order they are preferred. The church chooses one, as `way` in `config/fac
 - **`built-in`** (instructions for the agent, in `providers/facebook/built-in.md`). The agent posts through a connection to Facebook that its own product gives it. *Needs:* An agent whose product has a connection to the church's Page that can post a full-length video. Some can post only a short Reel with little text, which will not do for a sermon; try the check before choosing it.
   - Set-up: The agent has posted to the Page once as a trial by its built-in connection, and the church has seen it. Post one sermon as a trial, show the church, and write what you learned in resources/facebook/notes.md.
   - Set-up: A clip has been posted to the Page once as a trial by the agent's built-in connection, and the church has seen it. Post one clip as a trial, show the church, and look at it signed out of Facebook as well.
+  - Set-up: A clip has been a story of the Page once as a trial by the agent's built-in connection, and the church has seen it. Post one clip as a story as a trial, and show the church on the same day: a story is gone after a day.
 - **`website`** (instructions for the agent, in `providers/facebook/website.md`). The agent posts in a browser, on the Page itself or in Meta Business Suite, signed in as someone who manages the Page. *Needs:* A browser the agent can use that stays signed in to an account that manages the church's Page, and that can choose a file to upload.
   - Set-up: The agent has posted to the Page once as a trial in the browser, and the church has seen it. Post one sermon as a trial, show the church, and write what you learned in resources/facebook/notes.md.
   - Set-up: A clip has been posted to the Page once as a trial in the browser, and the church has seen it. Post one clip as a trial, show the church, and look at it signed out of Facebook as well.
+  - Set-up: A clip has been a story of the Page once as a trial in the browser, and the church has seen it. Post one clip as a story as a trial, and show the church on the same day: a story is gone after a day.
 - **`token`** (a program). A program sends the video to Facebook's own web address with a token for the Page, waits while Facebook processes it, and brings back the link. Nobody is asked to approve each post. *Needs:* A Page token that can post to the church's Page, best made with a Meta system user so that it belongs to the church's Business portfolio and never expires (docs/providers/facebook.md), and the Page's id. For a church whose agent works with nobody watching, or whose agent's own connection asks a person to approve every post or cuts a sermon down to a Reel.
   - Set-up: The token reads the church's Page. Make the token and keep it as docs/providers/facebook.md says, write page_id in config/facebook.toml, and run `uv run kit provider facebook --check`. It reads the Page back and changes nothing.
   - Set-up: A sermon has been posted to the Page once as a trial with the token, and the church has seen it. Post one sermon as a trial and show the church. Look at the post signed out as well: a post only its makers can see means the Meta app is not yet live.
   - Set-up: A clip has been posted to the Page once as a trial with the token, and the church has seen it. Post one clip as a trial, show the church, and look at it signed out of Facebook as well.
+  - Set-up: A clip has been a story of the Page once as a trial with the token, and the church has seen it. Post one clip as a story as a trial, and show the church on the same day: a story is gone after a day.
 
 ### Settings
 
