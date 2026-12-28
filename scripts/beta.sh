@@ -23,10 +23,12 @@ npx astro build && npx pagefind --site dist > /dev/null
 echo beta.solafide.dev > dist/CNAME
 touch dist/.nojekyll
 printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
-cd dist
-git init -q -b main
-git add -A
-git -c user.name="Sola Fide" -c user.email=beta@solafide.dev commit -q -m "Drafts: $*"
 [ -n "${DRY:-}" ] && { echo "$work/site/dist"; exit; }
-git push -q --force https://github.com/solafide-dev/beta.git main
+git clone -q https://github.com/solafide-dev/beta.git "$work/beta"
+cd "$work/beta"
+git rm -rq --ignore-unmatch . 
+cp -r "$work/site/dist/." .
+git add -A
+git -c user.name="Sola Fide" -c user.email=beta@solafide.dev commit -q -m "Drafts: $*" || { echo "nothing new"; exit; }
+git push -q origin HEAD:main
 echo "sent: https://beta.solafide.dev"
