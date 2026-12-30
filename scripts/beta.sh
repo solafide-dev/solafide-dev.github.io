@@ -24,7 +24,7 @@ echo beta.solafide.dev > dist/CNAME
 touch dist/.nojekyll
 printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
 [ -n "${DRY:-}" ] && { echo "$work/site/dist"; exit; }
-git clone -q https://github.com/solafide-dev/beta.git "$work/beta"
+git clone -q -b main https://github.com/solafide-dev/beta.git "$work/beta"
 cd "$work/beta"
 git rm -rq --ignore-unmatch . 
 cp -r "$work/site/dist/." .
