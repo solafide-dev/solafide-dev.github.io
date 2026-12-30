@@ -32,11 +32,16 @@ export async function getStaticPaths() {
 
 const { project, guides, guide, readme, prev, next } = Astro.props;
 const home = `/${project.slug}/`;
-const page = guide?.entry ?? readme;
+const page = project.notice ? undefined : guide?.entry ?? readme;
 const { Content } = page ? await render(page) : {};
 ---
-<Docs project={project} current={guide?.name} title={`${guide ? `${guide.title} · ${project.name}` : project.name} · Sola Fide`}>
-  {guide ? (
+<Docs project={project} current={guide?.name} title={`${guide && !project.notice ? `${guide.title} · ${project.name}` : project.name} · Sola Fide`}>
+  {project.notice ? (
+    <article class="prose">
+      <h1>{project.notice.title}</h1>
+      {project.notice.lines.map((line) => <p set:html={line} />)}
+    </article>
+  ) : guide ? (
     <>
       <article class="prose" data-pagefind-body data-pagefind-meta={`project:${project.name}`}><Content /></article>
       <nav class="pager" aria-label="More guides">

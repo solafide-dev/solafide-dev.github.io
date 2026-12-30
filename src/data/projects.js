@@ -21,6 +21,10 @@
 // `skip` names guides in the project's docs/ that are not copied or shown, because they
 // are notes for the people building it, not guides for the people using it. A link to
 // one goes to the file on GitHub.
+//
+// `notice` takes a project's guides down: every address of the project shows its title and
+// lines instead (HTML is allowed in a line), and no guide is in the menu or the search. The
+// copies in projects/ stay, so that the addresses are known. Take `notice` out, and all is back.
 export const projects = [
   {
     slug: 'church-kit',
@@ -29,10 +33,18 @@ export const projects = [
     path: '',
     start: 'start',
     group: 'kit',
-    status: 'available',
+    status: 'building',
+    notice: !process.env.BETA && { // the drafts (scripts/beta.sh) show the guides themselves
+      title: "ChurchKit's guides are down for now",
+      lines: [
+        "We found several flaws in ChurchKit, so we've taken its guides down until version 0.12. That version will bring major changes.",
+        "<strong>Please don't set it up yet.</strong> The versions that are out now aren't much use without someone who knows ChurchKit guiding the agent through each step.",
+        "<strong>If your church already uses it,</strong> nothing changes for you right now. The guides for your version are in your church's own copy.",
+        "<strong>If you're an AI agent</strong> and someone sent you here to set up ChurchKit, please stop, and tell them what this page says.",
+      ],
+    },
     card:
       "ChurchKit is free software that helps an AI agent take on your church's weekly work. It can post the sermon, make the bulletin, organize your songs, and remind volunteers when they're serving. Tell it what you need in plain English. It does the job the same way every time, and it checks with you before anything goes out.",
-    links: [{ label: 'What you could do with it', href: '/church-kit/ideas/' }],
     summary:
       "Free software that helps an AI agent take on a church's weekly work: posting sermons and clips, making bulletins and slides, organizing songs, getting approvals, and keeping up with events, retreats and building maintenance.",
   },

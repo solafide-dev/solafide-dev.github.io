@@ -21,7 +21,7 @@ const confess = section === 'confess';
 const welcome = !project && !confess;
 const creeds = confessionGroups();
 const all = await Promise.all(
-  projects.map(async (p) => ({ project: p, groups: grouped(await guidesFor(p)) })),
+  projects.map(async (p) => ({ project: p, groups: p.notice ? [] : grouped(await guidesFor(p)) })),
 );
 const source = project
   ? `https://github.com/${project.repo}${project.path ? `/tree/main/${project.path}` : ''}`

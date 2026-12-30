@@ -85,7 +85,7 @@ const wishes = [
               </li>
             ))}
           </ul>
-          {group.key === 'kit' && (
+          {group.key === 'kit' && !group.projects.some((p) => p.notice) && (
             <div class="wishes">
               <h2 class="label">Could it help our church?</h2>
               <ul>
